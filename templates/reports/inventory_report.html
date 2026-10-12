@@ -1,0 +1,334 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Inventory Report | AAROHA{% endblock %}
+
+{% block content %}
+
+<div class="inventory-report">
+
+    <div class="page-header">
+        <div>
+            <h1>Inventory Report</h1>
+            <p>Monitor product availability and stock levels.</p>
+        </div>
+
+        <div class="header-actions">
+            <a href="{% url 'export_inventory_report' %}" class="export-btn">
+                ↓ Export CSV
+            </a>
+
+            <a href="{% url 'reports_dashboard' %}" class="back-btn">
+                ← Back to Reports
+            </a>
+        </div>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <span>Total Products</span>
+            <h2>{{ total_products }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <span>Total Stock Quantity</span>
+            <h2>{{ total_stock }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <span>Low Stock Products</span>
+            <h2>{{ low_stock_count }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <span>Out of Stock</span>
+            <h2>{{ out_of_stock_count }}</h2>
+        </div>
+
+    </div>
+
+    <!-- LOW STOCK PRODUCTS -->
+    <div class="section-card">
+        <h2>Low Stock Products</h2>
+        <p class="section-description">
+            Products with 10 or fewer units remaining.
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Stock</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for product in low_stock_products %}
+                    <tr>
+                        <td>{{ product.name }}</td>
+                        <td>{{ product.category.name }}</td>
+                        <td>{{ product.stock }}</td>
+                        <td>
+                            {% if product.stock == 0 %}
+                                <span class="status out">Out of Stock</span>
+                            {% else %}
+                                <span class="status low">Low Stock</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="empty-state">
+                            No low-stock products found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ALL PRODUCTS -->
+    <div class="section-card">
+        <h2>All Products</h2>
+        <p class="section-description">
+            Complete overview of product stock and availability.
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Availability</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for product in products %}
+                    <tr>
+                        <td>{{ product.name }}</td>
+                        <td>{{ product.category.name }}</td>
+                        <td>Rs. {{ product.price|floatformat:2 }}</td>
+                        <td>{{ product.stock }}</td>
+                        <td>
+                            {% if product.stock == 0 %}
+                                <span class="status out">Out of Stock</span>
+                            {% elif product.stock <= 10 %}
+                                <span class="status low">Low Stock</span>
+                            {% elif product.is_available %}
+                                <span class="status available">Available</span>
+                            {% else %}
+                                <span class="status unavailable">Unavailable</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            No products found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<style>
+.inventory-report {
+    padding: 30px;
+    color: #26332D;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+}
+
+.page-header p,
+.section-description {
+    color: #718078;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.back-btn,
+.export-btn {
+    display: inline-block;
+    padding: 10px 16px;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.back-btn {
+    background: #1F5D42;
+}
+
+.back-btn:hover {
+    background: #174832;
+}
+
+.export-btn {
+    background: #4A90A4;
+}
+
+.export-btn:hover {
+    background: #367589;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.summary-card,
+.section-card {
+    background: #fff;
+    border: 1px solid #DDE5DF;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.summary-card span {
+    color: #718078;
+    font-size: 14px;
+}
+
+.summary-card h2 {
+    margin: 10px 0 0;
+    color: #1F5D42;
+    font-size: 27px;
+}
+
+.section-card {
+    margin-bottom: 25px;
+}
+
+.section-card h2 {
+    margin: 0 0 8px;
+    font-size: 21px;
+}
+
+.section-description {
+    margin-bottom: 18px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #DDE5DF;
+    white-space: nowrap;
+}
+
+th {
+    background: #E8F3EC;
+    color: #174832;
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background: #FAF8F2;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status.available {
+    background: #E8F3EC;
+    color: #1F5D42;
+}
+
+.status.low {
+    background: #FFF2D8;
+    color: #946200;
+}
+
+.status.out {
+    background: #FCE8E6;
+    color: #B42318;
+}
+
+.status.unavailable {
+    background: #EEF0F2;
+    color: #59636E;
+}
+
+.empty-state {
+    padding: 25px;
+    text-align: center;
+    color: #718078;
+}
+
+@media (max-width: 1000px) {
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .inventory-report {
+        padding: 18px;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-header h1 {
+        font-size: 25px;
+    }
+
+    .header-actions {
+        width: 100%;
+    }
+}
+</style>
+
+{% endblock %}

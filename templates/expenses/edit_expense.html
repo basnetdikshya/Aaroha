@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Edit Expense | AAROHA
+{% endblock %}
+
+{% block content %}
+
+<div style="
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+">
+
+    <a
+        href="{% url 'expense_detail' expense.id %}"
+        style="
+            color: #1F5D42;
+            text-decoration: none;
+            font-weight: 600;
+        "
+    >
+        ← Back to Expense
+    </a>
+
+
+    <div style="
+        background: white;
+        border: 1px solid #DDE5DF;
+        border-radius: 12px;
+        padding: 30px;
+        margin-top: 20px;
+    ">
+
+        <h1>
+            Edit Expense
+        </h1>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>
+                Date
+            </label>
+
+            <input
+                type="date"
+                name="date"
+                value="{{ expense.date|date:'Y-m-d' }}"
+                required
+                style="
+                    width: 100%;
+                    padding: 12px;
+                    margin: 8px 0 18px;
+                    box-sizing: border-box;
+                "
+            >
+
+
+            <label>
+                Category
+            </label>
+
+            <select
+                name="category"
+                required
+                style="
+                    width: 100%;
+                    padding: 12px;
+                    margin: 8px 0 18px;
+                "
+            >
+
+                {% for value, label in categories %}
+
+                <option
+                    value="{{ value }}"
+                    {% if expense.category == value %}
+                        selected
+                    {% endif %}
+                >
+                    {{ label }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <label>
+                Description
+            </label>
+
+            <textarea
+                name="description"
+                rows="4"
+                style="
+                    width: 100%;
+                    padding: 12px;
+                    margin: 8px 0 18px;
+                    box-sizing: border-box;
+                "
+            >{{ expense.description }}</textarea>
+
+
+            <label>
+                Amount
+            </label>
+
+            <input
+                type="number"
+                name="amount"
+                step="0.01"
+                min="0"
+                value="{{ expense.amount }}"
+                required
+                style="
+                    width: 100%;
+                    padding: 12px;
+                    margin: 8px 0 18px;
+                    box-sizing: border-box;
+                "
+            >
+
+
+            <label>
+                Payment Method
+            </label>
+
+            <select
+                name="payment_method"
+                style="
+                    width: 100%;
+                    padding: 12px;
+                    margin: 8px 0 25px;
+                "
+            >
+
+                {% for value, label in payment_methods %}
+
+                <option
+                    value="{{ value }}"
+                    {% if expense.payment_method == value %}
+                        selected
+                    {% endif %}
+                >
+                    {{ label }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <button
+                type="submit"
+                style="
+                    background: #1F5D42;
+                    color: white;
+                    border: none;
+                    padding: 13px 22px;
+                    border-radius: 8px;
+                    font-weight: 600;
+                "
+            >
+                Save Changes
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

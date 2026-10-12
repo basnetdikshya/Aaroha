@@ -81,6 +81,10 @@ urlpatterns = [
 
     path('purchases/', include('purchases.urls')),
 
+    path('expenses/',include('expenses.urls')),
+
+    path('reports/',include('reports.urls')),
+
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

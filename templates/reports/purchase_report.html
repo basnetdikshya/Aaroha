@@ -1,0 +1,419 @@
+
+{% extends "base.html" %}
+
+{% block title %}Purchase Report | AAROHA{% endblock %}
+
+{% block content %}
+
+<style>
+    .purchase-report {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 36px 24px 60px;
+        color: #26332D;
+    }
+
+    .purchase-report * {
+        box-sizing: border-box;
+    }
+
+    .report-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 28px;
+    }
+
+    .report-header h1 {
+        font-size: 30px;
+        margin: 0 0 8px;
+        color: #174832;
+    }
+
+    .report-header p {
+        margin: 0;
+        color: #718078;
+    }
+
+    .header-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .report-btn {
+        display: inline-block;
+        padding: 11px 18px;
+        border: 1px solid #1F5D42;
+        border-radius: 8px;
+        background: #1F5D42;
+        color: white;
+        text-decoration: none;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .report-btn:hover {
+        background: #174832;
+        color: white;
+    }
+
+    .report-btn-secondary {
+        background: white;
+        color: #1F5D42;
+    }
+
+    .report-btn-secondary:hover {
+        background: #E8F3EC;
+        color: #174832;
+    }
+
+    .report-btn-export {
+        background: #4A90A4;
+        border-color: #4A90A4;
+        color: white;
+    }
+
+    .report-btn-export:hover {
+        background: #367589;
+        border-color: #367589;
+        color: white;
+    }
+
+    .report-panel {
+        background: white;
+        border: 1px solid #DDE5DF;
+        border-radius: 12px;
+        padding: 24px;
+        margin-bottom: 22px;
+        box-shadow: 0 3px 12px rgba(23, 72, 50, 0.04);
+    }
+
+    .report-panel h2 {
+        font-size: 19px;
+        margin: 0 0 20px;
+        color: #174832;
+    }
+
+    .report-filter {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+        align-items: end;
+    }
+
+    .report-field label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .report-field input,
+    .report-field select {
+        display: block;
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        border: 1px solid #DDE5DF;
+        border-radius: 8px;
+        background: #fff;
+        color: #26332D;
+        font: inherit;
+    }
+
+    .report-field input:focus,
+    .report-field select:focus {
+        outline: 2px solid #7BAE8A;
+        outline-offset: 1px;
+    }
+
+    .report-summary {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        margin-bottom: 22px;
+    }
+
+    .report-stat {
+        background: white;
+        border: 1px solid #DDE5DF;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 3px 12px rgba(23, 72, 50, 0.04);
+    }
+
+    .report-stat-label {
+        color: #718078;
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .report-stat-value {
+        color: #174832;
+        font-size: 28px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+    .report-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .report-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+    .report-table th,
+    .report-table td {
+        padding: 15px 14px;
+        border-bottom: 1px solid #DDE5DF;
+        vertical-align: middle;
+    }
+
+    .report-table th {
+        background: #E8F3EC;
+        color: #174832;
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .report-table tbody tr:hover {
+        background: #FAF8F2;
+    }
+
+    .report-table tfoot th {
+        background: #FAF8F2;
+        font-size: 15px;
+    }
+
+    .report-table .amount {
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    .report-empty {
+        padding: 30px 12px !important;
+        text-align: center;
+        color: #718078;
+    }
+
+    .report-status {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 20px;
+        background: #E8F3EC;
+        color: #174832;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    @media (max-width: 800px) {
+        .report-filter {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .purchase-report {
+            padding: 24px 16px 40px;
+        }
+    }
+
+    @media (max-width: 520px) {
+        .report-filter,
+        .report-summary {
+            grid-template-columns: 1fr;
+        }
+
+        .report-header h1 {
+            font-size: 25px;
+        }
+
+        .report-panel,
+        .report-stat {
+            padding: 18px;
+        }
+
+        .header-actions {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="purchase-report">
+
+    <!-- Header -->
+    <div class="report-header">
+        <div>
+            <h1>Purchase Report</h1>
+            <p>View and analyze your supplier purchase records.</p>
+        </div>
+
+        <div class="header-actions">
+            <a href="{% url 'export_purchase_report' %}?{{ request.GET.urlencode }}"
+               class="report-btn report-btn-export">
+                ↓ Export CSV
+            </a>
+
+            <a href="{% url 'reports_dashboard' %}"
+               class="report-btn report-btn-secondary">
+                ← Back to Reports
+            </a>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <section class="report-panel">
+        <h2>Filter Purchase Records</h2>
+
+        <form method="GET" class="report-filter">
+
+            <div class="report-field">
+                <label for="period">Period</label>
+                <select name="period" id="period"
+                        onchange="toggleCustomDates()">
+                    <option value="all" {% if period == 'all' %}selected{% endif %}>
+                        All Time
+                    </option>
+                    <option value="today" {% if period == 'today' %}selected{% endif %}>
+                        Today
+                    </option>
+                    <option value="month" {% if period == 'month' %}selected{% endif %}>
+                        This Month
+                    </option>
+                    <option value="year" {% if period == 'year' %}selected{% endif %}>
+                        This Year
+                    </option>
+                    <option value="custom" {% if period == 'custom' %}selected{% endif %}>
+                        Custom Range
+                    </option>
+                </select>
+            </div>
+
+            <div class="report-field custom-date">
+                <label for="start_date">Start Date</label>
+                <input type="date" name="start_date" id="start_date"
+                       value="{{ start_date }}">
+            </div>
+
+            <div class="report-field custom-date">
+                <label for="end_date">End Date</label>
+                <input type="date" name="end_date" id="end_date"
+                       value="{{ end_date }}">
+            </div>
+
+            <div>
+                <button type="submit" class="report-btn">
+                    Apply Filter
+                </button>
+            </div>
+
+        </form>
+    </section>
+
+    <!-- Summary -->
+    <div class="report-summary">
+
+        <div class="report-stat">
+            <div class="report-stat-label">Total Purchase Amount</div>
+            <div class="report-stat-value">
+                Rs. {{ total_purchases|floatformat:2 }}
+            </div>
+        </div>
+
+        <div class="report-stat">
+            <div class="report-stat-label">Purchase Records</div>
+            <div class="report-stat-value">
+                {{ total_purchase_records }}
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Purchase Table -->
+    <section class="report-panel">
+        <h2>Purchase Records</h2>
+
+        <div class="report-table-wrap">
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>Purchase ID</th>
+                        <th>Supplier</th>
+                        <th>Purchase Date</th>
+                        <th>Status</th>
+                        <th class="amount">Total Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for purchase in purchases %}
+                    <tr>
+                        <td>#{{ purchase.id }}</td>
+
+                        <td>
+                            {% if purchase.supplier %}
+                                {{ purchase.supplier }}
+                            {% else %}
+                                Not Assigned
+                            {% endif %}
+                        </td>
+
+                        <td>{{ purchase.purchase_date|date:"M d, Y" }}</td>
+
+                        <td>
+                            <span class="report-status">
+                                {{ purchase.status }}
+                            </span>
+                        </td>
+
+                        <td class="amount">
+                            Rs. {{ purchase.total_amount|floatformat:2 }}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="report-empty">
+                            No purchase records found for this period.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+                <tfoot>
+                    <tr>
+                        <th colspan="4" class="amount">Total</th>
+                        <th class="amount">
+                            Rs. {{ total_purchases|floatformat:2 }}
+                        </th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    function toggleCustomDates() {
+        const period = document.getElementById("period").value;
+        const dateFields = document.querySelectorAll(".custom-date");
+
+        dateFields.forEach(function (field) {
+            field.style.display =
+                period === "custom" ? "block" : "none";
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", toggleCustomDates);
+</script>
+
+{% endblock %}

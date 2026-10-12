@@ -327,14 +327,28 @@ def supplier_dashboard(request):
 # =========================================================
 # RIDER DASHBOARD
 # =========================================================
-
 @login_required
 def rider_dashboard(request):
 
+    from orders.models import Order
+
+    # =====================================================
+    # SUPERUSER CHECK
+    # =====================================================
+
     if request.user.is_superuser:
-        return redirect('owner_dashboard')
+
+        return redirect(
+            'owner_dashboard'
+        )
+
+
+    # =====================================================
+    # CHECK USER PROFILE
+    # =====================================================
 
     try:
+
         profile = UserProfile.objects.get(
             user=request.user
         )
@@ -342,39 +356,91 @@ def rider_dashboard(request):
     except UserProfile.DoesNotExist:
 
         logout(request)
-        return redirect('login')
+
+        return redirect(
+            'login'
+        )
+
+
+    # =====================================================
+    # ONLY RIDERS CAN ACCESS
+    # =====================================================
 
     if profile.role != 'rider':
-        return redirect_user_by_role(profile.role)
 
-    return render(
-        request,
-        'dashboard/rider.html'
+        return redirect_user_by_role(
+            profile.role
+        )
+
+
+    # =====================================================
+    # GET ASSIGNED ORDERS
+    # =====================================================
+
+    assigned_orders = Order.objects.filter(
+        rider=request.user
+    ).order_by(
+        '-created_at'
     )
 
 
-# =========================================================
-# REDIRECT USER BY ROLE
-# =========================================================
+    # =====================================================
+    # DASHBOARD STATISTICS
+    # =====================================================
 
-def redirect_user_by_role(role):
+    total_orders = assigned_orders.count()
 
-    if role == 'owner':
-        return redirect('owner_dashboard')
+    pending_orders = assigned_orders.filter(
+        status='Pending'
+    ).count()
 
-    elif role == 'staff':
-        return redirect('staff_dashboard')
+    processing_orders = assigned_orders.filter(
+        status='Processing'
+    ).count()
 
-    elif role == 'customer':
-        return redirect('customer_dashboard')
+    delivered_orders = assigned_orders.filter(
+        status='Delivered'
+    ).count()
 
-    elif role == 'supplier':
-        return redirect('supplier_dashboard')
 
-    elif role == 'rider':
-        return redirect('rider_dashboard')
+    # =====================================================
+    # RECENT ORDERS
+    # =====================================================
 
-    return redirect('login')
+    recent_orders = assigned_orders[:5]
+
+
+    # =====================================================
+    # CONTEXT
+    # =====================================================
+
+    context = {
+
+        'assigned_orders': assigned_orders,
+
+        'total_orders': total_orders,
+
+        'pending_orders': pending_orders,
+
+        'processing_orders': processing_orders,
+
+        'delivered_orders': delivered_orders,
+
+        'recent_orders': recent_orders,
+
+    }
+
+
+    # =====================================================
+    # RENDER DASHBOARD
+    # =====================================================
+
+    return render(
+        request,
+        'dashboard/rider.html',
+        context
+    )
+
 
 # =========================================================
 # OWNER / STAFF ORDER MANAGEMENT
@@ -426,35 +492,79 @@ def manage_orders(request):
 def manage_order_detail(request, order_id):
 
     from django.shortcuts import get_object_or_404
+    from django.contrib.auth.models import User
     from orders.models import Order
 
-    # Superuser can access
+    # =====================================================
+    # ACCESS CONTROL
+    # =====================================================
+
     if request.user.is_superuser:
         pass
 
     else:
-        # Check user role
+
         try:
             profile = UserProfile.objects.get(
                 user=request.user
             )
 
         except UserProfile.DoesNotExist:
+
             logout(request)
+
             return redirect('login')
 
         # Only owner and staff can manage orders
         if profile.role not in ['owner', 'staff']:
-            return redirect_user_by_role(profile.role)
+
+            return redirect_user_by_role(
+                profile.role
+            )
+
+
+    # =====================================================
+    # GET ORDER
+    # =====================================================
 
     order = get_object_or_404(
         Order,
         id=order_id
     )
 
+
+    # =====================================================
+    # GET ACTIVE RIDERS
+    # =====================================================
+
+    riders = User.objects.filter(
+        profile__role='rider',
+        is_active=True
+    ).order_by(
+        'first_name',
+        'last_name',
+        'username'
+    )
+
+
+    # =====================================================
+    # HANDLE POST
+    # =====================================================
+
     if request.method == 'POST':
 
-        new_status = request.POST.get('status')
+        new_status = request.POST.get(
+            'status'
+        )
+
+        rider_id = request.POST.get(
+            'rider'
+        )
+
+
+        # -------------------------------------------------
+        # UPDATE ORDER STATUS
+        # -------------------------------------------------
 
         valid_statuses = [
             'Pending',
@@ -468,18 +578,60 @@ def manage_order_detail(request, order_id):
         if new_status in valid_statuses:
 
             order.status = new_status
-            order.save()
+
+
+        # -------------------------------------------------
+        # ASSIGN RIDER
+        # -------------------------------------------------
+
+        if rider_id:
+
+            try:
+
+                rider = User.objects.get(
+                    id=rider_id,
+                    profile__role='rider',
+                    is_active=True
+                )
+
+                order.rider = rider
+
+            except User.DoesNotExist:
+
+                pass
+
+
+        # -------------------------------------------------
+        # REMOVE RIDER
+        # -------------------------------------------------
+
+        elif rider_id == '':
+
+            order.rider = None
+
+
+        # -------------------------------------------------
+        # SAVE ORDER
+        # -------------------------------------------------
+
+        order.save()
 
         return redirect(
             'manage_order_detail',
             order_id=order.id
         )
 
+
+    # =====================================================
+    # RENDER PAGE
+    # =====================================================
+
     return render(
         request,
         'accounts/manage_order_detail.html',
         {
             'order': order,
+            'riders': riders,
         }
     )
 
@@ -1327,5 +1479,104 @@ def edit_rider(request, rider_id):
     return render(
         request,
         'accounts/edit_rider.html',
+        context
+    )
+
+
+@login_required
+def rider_order_detail(request, order_id):
+
+    from django.shortcuts import get_object_or_404
+    from orders.models import Order
+
+    # Check rider account
+    if request.user.is_superuser:
+        return redirect('owner_dashboard')
+
+    try:
+        profile = UserProfile.objects.get(
+            user=request.user
+        )
+    except UserProfile.DoesNotExist:
+        logout(request)
+        return redirect('login')
+
+    # Only riders can access this page
+    if profile.role != 'rider':
+        return redirect_user_by_role(profile.role)
+
+    # Get only orders assigned to this rider
+    order = get_object_or_404(
+        Order,
+        id=order_id,
+        rider=request.user
+    )
+
+    # Update delivery status
+    if request.method == 'POST':
+
+        new_status = request.POST.get('status')
+
+        valid_statuses = [
+            'Pending',
+            'Processing',
+            'Shipped',
+            'Delivered',
+        ]
+
+        if new_status in valid_statuses:
+
+            order.status = new_status
+            order.save()
+
+        return redirect(
+            'rider_order_detail',
+            order_id=order.id
+        )
+
+    return render(
+        request,
+        'dashboard/rider_order_detail.html',
+        {
+            'order': order,
+        }
+    )
+
+@login_required
+def rider_delivery_history(request):
+
+    from orders.models import Order
+
+    # Check rider account
+    if request.user.is_superuser:
+        return redirect('owner_dashboard')
+
+    try:
+        profile = UserProfile.objects.get(
+            user=request.user
+        )
+    except UserProfile.DoesNotExist:
+        logout(request)
+        return redirect('login')
+
+    # Only riders can access this page
+    if profile.role != 'rider':
+        return redirect_user_by_role(profile.role)
+
+    # Get delivered orders assigned to this rider
+    delivered_orders = Order.objects.filter(
+        rider=request.user,
+        status='Delivered'
+    ).order_by(
+        '-updated_at'
+    )
+
+    context = {
+        'delivered_orders': delivered_orders,
+    }
+
+    return render(
+        request,
+        'dashboard/rider_delivery_history.html',
         context
     )

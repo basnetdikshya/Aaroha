@@ -1,51 +1,488 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends 'base.html' %}
 
-<head>
+{% block title %}
+Rider Dashboard | AAROHA
+{% endblock %}
 
-    <meta charset="UTF-8">
+{% block content %}
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+<div class="container" style="max-width: 1400px; margin: 40px auto; padding: 0 20px;">
 
-    <title>Delivery Rider Dashboard | Aaroha</title>
+    <!-- Header -->
+    <div style="margin-bottom: 30px;">
 
-</head>
+        <h1 style="
+            margin: 0 0 8px 0;
+            color: #26332D;
+        ">
+            Rider Dashboard
+        </h1>
+
+        <p style="
+            margin: 0;
+            color: #718078;
+            font-size: 16px;
+        ">
+            Welcome, {{ request.user.first_name|default:request.user.username }}
+        </p>
+
+    </div>
 
 
-<body>
+    <!-- Statistics -->
+    <div style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        margin-bottom: 35px;
+    ">
 
-    <h1>Delivery Rider Dashboard</h1>
+        <!-- Total Assigned -->
+        <div style="
+            background: white;
+            border: 1px solid #DDE5DF;
+            border-radius: 12px;
+            padding: 24px;
+        ">
 
-    <h2>
-        Welcome, {{ request.user.username }}
-    </h2>
+            <p style="
+                margin: 0 0 10px 0;
+                color: #718078;
+                font-size: 14px;
+            ">
+                Total Assigned
+            </p>
 
-    <p>
-        You are logged in as Delivery Rider.
-    </p>
+            <h2 style="
+                margin: 0;
+                color: #1F5D42;
+                font-size: 32px;
+            ">
+                {{ total_orders }}
+            </h2>
 
-    <hr>
+        </div>
 
-    <h3>Rider Functions</h3>
 
-    <ul>
-        <li>Assigned Deliveries</li>
-        <li>Customer Locations</li>
-        <li>Delivery Status</li>
-        <li>Delivery History</li>
-        <li>Update Delivery</li>
-    </ul>
+        <!-- Pending -->
+        <div style="
+            background: white;
+            border: 1px solid #DDE5DF;
+            border-radius: 12px;
+            padding: 24px;
+        ">
 
-    <br>
+            <p style="
+                margin: 0 0 10px 0;
+                color: #718078;
+                font-size: 14px;
+            ">
+                Pending
+            </p>
 
-    <a href="{% url 'logout' %}">
-        Logout
-    </a>
+            <h2 style="
+                margin: 0;
+                color: #D99A2B;
+                font-size: 32px;
+            ">
+                {{ pending_orders }}
+            </h2>
 
-</body>
-{% load static %}
+        </div>
 
-<script src="{% static 'js/app.js' %}"></script>
-<script src="{% static 'js/rider.js' %}"></script>
-</html>
+
+        <!-- Processing -->
+        <div style="
+            background: white;
+            border: 1px solid #DDE5DF;
+            border-radius: 12px;
+            padding: 24px;
+        ">
+
+            <p style="
+                margin: 0 0 10px 0;
+                color: #718078;
+                font-size: 14px;
+            ">
+                Processing
+            </p>
+
+            <h2 style="
+                margin: 0;
+                color: #4A90A4;
+                font-size: 32px;
+            ">
+                {{ processing_orders }}
+            </h2>
+
+        </div>
+
+
+        <!-- Delivered -->
+        <div style="
+            background: white;
+            border: 1px solid #DDE5DF;
+            border-radius: 12px;
+            padding: 24px;
+        ">
+
+            <p style="
+                margin: 0 0 10px 0;
+                color: #718078;
+                font-size: 14px;
+            ">
+                Delivered
+            </p>
+
+            <h2 style="
+                margin: 0;
+                color: #2E8B57;
+                font-size: 32px;
+            ">
+                {{ delivered_orders }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- Assigned Orders -->
+    <div style="
+        background: white;
+        border: 1px solid #DDE5DF;
+        border-radius: 12px;
+        overflow: hidden;
+    ">
+
+        <!-- Card Header -->
+        <div style="
+            padding: 25px;
+            border-bottom: 1px solid #DDE5DF;
+        ">
+
+            <h2 style="
+                margin: 0 0 6px 0;
+                color: #26332D;
+            ">
+                Assigned Orders
+            </h2>
+
+            <p style="
+                margin: 0;
+                color: #718078;
+            ">
+                Orders assigned to you for delivery
+            </p>
+
+        </div>
+
+
+        {% if assigned_orders %}
+
+        <div style="
+            overflow-x: auto;
+        ">
+
+            <table style="
+                width: 100%;
+                border-collapse: collapse;
+                min-width: 900px;
+            ">
+
+                <thead>
+
+                    <tr style="
+                        background: #FAF8F2;
+                        border-bottom: 1px solid #DDE5DF;
+                    ">
+
+                        <th style="
+                            padding: 16px;
+                            text-align: left;
+                            color: #26332D;
+                        ">
+                            Order
+                        </th>
+
+                        <th style="
+                            padding: 16px;
+                            text-align: left;
+                            color: #26332D;
+                        ">
+                            Customer
+                        </th>
+
+                        <th style="
+                            padding: 16px;
+                            text-align: left;
+                            color: #26332D;
+                        ">
+                            Phone
+                        </th>
+
+                        <th style="
+                            padding: 16px;
+                            text-align: left;
+                            color: #26332D;
+                        ">
+                            Address
+                        </th>
+
+                        <th style="
+                            padding: 16px;
+                            text-align: left;
+                            color: #26332D;
+                        ">
+                            Amount
+                        </th>
+
+                        <th style="
+                            padding: 16px;
+                            text-align: left;
+                            color: #26332D;
+                        ">
+                            Status
+                        </th>
+
+                        <th style="
+                            padding: 16px;
+                            text-align: left;
+                            color: #26332D;
+                        ">
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for order in assigned_orders %}
+
+                    <tr style="
+                        border-bottom: 1px solid #DDE5DF;
+                    ">
+
+                        <!-- Order -->
+                        <td style="
+                            padding: 16px;
+                            font-weight: 600;
+                        ">
+                            #{{ order.id }}
+                        </td>
+
+
+                        <!-- Customer -->
+                        <td style="
+                            padding: 16px;
+                        ">
+                            {{ order.customer_name }}
+                        </td>
+
+
+                        <!-- Phone -->
+                        <td style="
+                            padding: 16px;
+                        ">
+                            {{ order.phone }}
+                        </td>
+
+
+                        <!-- Address -->
+                        <td style="
+                            padding: 16px;
+                            max-width: 250px;
+                        ">
+                            {{ order.address }}
+
+                            {% if order.city %}
+                                <br>
+                                <span style="
+                                    color: #718078;
+                                    font-size: 13px;
+                                ">
+                                    {{ order.city }}
+                                </span>
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- Amount -->
+                        <td style="
+                            padding: 16px;
+                            white-space: nowrap;
+                        ">
+                            Rs. {{ order.total_amount }}
+                        </td>
+
+
+                        <!-- Status -->
+                        <td style="
+                            padding: 16px;
+                        ">
+
+                            {% if order.status == 'Pending' %}
+
+                                <span style="
+                                    display: inline-block;
+                                    padding: 6px 12px;
+                                    border-radius: 20px;
+                                    background: #FFF3D6;
+                                    color: #A66B00;
+                                    font-size: 13px;
+                                    font-weight: 600;
+                                ">
+                                    Pending
+                                </span>
+
+                            {% elif order.status == 'Processing' %}
+
+                                <span style="
+                                    display: inline-block;
+                                    padding: 6px 12px;
+                                    border-radius: 20px;
+                                    background: #E5F3F7;
+                                    color: #35758A;
+                                    font-size: 13px;
+                                    font-weight: 600;
+                                ">
+                                    Processing
+                                </span>
+
+                            {% elif order.status == 'Shipped' %}
+
+                                <span style="
+                                    display: inline-block;
+                                    padding: 6px 12px;
+                                    border-radius: 20px;
+                                    background: #E8F3EC;
+                                    color: #1F5D42;
+                                    font-size: 13px;
+                                    font-weight: 600;
+                                ">
+                                    Shipped
+                                </span>
+
+                            {% elif order.status == 'Delivered' %}
+
+                                <span style="
+                                    display: inline-block;
+                                    padding: 6px 12px;
+                                    border-radius: 20px;
+                                    background: #E7F5EC;
+                                    color: #2E8B57;
+                                    font-size: 13px;
+                                    font-weight: 600;
+                                ">
+                                    Delivered
+                                </span>
+
+                            {% elif order.status == 'Cancelled' %}
+
+                                <span style="
+                                    display: inline-block;
+                                    padding: 6px 12px;
+                                    border-radius: 20px;
+                                    background: #FBEAEA;
+                                    color: #D9534F;
+                                    font-size: 13px;
+                                    font-weight: 600;
+                                ">
+                                    Cancelled
+                                </span>
+
+                            {% else %}
+
+                                <span style="
+                                    display: inline-block;
+                                    padding: 6px 12px;
+                                    border-radius: 20px;
+                                    background: #F1F3F2;
+                                    color: #718078;
+                                    font-size: 13px;
+                                    font-weight: 600;
+                                ">
+                                    {{ order.status }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- Action -->
+                        <td style="
+                            padding: 16px;
+                            white-space: nowrap;
+                        ">
+
+                            <a
+                                href="{% url 'rider_order_detail' order.id %}"
+                                style="
+                                    display: inline-block;
+                                    padding: 9px 14px;
+                                    background: #1F5D42;
+                                    color: white;
+                                    text-decoration: none;
+                                    border-radius: 8px;
+                                    font-size: 13px;
+                                    font-weight: 600;
+                                "
+                            >
+                                View / Update
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <!-- Empty State -->
+        <div style="
+            padding: 60px 25px;
+            text-align: center;
+        ">
+
+            <div style="
+                font-size: 42px;
+                margin-bottom: 15px;
+            ">
+                🚚
+            </div>
+
+            <h3 style="
+                margin: 0 0 8px 0;
+                color: #26332D;
+            ">
+                No Orders Assigned
+            </h3>
+
+            <p style="
+                margin: 0;
+                color: #718078;
+            ">
+                You currently have no delivery orders assigned to you.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

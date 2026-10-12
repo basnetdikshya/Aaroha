@@ -1,0 +1,416 @@
+
+{% extends "base.html" %}
+
+{% block title %}Customer Report | AAROHA{% endblock %}
+
+{% block content %}
+
+<style>
+    .customer-report {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 32px 24px 56px;
+        color: #26332D;
+    }
+
+    .customer-report * {
+        box-sizing: border-box;
+    }
+
+    .cr-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 28px;
+    }
+
+    .cr-header h1 {
+        margin: 0 0 8px;
+        color: #174832;
+        font-size: 30px;
+    }
+
+    .cr-header p {
+        margin: 0;
+        color: #718078;
+    }
+
+    .cr-header-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .cr-btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 42px;
+        padding: 10px 16px;
+        border: 1px solid #1F5D42;
+        border-radius: 8px;
+        background: #1F5D42;
+        color: #fff;
+        font: inherit;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .cr-btn:hover {
+        background: #174832;
+        border-color: #174832;
+        color: #fff;
+    }
+
+    .cr-panel,
+    .cr-stat {
+        background: #fff;
+        border: 1px solid #DDE5DF;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(23, 72, 50, 0.04);
+    }
+
+    .cr-panel {
+        padding: 24px;
+        margin-bottom: 24px;
+    }
+
+    .cr-panel h2 {
+        margin: 0 0 20px;
+        color: #174832;
+        font-size: 19px;
+    }
+
+    .cr-filters {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+        gap: 16px;
+        align-items: end;
+    }
+
+    .cr-field label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .cr-field input,
+    .cr-field select {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        border: 1px solid #DDE5DF;
+        border-radius: 8px;
+        background: #fff;
+        color: #26332D;
+        font: inherit;
+    }
+
+    .cr-field input:focus,
+    .cr-field select:focus {
+        outline: 2px solid #7BAE8A;
+        outline-offset: 1px;
+    }
+
+    .cr-summary {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 30px;
+    }
+
+    .cr-stat {
+        padding: 22px;
+        min-width: 0;
+    }
+
+    .cr-stat p {
+        margin: 0 0 12px;
+        color: #718078;
+        font-size: 14px;
+    }
+
+    .cr-stat h2 {
+        margin: 0;
+        color: #174832;
+        font-size: 26px;
+        overflow-wrap: anywhere;
+    }
+
+    .cr-table-panel {
+        overflow: hidden;
+        padding: 24px;
+        background: #fff;
+        border: 1px solid #DDE5DF;
+        border-radius: 12px;
+    }
+
+    .cr-table-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+    }
+
+    .cr-table-heading h2 {
+        margin: 0;
+        color: #174832;
+        font-size: 21px;
+    }
+
+    .cr-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .cr-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .cr-table th {
+        padding: 14px 12px;
+        background: #E8F3EC;
+        color: #174832;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .cr-table td {
+        padding: 15px 12px;
+        border-bottom: 1px solid #DDE5DF;
+        font-size: 14px;
+    }
+
+    .cr-table tbody tr:hover {
+        background: #FAF8F2;
+    }
+
+    .cr-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .cr-muted {
+        color: #718078;
+    }
+
+    .cr-empty {
+        padding: 30px 12px !important;
+        text-align: center;
+        color: #718078;
+    }
+
+    @media (max-width: 900px) {
+        .cr-filters {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .cr-summary {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 560px) {
+        .customer-report {
+            padding: 24px 16px 40px;
+        }
+
+        .cr-header h1 {
+            font-size: 25px;
+        }
+
+        .cr-filters,
+        .cr-summary {
+            grid-template-columns: 1fr;
+        }
+
+        .cr-panel,
+        .cr-stat,
+        .cr-table-panel {
+            padding: 18px;
+        }
+
+        .cr-header-actions {
+            width: 100%;
+        }
+
+        .cr-header-actions .cr-btn {
+            flex: 1;
+        }
+
+        .cr-filters .cr-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="customer-report">
+
+    <!-- Page Header -->
+    <header class="cr-header">
+        <div>
+            <h1>Customer Report</h1>
+            <p>Review registered customers, orders, and delivered sales.</p>
+        </div>
+
+        <div class="cr-header-actions">
+            <a href="{% url 'export_customer_report' %}" class="cr-btn">
+                Export CSV
+            </a>
+
+            <a href="{% url 'reports_dashboard' %}" class="cr-btn">
+                Back to Reports
+            </a>
+        </div>
+    </header>
+
+    <!-- Date Filters -->
+    <section class="cr-panel">
+        <h2>Report Filters</h2>
+
+        <form method="GET" class="cr-filters">
+            <div class="cr-field">
+                <label for="period">Report Period</label>
+
+                <select name="period" id="period">
+                    <option value="all" {% if period == 'all' %}selected{% endif %}>
+                        All Time
+                    </option>
+
+                    <option value="today" {% if period == 'today' %}selected{% endif %}>
+                        Today
+                    </option>
+
+                    <option value="month" {% if period == 'month' %}selected{% endif %}>
+                        This Month
+                    </option>
+
+                    <option value="year" {% if period == 'year' %}selected{% endif %}>
+                        This Year
+                    </option>
+
+                    <option value="custom" {% if period == 'custom' %}selected{% endif %}>
+                        Custom Range
+                    </option>
+                </select>
+            </div>
+
+            <div class="cr-field">
+                <label for="start_date">Start Date</label>
+                <input
+                    type="date"
+                    id="start_date"
+                    name="start_date"
+                    value="{{ start_date }}"
+                >
+            </div>
+
+            <div class="cr-field">
+                <label for="end_date">End Date</label>
+                <input
+                    type="date"
+                    id="end_date"
+                    name="end_date"
+                    value="{{ end_date }}"
+                >
+            </div>
+
+            <div>
+                <button type="submit" class="cr-btn">
+                    Apply Filter
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Summary Cards -->
+    <section class="cr-summary">
+        <article class="cr-stat">
+            <p>Registered Customers</p>
+            <h2>{{ total_customers }}</h2>
+        </article>
+
+        <article class="cr-stat">
+            <p>Orders in Selected Period</p>
+            <h2>{{ total_orders }}</h2>
+        </article>
+
+        <article class="cr-stat">
+            <p>Delivered Sales in Selected Period</p>
+            <h2>Rs. {{ total_spent|floatformat:2 }}</h2>
+        </article>
+    </section>
+
+    <!-- Customer Table -->
+    <section class="cr-table-panel">
+        <div class="cr-table-heading">
+            <h2>Customer Activity</h2>
+
+            <span class="cr-muted">
+                {{ customer_stats|length }} customer records
+            </span>
+        </div>
+
+        <div class="cr-table-wrap">
+            <table class="cr-table">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Customer Name</th>
+                        <th>Email</th>
+                        <th>Orders</th>
+                        <th>Delivered Sales</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for customer in customer_stats %}
+                    <tr>
+                        <td>{{ customer.user__username }}</td>
+
+                        <td>
+                            {% if customer.user__first_name or customer.user__last_name %}
+                                {{ customer.user__first_name }} {{ customer.user__last_name }}
+                            {% else %}
+                                {{ customer.user__username }}
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if customer.user__email %}
+                                {{ customer.user__email }}
+                            {% else %}
+                                <span class="cr-muted">Not provided</span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ customer.total_orders }}</td>
+
+                        <td>
+                            Rs. {{ customer.total_spent|default:0|floatformat:2 }}
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="cr-empty">
+                            No customer orders found for this period.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

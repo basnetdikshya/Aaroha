@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Delete Expense | AAROHA
+{% endblock %}
+
+{% block content %}
+
+<div style="
+    max-width: 600px;
+    margin: 60px auto;
+    padding: 0 20px;
+">
+
+    <div style="
+        background: white;
+        border: 1px solid #DDE5DF;
+        border-radius: 12px;
+        padding: 30px;
+        text-align: center;
+    ">
+
+        <h1>
+            Delete Expense
+        </h1>
+
+        <p>
+            Are you sure you want to delete this expense?
+        </p>
+
+        <p>
+            <strong>
+                {{ expense.get_category_display }}
+            </strong>
+            -
+            <strong>
+                Rs. {{ expense.amount }}
+            </strong>
+        </p>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <button
+                type="submit"
+                style="
+                    background: #D9534F;
+                    color: white;
+                    border: none;
+                    padding: 12px 20px;
+                    border-radius: 8px;
+                    font-weight: 600;
+                    cursor: pointer;
+                "
+            >
+                Yes, Delete
+            </button>
+
+            <a
+                href="{% url 'expense_detail' expense.id %}"
+                style="
+                    display: inline-block;
+                    margin-left: 10px;
+                    padding: 12px 20px;
+                    border: 1px solid #DDE5DF;
+                    border-radius: 8px;
+                    text-decoration: none;
+                    color: #26332D;
+                "
+            >
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

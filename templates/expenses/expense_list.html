@@ -1,0 +1,293 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Expense Management | AAROHA
+{% endblock %}
+
+{% block content %}
+
+<div style="
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 0 20px;
+">
+
+    <div style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        gap: 20px;
+        flex-wrap: wrap;
+    ">
+
+        <div>
+
+            <h1 style="
+                margin: 0 0 8px 0;
+                color: #26332D;
+            ">
+                Expense Management
+            </h1>
+
+            <p style="
+                margin: 0;
+                color: #718078;
+            ">
+                Track and manage business expenses.
+            </p>
+
+        </div>
+
+        <a
+            href="{% url 'add_expense' %}"
+            style="
+                background: #1F5D42;
+                color: white;
+                padding: 12px 18px;
+                border-radius: 8px;
+                text-decoration: none;
+                font-weight: 600;
+            "
+        >
+            + Add Expense
+        </a>
+
+    </div>
+
+
+    <!-- Summary -->
+
+    <div style="
+        background: white;
+        border: 1px solid #DDE5DF;
+        border-radius: 12px;
+        padding: 24px;
+        margin-bottom: 25px;
+    ">
+
+        <p style="
+            margin: 0 0 8px 0;
+            color: #718078;
+        ">
+            Total Expenses
+        </p>
+
+        <h2 style="
+            margin: 0;
+            color: #1F5D42;
+        ">
+            Rs. {{ total_expenses }}
+        </h2>
+
+    </div>
+
+
+    <!-- Search -->
+
+    <form
+        method="GET"
+        style="
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        "
+    >
+
+        <input
+            type="text"
+            name="search"
+            value="{{ search_query }}"
+            placeholder="Search expenses..."
+            style="
+                padding: 11px;
+                border: 1px solid #DDE5DF;
+                border-radius: 8px;
+                min-width: 250px;
+            "
+        >
+
+        <select
+            name="category"
+            style="
+                padding: 11px;
+                border: 1px solid #DDE5DF;
+                border-radius: 8px;
+            "
+        >
+
+            <option value="">
+                All Categories
+            </option>
+
+            {% for value, label in categories %}
+
+                <option
+                    value="{{ value }}"
+                    {% if category_filter == value %}
+                        selected
+                    {% endif %}
+                >
+                    {{ label }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button
+            type="submit"
+            style="
+                background: #1F5D42;
+                color: white;
+                border: none;
+                padding: 11px 18px;
+                border-radius: 8px;
+                font-weight: 600;
+            "
+        >
+            Search
+        </button>
+
+        <a
+            href="{% url 'expense_list' %}"
+            style="
+                padding: 11px 18px;
+                border: 1px solid #DDE5DF;
+                border-radius: 8px;
+                text-decoration: none;
+                color: #26332D;
+                background: white;
+            "
+        >
+            Clear
+        </a>
+
+    </form>
+
+
+    <!-- Expense Table -->
+
+    <div style="
+        background: white;
+        border: 1px solid #DDE5DF;
+        border-radius: 12px;
+        overflow-x: auto;
+    ">
+
+        <table style="
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        ">
+
+            <thead>
+
+                <tr style="
+                    background: #FAF8F2;
+                    border-bottom: 1px solid #DDE5DF;
+                ">
+
+                    <th style="padding: 15px; text-align: left;">
+                        Date
+                    </th>
+
+                    <th style="padding: 15px; text-align: left;">
+                        Category
+                    </th>
+
+                    <th style="padding: 15px; text-align: left;">
+                        Description
+                    </th>
+
+                    <th style="padding: 15px; text-align: left;">
+                        Amount
+                    </th>
+
+                    <th style="padding: 15px; text-align: left;">
+                        Payment
+                    </th>
+
+                    <th style="padding: 15px; text-align: left;">
+                        Action
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for expense in expenses %}
+
+                <tr style="
+                    border-bottom: 1px solid #DDE5DF;
+                ">
+
+                    <td style="padding: 15px;">
+                        {{ expense.date|date:"M d, Y" }}
+                    </td>
+
+                    <td style="padding: 15px;">
+                        {{ expense.get_category_display }}
+                    </td>
+
+                    <td style="padding: 15px;">
+                        {{ expense.description|default:"-" }}
+                    </td>
+
+                    <td style="padding: 15px; font-weight: 600;">
+                        Rs. {{ expense.amount }}
+                    </td>
+
+                    <td style="padding: 15px;">
+                        {{ expense.get_payment_method_display }}
+                    </td>
+
+                    <td style="padding: 15px;">
+
+                        <a
+                            href="{% url 'expense_detail' expense.id %}"
+                            style="
+                                color: #1F5D42;
+                                text-decoration: none;
+                                font-weight: 600;
+                            "
+                        >
+                            View
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td
+                        colspan="6"
+                        style="
+                            padding: 50px;
+                            text-align: center;
+                            color: #718078;
+                        "
+                    >
+                        No expenses found.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

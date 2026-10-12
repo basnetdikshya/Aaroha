@@ -1,7 +1,9 @@
 {% extends 'base.html' %}
 
 {% block title %}
+
 AAROHA | Order #{{ order.id }}
+
 {% endblock %}
 
 {% block content %}
@@ -9,6 +11,10 @@ AAROHA | Order #{{ order.id }}
 <section class="page-section">
 
     <div class="container">
+
+        <!-- =====================================================
+             PAGE HEADER
+        ====================================================== -->
 
         <div class="page-header">
 
@@ -21,7 +27,9 @@ AAROHA | Order #{{ order.id }}
                     ← Back to Orders
                 </a>
 
-                <h1>Order #{{ order.id }}</h1>
+                <h1>
+                    Order #{{ order.id }}
+                </h1>
 
                 <p>
                     Order placed on
@@ -33,35 +41,74 @@ AAROHA | Order #{{ order.id }}
         </div>
 
 
+        <!-- =====================================================
+             ORDER MANAGEMENT GRID
+        ====================================================== -->
+
         <div class="order-management-grid">
 
 
-            <!-- CUSTOMER INFORMATION -->
+            <!-- =================================================
+                 CUSTOMER INFORMATION
+            ================================================== -->
 
             <div class="management-card">
 
-                <h2>Customer Information</h2>
+                <h2>
+                    Customer Information
+                </h2>
 
                 <div class="customer-info">
 
                     <div>
-                        <span>Name</span>
-                        <strong>{{ order.customer_name }}</strong>
+
+                        <span>
+                            Name
+                        </span>
+
+                        <strong>
+                            {{ order.customer_name }}
+                        </strong>
+
                     </div>
 
-                    <div>
-                        <span>Phone</span>
-                        <strong>{{ order.phone }}</strong>
-                    </div>
 
                     <div>
-                        <span>City</span>
-                        <strong>{{ order.city }}</strong>
+
+                        <span>
+                            Phone
+                        </span>
+
+                        <strong>
+                            {{ order.phone }}
+                        </strong>
+
                     </div>
 
+
                     <div>
-                        <span>Address</span>
-                        <strong>{{ order.address }}</strong>
+
+                        <span>
+                            City
+                        </span>
+
+                        <strong>
+                            {{ order.city }}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Address
+                        </span>
+
+                        <strong>
+                            {{ order.address }}
+                        </strong>
+
                     </div>
 
                 </div>
@@ -69,11 +116,15 @@ AAROHA | Order #{{ order.id }}
             </div>
 
 
-            <!-- ORDER STATUS -->
+            <!-- =================================================
+                 ORDER STATUS
+            ================================================== -->
 
             <div class="management-card">
 
-                <h2>Order Status</h2>
+                <h2>
+                    Order Status
+                </h2>
 
                 <form method="POST">
 
@@ -89,37 +140,67 @@ AAROHA | Order #{{ order.id }}
                         class="status-select"
                     >
 
-                        <option value="Pending"
-                            {% if order.status == 'Pending' %}selected{% endif %}>
+                        <option
+                            value="Pending"
+                            {% if order.status == 'Pending' %}
+                                selected
+                            {% endif %}
+                        >
                             Pending
                         </option>
 
-                        <option value="Confirmed"
-                            {% if order.status == 'Confirmed' %}selected{% endif %}>
+
+                        <option
+                            value="Confirmed"
+                            {% if order.status == 'Confirmed' %}
+                                selected
+                            {% endif %}
+                        >
                             Confirmed
                         </option>
 
-                        <option value="Processing"
-                            {% if order.status == 'Processing' %}selected{% endif %}>
+
+                        <option
+                            value="Processing"
+                            {% if order.status == 'Processing' %}
+                                selected
+                            {% endif %}
+                        >
                             Processing
                         </option>
 
-                        <option value="Shipped"
-                            {% if order.status == 'Shipped' %}selected{% endif %}>
+
+                        <option
+                            value="Shipped"
+                            {% if order.status == 'Shipped' %}
+                                selected
+                            {% endif %}
+                        >
                             Shipped
                         </option>
 
-                        <option value="Delivered"
-                            {% if order.status == 'Delivered' %}selected{% endif %}>
+
+                        <option
+                            value="Delivered"
+                            {% if order.status == 'Delivered' %}
+                                selected
+                            {% endif %}
+                        >
                             Delivered
                         </option>
 
-                        <option value="Cancelled"
-                            {% if order.status == 'Cancelled' %}selected{% endif %}>
+
+                        <option
+                            value="Cancelled"
+                            {% if order.status == 'Cancelled' %}
+                                selected
+                            {% endif %}
+                        >
                             Cancelled
                         </option>
 
                     </select>
+
 
                     <button
                         type="submit"
@@ -133,11 +214,171 @@ AAROHA | Order #{{ order.id }}
             </div>
 
 
-            <!-- ORDER ITEMS -->
+            <!-- =================================================
+                 RIDER ASSIGNMENT
+            ================================================== -->
+
+            <div class="management-card">
+
+                <h2>
+                    Rider Assignment
+                </h2>
+
+
+                <!-- CURRENT RIDER -->
+
+                <div style="
+                    margin-bottom: 18px;
+                    padding: 12px 14px;
+                    background: #FAF8F2;
+                    border: 1px solid #DDE5DF;
+                    border-radius: 8px;
+                ">
+
+                    <span style="
+                        display: block;
+                        margin-bottom: 5px;
+                        color: #718078;
+                        font-size: 12px;
+                    ">
+                        Currently Assigned Rider
+                    </span>
+
+
+                    {% if order.rider %}
+
+                        <strong style="
+                            color: #26332D;
+                            font-size: 14px;
+                        ">
+
+                            {% if order.rider.first_name or order.rider.last_name %}
+
+                                {{ order.rider.first_name }}
+                                {{ order.rider.last_name }}
+
+                                <span style="
+                                    color: #718078;
+                                    font-weight: 400;
+                                ">
+                                    ({{ order.rider.username }})
+                                </span>
+
+                            {% else %}
+
+                                {{ order.rider.username }}
+
+                            {% endif %}
+
+                        </strong>
+
+                    {% else %}
+
+                        <span style="
+                            color: #718078;
+                            font-size: 14px;
+                        ">
+                            No rider assigned
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- ASSIGN RIDER FORM -->
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+
+                    <label
+                        for="rider"
+                        style="
+                            display: block;
+                            margin-bottom: 7px;
+                            color: #26332D;
+                            font-size: 14px;
+                            font-weight: 600;
+                        "
+                    >
+                        Select Rider
+                    </label>
+
+
+                    <select
+                        name="rider"
+                        id="rider"
+                        style="
+                            width: 100%;
+                            box-sizing: border-box;
+                            padding: 11px 13px;
+                            margin-bottom: 15px;
+                            border: 1px solid #DDE5DF;
+                            border-radius: 8px;
+                            background: #FFFFFF;
+                            color: #26332D;
+                            font-size: 14px;
+                        "
+                    >
+
+                        <option value="">
+                            -- No Rider / Remove Assignment --
+                        </option>
+
+
+                        {% for rider in riders %}
+
+                            <option
+                                value="{{ rider.id }}"
+                                {% if order.rider and order.rider.id == rider.id %}
+                                    selected
+                                {% endif %}
+                            >
+
+                                {% if rider.first_name or rider.last_name %}
+
+                                    {{ rider.first_name }}
+                                    {{ rider.last_name }}
+
+                                    ({{ rider.username }})
+
+                                {% else %}
+
+                                    {{ rider.username }}
+
+                                {% endif %}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+                        Save Rider Assignment
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- =================================================
+                 ORDER ITEMS
+            ================================================== -->
 
             <div class="management-card order-items-card">
 
-                <h2>Order Items</h2>
+                <h2>
+                    Order Items
+                </h2>
+
 
                 <div class="order-items-list">
 
@@ -156,6 +397,7 @@ AAROHA | Order #{{ order.id }}
                             </span>
 
                         </div>
+
 
                         <div>
 
@@ -185,6 +427,7 @@ AAROHA | Order #{{ order.id }}
                 </div>
 
             </div>
+
 
         </div>
 

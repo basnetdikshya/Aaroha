@@ -1,0 +1,272 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Rider Order Detail | AAROHA
+{% endblock %}
+
+{% block content %}
+
+<div class="container" style="max-width: 1100px; margin: 40px auto; padding: 0 20px;">
+
+    <!-- Header -->
+    <div style="margin-bottom: 30px;">
+
+        <a href="{% url 'rider_dashboard' %}"
+           style="text-decoration: none; color: #1F5D42; font-weight: 600;">
+            ← Back to Rider Dashboard
+        </a>
+
+        <h1 style="margin-top: 18px; margin-bottom: 8px;">
+            Order #{{ order.id }}
+        </h1>
+
+        <p style="color: #718078;">
+            View order details and update delivery status.
+        </p>
+
+    </div>
+
+
+    <!-- Order Information -->
+    <div style="
+        background: white;
+        border: 1px solid #DDE5DF;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 25px;
+    ">
+
+        <h2 style="margin-top: 0;">
+            Customer Information
+        </h2>
+
+        <div style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        ">
+
+            <div>
+                <strong>Customer Name</strong>
+                <p>{{ order.customer_name }}</p>
+            </div>
+
+            <div>
+                <strong>Phone</strong>
+                <p>{{ order.phone }}</p>
+            </div>
+
+            <div>
+                <strong>City</strong>
+                <p>{{ order.city }}</p>
+            </div>
+
+            <div>
+                <strong>Address</strong>
+                <p>{{ order.address }}</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Delivery Status -->
+    <div style="
+        background: white;
+        border: 1px solid #DDE5DF;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 25px;
+    ">
+
+        <h2 style="margin-top: 0;">
+            Delivery Status
+        </h2>
+
+        <p>
+            Current Status:
+
+            <strong>
+                {{ order.status }}
+            </strong>
+        </p>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label for="status">
+                <strong>Update Status</strong>
+            </label>
+
+            <select
+                name="status"
+                id="status"
+                style="
+                    display: block;
+                    width: 100%;
+                    max-width: 400px;
+                    padding: 12px;
+                    margin-top: 10px;
+                    margin-bottom: 15px;
+                    border: 1px solid #DDE5DF;
+                    border-radius: 8px;
+                    background: white;
+                "
+            >
+
+                <option value="Pending"
+                    {% if order.status == 'Pending' %}selected{% endif %}>
+                    Pending
+                </option>
+
+                <option value="Processing"
+                    {% if order.status == 'Processing' %}selected{% endif %}>
+                    Processing
+                </option>
+
+                <option value="Shipped"
+                    {% if order.status == 'Shipped' %}selected{% endif %}>
+                    Shipped
+                </option>
+
+                <option value="Delivered"
+                    {% if order.status == 'Delivered' %}selected{% endif %}>
+                    Delivered
+                </option>
+
+            </select>
+
+
+            <button
+                type="submit"
+                style="
+                    background: #1F5D42;
+                    color: white;
+                    border: none;
+                    padding: 12px 22px;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    font-weight: 600;
+                "
+            >
+                Update Delivery Status
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- Order Items -->
+    <div style="
+        background: white;
+        border: 1px solid #DDE5DF;
+        border-radius: 12px;
+        padding: 25px;
+    ">
+
+        <h2 style="margin-top: 0;">
+            Order Items
+        </h2>
+
+
+        {% if order.items.all %}
+
+            <div style="overflow-x: auto;">
+
+                <table style="
+                    width: 100%;
+                    border-collapse: collapse;
+                ">
+
+                    <thead>
+
+                        <tr style="
+                            border-bottom: 2px solid #DDE5DF;
+                            text-align: left;
+                        ">
+
+                            <th style="padding: 12px;">
+                                Product
+                            </th>
+
+                            <th style="padding: 12px;">
+                                Quantity
+                            </th>
+
+                            <th style="padding: 12px;">
+                                Price
+                            </th>
+
+                            <th style="padding: 12px;">
+                                Subtotal
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for item in order.items.all %}
+
+                        <tr style="
+                            border-bottom: 1px solid #DDE5DF;
+                        ">
+
+                            <td style="padding: 12px;">
+                                {{ item.product.name }}
+                            </td>
+
+                            <td style="padding: 12px;">
+                                {{ item.quantity }}
+                            </td>
+
+                            <td style="padding: 12px;">
+                                Rs. {{ item.price }}
+                            </td>
+
+                            <td style="padding: 12px;">
+                                Rs. {{ item.get_subtotal }}
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div style="
+                text-align: right;
+                margin-top: 20px;
+                font-size: 20px;
+            ">
+
+                <strong>
+                    Total: Rs. {{ order.total_amount }}
+                </strong>
+
+            </div>
+
+        {% else %}
+
+            <p style="color: #718078;">
+                No items found for this order.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

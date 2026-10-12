@@ -1,0 +1,414 @@
+
+{% extends "base.html" %}
+
+{% block title %}Reports & Analytics | AAROHA{% endblock %}
+
+{% block content %}
+
+<style>
+    .reports-page {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 32px 24px 56px;
+        color: #26332D;
+    }
+
+    .reports-page * {
+        box-sizing: border-box;
+    }
+
+    .reports-heading {
+        margin-bottom: 26px;
+    }
+
+    .reports-heading h1 {
+        margin: 0 0 8px;
+        font-size: 30px;
+        color: #174832;
+    }
+
+    .reports-heading p {
+        margin: 0;
+        color: #718078;
+    }
+
+    .reports-panel,
+    .reports-stat,
+    .reports-card {
+        background: #fff;
+        border: 1px solid #DDE5DF;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(23, 72, 50, 0.04);
+    }
+
+    .reports-panel {
+        padding: 24px;
+        margin-bottom: 24px;
+    }
+
+    .reports-panel h2 {
+        margin: 0 0 20px;
+        color: #174832;
+        font-size: 19px;
+    }
+
+    .reports-filter {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr auto;
+        gap: 18px;
+        align-items: end;
+    }
+
+    .reports-field label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .reports-field input,
+    .reports-field select {
+        display: block;
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        border: 1px solid #DDE5DF;
+        border-radius: 8px;
+        background: #fff;
+        color: #26332D;
+        font: inherit;
+    }
+
+    .reports-field input:focus,
+    .reports-field select:focus {
+        outline: 2px solid #7BAE8A;
+        outline-offset: 1px;
+    }
+
+    .reports-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 11px 17px;
+        border: 1px solid #1F5D42;
+        border-radius: 8px;
+        background: #1F5D42;
+        color: #fff;
+        font: inherit;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        text-align: center;
+    }
+
+    .reports-btn:hover {
+        background: #174832;
+        color: #fff;
+    }
+
+    .reports-filter .reports-btn {
+        white-space: nowrap;
+    }
+
+    .reports-summary {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 34px;
+    }
+
+    .reports-stat {
+        min-width: 0;
+        padding: 22px;
+    }
+
+    .reports-stat-label {
+        margin: 0 0 12px;
+        color: #718078;
+        font-size: 14px;
+    }
+
+    .reports-stat-value {
+        margin: 0;
+        color: #174832;
+        font-size: 25px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+    .reports-section-title {
+        margin: 0 0 18px;
+        color: #174832;
+        font-size: 23px;
+    }
+
+    .reports-cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .reports-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 0;
+        padding: 24px;
+    }
+
+    .reports-card h3 {
+        margin: 0 0 10px;
+        color: #174832;
+        font-size: 19px;
+    }
+
+    .reports-card p {
+        flex: 1;
+        margin: 0 0 22px;
+        color: #718078;
+        line-height: 1.6;
+    }
+
+    .reports-card .reports-btn {
+        margin-top: auto;
+    }
+
+    .reports-btn-disabled {
+        background: #F0F2F0;
+        color: #718078;
+        border-color: #DDE5DF;
+        cursor: not-allowed;
+    }
+
+    @media (max-width: 1000px) {
+        .reports-summary {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .reports-cards {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .reports-filter {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 560px) {
+        .reports-page {
+            padding: 24px 16px 40px;
+        }
+
+        .reports-heading h1 {
+            font-size: 25px;
+        }
+
+        .reports-summary,
+        .reports-cards,
+        .reports-filter {
+            grid-template-columns: 1fr;
+        }
+
+        .reports-panel,
+        .reports-stat,
+        .reports-card {
+            padding: 18px;
+        }
+
+        .reports-filter .reports-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="reports-page">
+
+    <!-- Page Header -->
+    <header class="reports-heading">
+        <h1>Reports &amp; Analytics</h1>
+        <p>Monitor your grocery business performance.</p>
+    </header>
+
+    <!-- Date Filter -->
+    <section class="reports-panel">
+        <h2>Report Filters</h2>
+
+        <form method="GET" class="reports-filter">
+
+            <div class="reports-field">
+                <label for="period">Report Period</label>
+
+                <select name="period" id="period">
+                    <option value="today"
+                        {% if period == 'today' %}selected{% endif %}>
+                        Today
+                    </option>
+
+                    <option value="month"
+                        {% if period == 'month' %}selected{% endif %}>
+                        This Month
+                    </option>
+
+                    <option value="year"
+                        {% if period == 'year' %}selected{% endif %}>
+                        This Year
+                    </option>
+
+                    <option value="custom"
+                        {% if period == 'custom' %}selected{% endif %}>
+                        Custom Range
+                    </option>
+                </select>
+            </div>
+
+            <div class="reports-field">
+                <label for="start_date">Start Date</label>
+
+                <input
+                    type="date"
+                    name="start_date"
+                    id="start_date"
+                    value="{{ start_date }}"
+                >
+            </div>
+
+            <div class="reports-field">
+                <label for="end_date">End Date</label>
+
+                <input
+                    type="date"
+                    name="end_date"
+                    id="end_date"
+                    value="{{ end_date }}"
+                >
+            </div>
+
+            <div>
+                <button type="submit" class="reports-btn">
+                    Apply Filter
+                </button>
+            </div>
+
+        </form>
+    </section>
+
+    <!-- Summary Cards -->
+    <section class="reports-summary">
+
+        <article class="reports-stat">
+            <p class="reports-stat-label">Total Sales</p>
+            <h2 class="reports-stat-value">
+                Rs. {{ total_sales|floatformat:2 }}
+            </h2>
+        </article>
+
+        <article class="reports-stat">
+            <p class="reports-stat-label">Total Purchases</p>
+            <h2 class="reports-stat-value">
+                Rs. {{ total_purchases|floatformat:2 }}
+            </h2>
+        </article>
+
+        <article class="reports-stat">
+            <p class="reports-stat-label">Total Expenses</p>
+            <h2 class="reports-stat-value">
+                Rs. {{ total_expenses|floatformat:2 }}
+            </h2>
+        </article>
+
+        <article class="reports-stat">
+            <p class="reports-stat-label">Total Profit</p>
+            <h2 class="reports-stat-value">
+                Rs. {{ total_profit|floatformat:2 }}
+            </h2>
+        </article>
+
+        <article class="reports-stat">
+            <p class="reports-stat-label">Total Orders</p>
+            <h2 class="reports-stat-value">{{ total_orders }}</h2>
+        </article>
+
+        <article class="reports-stat">
+            <p class="reports-stat-label">Total Customers</p>
+            <h2 class="reports-stat-value">{{ total_customers }}</h2>
+        </article>
+
+        <article class="reports-stat">
+            <p class="reports-stat-label">Total Products</p>
+            <h2 class="reports-stat-value">{{ total_products }}</h2>
+        </article>
+
+    </section>
+
+    <!-- Individual Reports -->
+    <h2 class="reports-section-title">Detailed Reports</h2>
+
+    <section class="reports-cards">
+
+        <!-- Sales Report -->
+        <article class="reports-card">
+            <h3>Sales Report</h3>
+            <p>Review sales totals and delivered orders.</p>
+
+            <a href="{% url 'sales_report' %}" class="reports-btn">
+                View Sales Report
+            </a>
+        </article>
+
+        <!-- Order Report -->
+        <article class="reports-card">
+            <h3>Order Report</h3>
+            <p>Review order counts and order statuses.</p>
+
+            <a href="{% url 'order_report' %}" class="reports-btn">
+                View Order Report
+            </a>
+        </article>
+
+        <!-- Inventory Report -->
+        <article class="reports-card">
+            <h3>Inventory Report</h3>
+            <p>Check product stock and low-stock items.</p>
+
+            <a href="{% url 'inventory_report' %}" class="reports-btn">
+                View Inventory Report
+            </a>
+        </article>
+
+        <!-- Purchase Report -->
+        <article class="reports-card">
+            <h3>Purchase Report</h3>
+            <p>Review supplier purchases and purchase amounts.</p>
+
+            <a href="{% url 'purchase_report' %}" class="reports-btn">
+                View Purchase Report
+            </a>
+        </article>
+
+        <!-- Expense Report -->
+        <article class="reports-card">
+            <h3>Expense Report</h3>
+            <p>Review business expenses by category and date.</p>
+
+            <a href="{% url 'expense_report' %}" class="reports-btn">
+                View Expense Report
+            </a>
+        </article>
+
+        <!-- Customer Report -->
+        <article class="reports-card">
+            <h3>Customer Report</h3>
+            <p>Review customer activity and order information.</p>
+
+           <a href="{% url 'customer_report' %}" class="reports-btn">
+    View Customer Report
+</a>
+        </article>
+
+    </section>
+
+</div>
+
+{% endblock %}
+

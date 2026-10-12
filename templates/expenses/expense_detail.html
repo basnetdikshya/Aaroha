@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Expense Detail | AAROHA
+{% endblock %}
+
+{% block content %}
+
+<div style="
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+">
+
+    <a
+        href="{% url 'expense_list' %}"
+        style="
+            color: #1F5D42;
+            text-decoration: none;
+            font-weight: 600;
+        "
+    >
+        ← Back to Expenses
+    </a>
+
+
+    <div style="
+        background: white;
+        border: 1px solid #DDE5DF;
+        border-radius: 12px;
+        padding: 30px;
+        margin-top: 20px;
+    ">
+
+        <div style="
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        ">
+
+            <h1>
+                Expense Details
+            </h1>
+
+            <div>
+
+                <a
+                    href="{% url 'edit_expense' expense.id %}"
+                    style="
+                        background: #1F5D42;
+                        color: white;
+                        padding: 10px 16px;
+                        border-radius: 8px;
+                        text-decoration: none;
+                    "
+                >
+                    Edit
+                </a>
+
+                <a
+                    href="{% url 'delete_expense' expense.id %}"
+                    style="
+                        background: #D9534F;
+                        color: white;
+                        padding: 10px 16px;
+                        border-radius: 8px;
+                        text-decoration: none;
+                        margin-left: 8px;
+                    "
+                >
+                    Delete
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <hr>
+
+
+        <p>
+            <strong>Date:</strong>
+            {{ expense.date|date:"M d, Y" }}
+        </p>
+
+        <p>
+            <strong>Category:</strong>
+            {{ expense.get_category_display }}
+        </p>
+
+        <p>
+            <strong>Description:</strong>
+            {{ expense.description|default:"-" }}
+        </p>
+
+        <p>
+            <strong>Amount:</strong>
+            Rs. {{ expense.amount }}
+        </p>
+
+        <p>
+            <strong>Payment Method:</strong>
+            {{ expense.get_payment_method_display }}
+        </p>
+
+        <p>
+            <strong>Created By:</strong>
+            {{ expense.created_by.username|default:"-" }}
+        </p>
+
+        <p>
+            <strong>Created:</strong>
+            {{ expense.created_at|date:"M d, Y H:i" }}
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

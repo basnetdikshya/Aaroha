@@ -64,4 +64,7 @@ urlpatterns = [
    path('riders/add/',views.add_rider,name='add_rider'),
    path('riders/<int:rider_id>/toggle-status/',views.toggle_rider_status,name='toggle_rider_status'),
    path('riders/<int:rider_id>/edit/',views.edit_rider,name='edit_rider'),
+   path('rider/order/<int:order_id>/',views.rider_order_detail, name='rider_order_detail'),
+   path(
+    'rider/history/',views.rider_delivery_history,name='rider_delivery_history'),
 ]
