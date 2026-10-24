@@ -1,9 +1,9 @@
+
 {% extends 'base.html' %}
 
 {% block title %}
 AAROHA | Order Details
 {% endblock %}
-
 
 {% block content %}
 
@@ -19,13 +19,9 @@ AAROHA | Order Details
                 ← Back to My Orders
             </a>
 
-            <span class="section-label">
-                ORDER DETAILS
-            </span>
+            <span class="section-label">ORDER DETAILS</span>
 
-            <h1>
-                Order #{{ order.id }}
-            </h1>
+            <h1>Order #{{ order.id }}</h1>
 
             <p>
                 Placed on {{ order.created_at|date:"F d, Y" }}
@@ -33,510 +29,277 @@ AAROHA | Order Details
 
         </div>
 
+        <!-- ORDER TRACKING -->
 
-        <!-- ORDER STATUS -->
-
-        <!-- <div class="tracking-card">
+        <div class="tracking-card">
 
             <div class="tracking-header">
-
                 <div>
-                    <span class="tracking-label">
-                        ORDER STATUS
-                    </span>
-
-                    <h2>
-                        {{ order.status }}
-                    </h2>
+                    <span class="tracking-label">ORDER STATUS</span>
+                    <h2>{{ order.status }}</h2>
                 </div>
-
-            </div> -->
-            
-            ```django
-<!-- ORDER STATUS -->
-
-<div class="tracking-card">
-
-    <div class="tracking-header">
-
-        <div>
-
-            <span class="tracking-label">
-                ORDER STATUS
-            </span>
-
-            <h2>
-                {{ order.status }}
-            </h2>
-
-        </div>
-
-    </div>
-
-
-    {% if order.status == 'Cancelled' %}
-
-        <!-- CANCELLED ORDER -->
-
-        <div class="tracking cancelled-tracking">
-
-            <div class="tracking-step completed">
-
-                <div class="tracking-circle">
-                    ✓
-                </div>
-
-                <span>
-                    Order Placed
-                </span>
-
             </div>
 
+            {% if order.status == 'Cancelled' %}
 
-            <div class="tracking-line"></div>
+                <div class="tracking cancelled-tracking">
 
-
-            <div class="tracking-step cancelled-step">
-
-                <div class="tracking-circle">
-                    ✕
-                </div>
-
-                <span>
-                    Cancelled
-                </span>
-
-            </div>
-
-        </div>
-
-
-    {% else %}
-
-        <!-- NORMAL ORDER TRACKING -->
-
-        <div class="tracking">
-
-            <!-- ORDER PLACED -->
-
-            <div class="tracking-step
-                {% if order.status == 'Pending' or order.status == 'Confirmed' or order.status == 'Processing' or order.status == 'Shipped' or order.status == 'Delivered' %}
-                completed
-                {% endif %}">
-
-                <div class="tracking-circle">
-                    ✓
-                </div>
-
-                <span>
-                    Order Placed
-                </span>
-
-            </div>
-
-
-            <div class="tracking-line"></div>
-
-
-            <!-- CONFIRMED -->
-
-            <div class="tracking-step
-                {% if order.status == 'Confirmed' or order.status == 'Processing' or order.status == 'Shipped' or order.status == 'Delivered' %}
-                completed
-                {% endif %}">
-
-                <div class="tracking-circle">
-
-                    {% if order.status == 'Confirmed' or order.status == 'Processing' or order.status == 'Shipped' or order.status == 'Delivered' %}
-                        ✓
-                    {% else %}
-                        2
-                    {% endif %}
-
-                </div>
-
-                <span>
-                    Confirmed
-                </span>
-
-            </div>
-
-
-            <div class="tracking-line"></div>
-
-
-            <!-- PROCESSING -->
-
-            <div class="tracking-step
-                {% if order.status == 'Processing' or order.status == 'Shipped' or order.status == 'Delivered' %}
-                completed
-                {% endif %}">
-
-                <div class="tracking-circle">
-
-                    {% if order.status == 'Processing' or order.status == 'Shipped' or order.status == 'Delivered' %}
-                        ✓
-                    {% else %}
-                        3
-                    {% endif %}
-
-                </div>
-
-                <span>
-                    Processing
-                </span>
-
-            </div>
-
-
-            <div class="tracking-line"></div>
-
-
-            <!-- SHIPPED -->
-
-            <div class="tracking-step
-                {% if order.status == 'Shipped' or order.status == 'Delivered' %}
-                completed
-                {% endif %}">
-
-                <div class="tracking-circle">
-
-                    {% if order.status == 'Shipped' or order.status == 'Delivered' %}
-                        ✓
-                    {% else %}
-                        4
-                    {% endif %}
-
-                </div>
-
-                <span>
-                    Shipped
-                </span>
-
-            </div>
-
-
-            <div class="tracking-line"></div>
-
-
-            <!-- DELIVERED -->
-
-            <div class="tracking-step
-                {% if order.status == 'Delivered' %}
-                completed
-                {% endif %}">
-
-                <div class="tracking-circle">
-
-                    {% if order.status == 'Delivered' %}
-                        ✓
-                    {% else %}
-                        5
-                    {% endif %}
-
-                </div>
-
-                <span>
-                    Delivered
-                </span>
-
-            </div>
-
-        </div>
-
-    {% endif %}
-
-</div>
-```
-
-
-            <!-- TRACKING -->
-
-            <div class="tracking">
-
-                <div class="tracking-step
-                    {% if order.status == 'Pending' or order.status == 'Confirmed' or order.status == 'Processing' or order.status == 'Shipped' or order.status == 'Delivered' %}
-                    completed
-                    {% endif %}">
-
-                    <div class="tracking-circle">
-                        ✓
+                    <div class="tracking-step completed">
+                        <div class="tracking-circle">✓</div>
+                        <span>Order Placed</span>
                     </div>
 
-                    <span>
-                        Order Placed
-                    </span>
+                    <div class="tracking-line"></div>
+
+                    <div class="tracking-step cancelled-step">
+                        <div class="tracking-circle">✕</div>
+                        <span>Cancelled</span>
+                    </div>
 
                 </div>
 
+            {% else %}
 
-                <div class="tracking-line"></div>
+                <div class="tracking">
 
+                    <!-- ORDER PLACED -->
 
-                <div class="tracking-step
-                    {% if order.status == 'Confirmed' or order.status == 'Processing' or order.status == 'Shipped' or order.status == 'Delivered' %}
-                    completed
-                    {% endif %}">
+                    <div class="tracking-step completed">
+                        <div class="tracking-circle">✓</div>
+                        <span>Order Placed</span>
+                    </div>
 
-                    <div class="tracking-circle">
+                    <div class="tracking-line"></div>
+
+                    <!-- CONFIRMED -->
+
+                    <div class="tracking-step
                         {% if order.status == 'Confirmed' or order.status == 'Processing' or order.status == 'Shipped' or order.status == 'Delivered' %}
-                            ✓
-                        {% else %}
-                            2
-                        {% endif %}
+                            completed
+                        {% endif %}">
+
+                        <div class="tracking-circle">
+                            {% if order.status == 'Confirmed' or order.status == 'Processing' or order.status == 'Shipped' or order.status == 'Delivered' %}
+                                ✓
+                            {% else %}
+                                2
+                            {% endif %}
+                        </div>
+
+                        <span>Confirmed</span>
                     </div>
 
-                    <span>
-                        Confirmed
-                    </span>
+                    <div class="tracking-line"></div>
 
-                </div>
+                    <!-- PROCESSING -->
 
-
-                <div class="tracking-line"></div>
-
-
-                <div class="tracking-step
-                    {% if order.status == 'Processing' or order.status == 'Shipped' or order.status == 'Delivered' %}
-                    completed
-                    {% endif %}">
-
-                    <div class="tracking-circle">
+                    <div class="tracking-step
                         {% if order.status == 'Processing' or order.status == 'Shipped' or order.status == 'Delivered' %}
-                            ✓
-                        {% else %}
-                            3
-                        {% endif %}
+                            completed
+                        {% endif %}">
+
+                        <div class="tracking-circle">
+                            {% if order.status == 'Processing' or order.status == 'Shipped' or order.status == 'Delivered' %}
+                                ✓
+                            {% else %}
+                                3
+                            {% endif %}
+                        </div>
+
+                        <span>Processing</span>
                     </div>
 
-                    <span>
-                        Processing
-                    </span>
+                    <div class="tracking-line"></div>
 
-                </div>
+                    <!-- SHIPPED -->
 
-
-                <div class="tracking-line"></div>
-
-
-                <div class="tracking-step
-                    {% if order.status == 'Shipped' or order.status == 'Delivered' %}
-                    completed
-                    {% endif %}">
-
-                    <div class="tracking-circle">
+                    <div class="tracking-step
                         {% if order.status == 'Shipped' or order.status == 'Delivered' %}
-                            ✓
-                        {% else %}
-                            4
-                        {% endif %}
+                            completed
+                        {% endif %}">
+
+                        <div class="tracking-circle">
+                            {% if order.status == 'Shipped' or order.status == 'Delivered' %}
+                                ✓
+                            {% else %}
+                                4
+                            {% endif %}
+                        </div>
+
+                        <span>Shipped</span>
                     </div>
 
-                    <span>
-                        Shipped
-                    </span>
+                    <div class="tracking-line"></div>
 
-                </div>
+                    <!-- DELIVERED -->
 
-
-                <div class="tracking-line"></div>
-
-
-                <div class="tracking-step
-                    {% if order.status == 'Delivered' %}
-                    completed
-                    {% endif %}">
-
-                    <div class="tracking-circle">
+                    <div class="tracking-step
                         {% if order.status == 'Delivered' %}
-                            ✓
-                        {% else %}
-                            5
-                        {% endif %}
-                    </div>
+                            completed
+                        {% endif %}">
 
-                    <span>
-                        Delivered
-                    </span>
+                        <div class="tracking-circle">
+                            {% if order.status == 'Delivered' %}
+                                ✓
+                            {% else %}
+                                5
+                            {% endif %}
+                        </div>
+
+                        <span>Delivered</span>
+                    </div>
 
                 </div>
 
-            </div>
+            {% endif %}
 
         </div>
-
 
         <!-- MAIN CONTENT -->
 
         <div class="order-detail-layout">
 
-
-            <!-- PRODUCTS -->
+            <!-- ORDERED PRODUCTS -->
 
             <div class="order-products-card">
 
                 <div class="card-heading">
 
-                    <h2>
-                        Ordered Products
-                    </h2>
+                    <h2>Ordered Products</h2>
 
                     <span>
-                        {{ order.items.count }} item{{ order.items.count|pluralize }}
+                        {{ order.items.count }}
+                        item{{ order.items.count|pluralize }}
                     </span>
 
                 </div>
-
 
                 <div class="ordered-products">
 
                     {% for item in order.items.all %}
 
-                    <div class="ordered-product">
+                        <div class="ordered-product">
 
-                        <div class="ordered-product-image">
+                            <div class="ordered-product-image">
 
-                            {% if item.product.image %}
+                                {% if item.product.image %}
 
-                                <img
-                                    src="{{ item.product.image.url }}"
-                                    alt="{{ item.product.name }}"
-                                >
+                                    <img
+                                        src="{{ item.product.image.url }}"
+                                        alt="{{ item.product.name }}"
+                                    >
 
-                            {% else %}
+                                {% else %}
 
-                                <div class="detail-no-image">
-                                    No Image
-                                </div>
+                                    <div class="detail-no-image">
+                                        No Image
+                                    </div>
 
-                            {% endif %}
+                                {% endif %}
 
-                        </div>
+                            </div>
 
+                            <div class="ordered-product-info">
 
-                        <div class="ordered-product-info">
+                                <span>
+                                    {{ item.product.category.name }}
+                                </span>
 
-                            <span>
-                                {{ item.product.category.name }}
-                            </span>
+                                <h3>{{ item.product.name }}</h3>
 
-                            <h3>
-                                {{ item.product.name }}
-                            </h3>
+                                <p>
+                                    {{ item.quantity }}
+                                    × Rs. {{ item.price|floatformat:2 }}
+                                </p>
 
-                            <p>
-                                {{ item.quantity }} × Rs. {{ item.price }}
-                            </p>
+                            </div>
 
-                        </div>
+                            <div class="ordered-product-total">
 
+                                <span>Subtotal</span>
 
-                        <div class="ordered-product-total">
+                                <strong>
+                                    Rs. {{ item.subtotal|floatformat:2 }}
+                                </strong>
 
-                            <span>
-                                Subtotal
-                            </span>
-
-                            <strong>
-                                Rs. {{ item.subtotal }}
-                            </strong>
+                            </div>
 
                         </div>
 
-                    </div>
+                    {% empty %}
+
+                        <p>No products were found for this order.</p>
 
                     {% endfor %}
 
                 </div>
 
-
                 <div class="order-total">
 
-                    <span>
-                        Total Amount
-                    </span>
+                    <span>Total Amount</span>
 
                     <strong>
-                        Rs. {{ order.total_amount }}
+                        Rs. {{ order.total_amount|floatformat:2 }}
                     </strong>
 
                 </div>
 
             </div>
 
-
-            <!-- DELIVERY INFORMATION -->
+            <!-- DELIVERY AND PAYMENT INFORMATION -->
 
             <div class="delivery-card">
 
-                <h2>
-                    Delivery Information
-                </h2>
-
+                <h2>Delivery Information</h2>
 
                 <div class="delivery-row">
-
-                    <span>
-                        Customer Name
-                    </span>
-
-                    <strong>
-                        {{ order.customer_name }}
-                    </strong>
-
+                    <span>Customer Name</span>
+                    <strong>{{ order.customer_name }}</strong>
                 </div>
-
 
                 <div class="delivery-row">
-
-                    <span>
-                        Phone
-                    </span>
-
-                    <strong>
-                        {{ order.phone }}
-                    </strong>
-
+                    <span>Phone</span>
+                    <strong>{{ order.phone }}</strong>
                 </div>
-
 
                 <div class="delivery-row">
-
-                    <span>
-                        Address
-                    </span>
-
-                    <strong>
-                        {{ order.address }}
-                    </strong>
-
+                    <span>Address</span>
+                    <strong>{{ order.address }}</strong>
                 </div>
-
 
                 <div class="delivery-row">
-
-                    <span>
-                        City
-                    </span>
-
-                    <strong>
-                        {{ order.city }}
-                    </strong>
-
+                    <span>City</span>
+                    <strong>{{ order.city }}</strong>
                 </div>
-
 
                 <div class="delivery-row">
-
-                    <span>
-                        Order Status
-                    </span>
-
-                    <strong>
-                        {{ order.status }}
-                    </strong>
-
+                    <span>Order Status</span>
+                    <strong>{{ order.status }}</strong>
                 </div>
+
+                <hr>
+
+                <h2>Payment Information</h2>
+
+                <div class="delivery-row">
+                    <span>Payment Method</span>
+                    <strong>
+                        {{ order.get_payment_method_display }}
+                    </strong>
+                </div>
+
+                <div class="delivery-row">
+                    <span>Payment Status</span>
+                    <strong>
+                        {{ order.payment_status }}
+                    </strong>
+                </div>
+
+                {% if order.payment_method == 'COD' and order.payment_status == 'Pending' %}
+                    <p class="payment-description">
+                        Payment is due when your order is delivered.
+                    </p>
+                {% endif %}
 
             </div>
 

@@ -3,6 +3,22 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from .models import UserProfile
 
+def redirect_user_by_role(role):
+    role_urls = {
+        'owner': 'owner_dashboard',
+        'staff': 'staff_dashboard',
+        'customer': 'customer_dashboard',
+        'supplier': 'supplier_dashboard',
+        'rider': 'rider_dashboard',
+    }
+
+    url_name = role_urls.get(role)
+
+    if url_name:
+        return redirect(url_name)
+
+    return redirect('login')
+
 
 # =========================================================
 # LOGIN
@@ -255,10 +271,23 @@ def staff_dashboard(request):
 # CUSTOMER DASHBOARD
 # =========================================================
 
+
 @login_required
 def customer_dashboard(request):
-
     from orders.models import Order
+
+    # Only customers can access the customer dashboard.
+    if request.user.is_superuser:
+        return redirect('owner_dashboard')
+
+    try:
+        profile = UserProfile.objects.get(user=request.user)
+    except UserProfile.DoesNotExist:
+        logout(request)
+        return redirect('login')
+
+    if profile.role != 'customer':
+        return redirect_user_by_role(profile.role)
 
     orders = Order.objects.filter(
         user=request.user
@@ -275,7 +304,6 @@ def customer_dashboard(request):
     ).count()
 
     cart = request.session.get('cart', {})
-
     cart_items = sum(cart.values())
 
     recent_orders = orders[:5]
