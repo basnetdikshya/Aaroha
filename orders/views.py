@@ -188,10 +188,9 @@ def is_order_manager(user):
     if user.is_superuser:
         return True
 
-    try:
-        return user.userprofile.role in ['owner', 'staff']
-    except Exception:
-        return False
+    profile = getattr(user, 'profile', None)
+
+    return profile is not None and profile.role in ['owner', 'staff']
 
 
 # =========================================================

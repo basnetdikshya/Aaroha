@@ -1,5 +1,7 @@
+from itertools import product
+
 from django.shortcuts import render,get_object_or_404,redirect
-from .models import Product
+from .models import Product,StockMovement
 from django.contrib.auth.decorators import login_required
 from accounts.models import UserProfile
 
@@ -93,21 +95,16 @@ def inventory(request):
 # UPDATE PRODUCT STOCK
 # =========================================================
 
+
 @login_required
 def update_stock(request, pk):
 
     # Superuser can access
-    if request.user.is_superuser:
-        pass
-
-    else:
-
-        # Get user profile
+    if not request.user.is_superuser:
         try:
             profile = UserProfile.objects.get(
                 user=request.user
             )
-
         except UserProfile.DoesNotExist:
             return redirect('login')
 
@@ -116,20 +113,35 @@ def update_stock(request, pk):
             return redirect('login')
 
     # Get selected product
-    product = get_object_or_404(
-        Product,
-        pk=pk
-    )
+    product = get_object_or_404(Product, pk=pk)
 
     # Update stock after form submission
     if request.method == 'POST':
-
         new_stock = request.POST.get('stock', '').strip()
 
         if new_stock.isdigit():
+            from django.db import transaction
 
-            product.stock = int(new_stock)
-            product.save()
+            new_stock_value = int(new_stock)
+            old_stock_value = product.stock
+
+            if new_stock_value != old_stock_value:
+                with transaction.atomic():
+                    product.stock = new_stock_value
+                    product.save(
+                        update_fields=['stock', 'updated_at']
+                    )
+
+                    StockMovement.objects.create(
+                        product=product,
+                        movement_type='manual',
+                        quantity_change=(
+                            new_stock_value - old_stock_value
+                        ),
+                        stock_before=old_stock_value,
+                        stock_after=new_stock_value,
+                        note='Manual stock adjustment',
+                    )
 
             return redirect('inventory')
 

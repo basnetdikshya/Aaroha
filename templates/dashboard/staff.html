@@ -1,51 +1,320 @@
+
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard | AAROHA</title>
 
-    <title>Staff Dashboard | Aaroha</title>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
 
+    <style>
+        :root {
+            --primary: #1F5D42;
+            --dark: #174832;
+            --light: #E8F3EC;
+            --bg: #FAF8F2;
+            --text: #26332D;
+            --muted: #718078;
+            --border: #DDE5DF;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Inter, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .navbar {
+            height: 72px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+        }
+
+        .brand {
+            color: var(--primary);
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .logout {
+            background: var(--light);
+            color: var(--primary);
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .logout:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: auto;
+            padding: 35px;
+        }
+
+        .welcome-section {
+            margin-bottom: 30px;
+        }
+
+        .welcome-section h1 {
+            font-size: 28px;
+            margin-bottom: 9px;
+        }
+
+        .welcome-section p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .role-badge {
+            display: inline-block;
+            margin-top: 15px;
+            background: var(--light);
+            color: var(--primary);
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .dashboard-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: 0.2s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(31, 93, 66, 0.08);
+        }
+
+        .card-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .dashboard-card h3 {
+            font-size: 17px;
+            margin-bottom: 9px;
+        }
+
+        .dashboard-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+            min-height: 42px;
+            margin-bottom: 18px;
+        }
+
+        .card-link {
+            display: inline-block;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .card-link:hover {
+            color: var(--dark);
+            text-decoration: underline;
+        }
+
+        .coming-soon {
+            display: inline-block;
+            color: var(--muted);
+            font-size: 12px;
+            background: #F1F2EF;
+            padding: 7px 10px;
+            border-radius: 6px;
+        }
+
+        .info-section {
+            margin-top: 30px;
+            padding: 22px;
+            background: var(--light);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .info-section h3 {
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .info-section p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            padding: 25px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 850px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+            .navbar {
+                padding: 0 18px;
+            }
+
+            .container {
+                padding: 25px 18px;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-section h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
 </head>
-
 
 <body>
 
-    <h1>Staff Dashboard</h1>
+    <header class="navbar">
+        <div class="brand">AAROHA</div>
 
-    <h2>
-        Welcome, {{ request.user.username }}
-    </h2>
+        <div class="user-info">
+            <span>{{ request.user.username }}</span>
+            <a href="{% url 'logout' %}" class="logout">Logout</a>
+        </div>
+    </header>
 
-    <p>
-        You are logged in as Staff.
-    </p>
+    <main class="container">
 
-    <hr>
+        <section class="welcome-section">
+            <h1>Welcome, {{ request.user.username }}!</h1>
+            <p>Manage your daily store activities from your Staff Dashboard.</p>
+            <span class="role-badge">STAFF ACCOUNT</span>
+        </section>
 
-    <h3>Staff Functions</h3>
+        <h2 class="section-title">Staff Functions</h2>
 
-    <ul>
-        <li>Sales</li>
-        <li>Order Management</li>
-        <li>Inventory Management</li>
-        <li>Receive Stock</li>
-        <li>Promotions</li>
-    </ul>
+        <section class="dashboard-grid">
 
-    <br>
+            <div class="dashboard-card">
+                <div class="card-icon">💰</div>
+                <h3>Sales</h3>
+                <p>Access order-related activities and support daily sales operations.</p>
+                <a href="{% url 'order_management' %}" class="card-link">
+                    View Orders →
+                </a>
+            </div>
 
-    <a href="{% url 'logout' %}">
-        Logout
-    </a>
+            <div class="dashboard-card">
+                <div class="card-icon">📦</div>
+                <h3>Order Management</h3>
+                <p>View and manage customer orders and their processing activities.</p>
+                <a href="{% url 'order_management' %}" class="card-link">
+                    Manage Orders →
+                </a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon">📊</div>
+                <h3>Inventory Management</h3>
+                <p>Monitor available products and check current stock levels.</p>
+                <a href="{% url 'inventory' %}" class="card-link">
+                    Manage Inventory →
+                </a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon">🚚</div>
+                <h3>Receive Stock</h3>
+                <p>Access purchase records and follow incoming stock activities.</p>
+                <a href="{% url 'purchase_list' %}" class="card-link">
+                    View Purchases →
+                </a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon">🎁</div>
+                <h3>Promotions</h3>
+                <p>Promotion management can be connected when its functionality is ready.</p>
+                <span class="coming-soon">Coming Soon</span>
+            </div>
+
+        </section>
+
+        <section class="info-section">
+            <h3>Staff Workspace</h3>
+            <p>
+                You are logged in as a Staff member of AAROHA.
+                Use the available dashboard sections to perform your assigned
+                store activities.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        © {% now "Y" %} AAROHA Smart Grocery Management System.
+        All rights reserved.
+    </footer>
+
+    <script src="{% static 'js/app.js' %}"></script>
+    <script src="{% static 'js/staff.js' %}"></script>
 
 </body>
-{% load static %}
-
-<script src="{% static 'js/app.js' %}"></script>
-<script src="{% static 'js/staff.js' %}"></script>
 </html>

@@ -1,0 +1,222 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }} | AAROHA{% endblock %}
+
+{% block content %}
+
+<style>
+    .payment-form-page {
+        max-width: 850px;
+        margin: 30px auto;
+        padding: 25px;
+        color: #26332D;
+    }
+
+    .payment-form-header {
+        margin-bottom: 22px;
+    }
+
+    .payment-form-header h1 {
+        color: #174832;
+        font-size: 27px;
+        margin-bottom: 7px;
+    }
+
+    .payment-form-header p {
+        color: #718078;
+        margin: 0;
+    }
+
+    .payment-form-card {
+        background: white;
+        border: 1px solid #DDE5DF;
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    }
+
+    .payment-form-card h2 {
+        color: #174832;
+        font-size: 19px;
+        margin: 0 0 23px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #DDE5DF;
+    }
+
+    .payment-field {
+        margin-bottom: 20px;
+    }
+
+    .payment-field label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #26332D;
+    }
+
+    .payment-field input,
+    .payment-field select,
+    .payment-field textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #DDE5DF;
+        border-radius: 8px;
+        background: #fff;
+        color: #26332D;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    .payment-field input:focus,
+    .payment-field select:focus,
+    .payment-field textarea:focus {
+        outline: none;
+        border-color: #1F5D42;
+        box-shadow: 0 0 0 3px rgba(31,93,66,0.10);
+    }
+
+    .payment-field textarea {
+        resize: vertical;
+        min-height: 90px;
+    }
+
+    .payment-error {
+        color: #D9534F;
+        font-size: 13px;
+        margin-top: 6px;
+    }
+
+    .payment-help {
+        color: #718078;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .payment-form-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid #DDE5DF;
+    }
+
+    .payment-submit {
+        background: #1F5D42;
+        color: white;
+        padding: 12px 22px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .payment-submit:hover {
+        background: #174832;
+    }
+
+    .payment-cancel {
+        display: inline-block;
+        background: #EEF1EE;
+        color: #26332D;
+        padding: 12px 22px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .payment-cancel:hover {
+        background: #DDE5DF;
+    }
+
+    .payment-form-error {
+        background: #FCE8E7;
+        color: #B83A35;
+        border: 1px solid #E9B5B2;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 18px;
+    }
+
+    @media (max-width: 600px) {
+        .payment-form-page {
+            padding: 15px;
+            margin: 15px auto;
+        }
+
+        .payment-form-card {
+            padding: 18px;
+        }
+    }
+</style>
+
+<div class="payment-form-page">
+
+    <div class="payment-form-header">
+        <h1>{{ page_title }}</h1>
+        <p>Enter the supplier payment information below.</p>
+    </div>
+
+    <div class="payment-form-card">
+
+        <h2>Payment Information</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="payment-form-error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+
+                <div class="payment-field">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                        {% if field.field.required %}
+                            <span style="color:#D9534F;">*</span>
+                        {% endif %}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <div class="payment-help">
+                            {{ field.help_text }}
+                        </div>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <div class="payment-error">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <div class="payment-form-actions">
+
+                <button type="submit" class="payment-submit">
+                    {{ button_text }}
+                </button>
+
+                <a href="{% url 'payment_list' %}" class="payment-cancel">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

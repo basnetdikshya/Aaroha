@@ -46,3 +46,43 @@ class Product(models.Model):
 
     def __str__(self):
         return self.name
+
+
+
+class StockMovement(models.Model):
+    MOVEMENT_TYPES = [
+        ("purchase", "Purchase Received"),
+        ("manual", "Manual Adjustment"),
+        ("sale", "Sale"),
+        ("return", "Return"),
+        ("other", "Other"),
+    ]
+
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.PROTECT,
+        related_name="stock_movements",
+    )
+
+    movement_type = models.CharField(
+        max_length=20,
+        choices=MOVEMENT_TYPES,
+    )
+
+    quantity_change = models.IntegerField(
+        help_text="Positive adds stock; negative removes stock."
+    )
+
+    stock_before = models.PositiveIntegerField()
+    stock_after = models.PositiveIntegerField()
+
+    note = models.CharField(max_length=255, blank=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return (
+            f"{self.product.name}: "
+            f"{self.quantity_change:+d} "
+            f"({self.movement_type})"
+        )

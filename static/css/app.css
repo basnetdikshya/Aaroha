@@ -6794,3 +6794,89 @@ color: #FFFFFF;
     }
 
 }
+
+
+
+.owner-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.sales-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 20px 0 26px;
+}
+
+.sales-summary-item {
+    background: var(--owner-light);
+    padding: 17px;
+    border-radius: 10px;
+}
+
+.sales-summary-item span {
+    color: var(--owner-muted);
+    font-size: 13px;
+}
+
+.sales-summary-item h3 {
+    color: var(--owner-dark);
+    font-size: 21px;
+    margin: 8px 0 0;
+}
+
+.sales-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.sales-chart-row {
+    display: grid;
+    grid-template-columns: 75px minmax(40px, 1fr) 115px;
+    align-items: center;
+    gap: 10px;
+}
+
+.sales-chart-label {
+    color: var(--owner-muted);
+    font-size: 12px;
+}
+
+.sales-chart-track {
+    height: 11px;
+    background: var(--owner-light);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.sales-chart-bar {
+    height: 100%;
+    background: var(--owner-green);
+    border-radius: 20px;
+}
+
+.sales-chart-row strong {
+    font-size: 12px;
+    text-align: right;
+    color: var(--owner-text);
+}
+
+@media (max-width: 600px) {
+    .sales-summary-item h3 {
+        font-size: 17px;
+    }
+
+    .sales-chart-row {
+        grid-template-columns: 65px minmax(30px, 1fr);
+    }
+
+    .sales-chart-row strong {
+        grid-column: 2;
+        text-align: left;
+    }
+}

@@ -1,0 +1,346 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Outstanding Supplier Balances | AAROHA{% endblock %}
+
+{% block content %}
+
+<style>
+    .outstanding-page {
+        max-width: 1400px;
+        margin: auto;
+        padding: 25px;
+        color: #26332D;
+    }
+
+    .outstanding-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .outstanding-header h1 {
+        color: #174832;
+        font-size: 27px;
+        margin: 0 0 7px;
+    }
+
+    .outstanding-header p {
+        color: #718078;
+        margin: 0;
+    }
+
+    .back-btn {
+        display: inline-block;
+        background: #1F5D42;
+        color: white;
+        padding: 11px 18px;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+    .back-btn:hover {
+        background: #174832;
+        color: white;
+    }
+
+    .balance-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .balance-card {
+        background: white;
+        border: 1px solid #DDE5DF;
+        border-radius: 12px;
+        padding: 22px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+    }
+
+    .balance-card p {
+        color: #718078;
+        margin: 0 0 12px;
+        font-size: 14px;
+    }
+
+    .balance-card h2 {
+        font-size: 23px;
+        color: #174832;
+        margin: 0;
+    }
+
+    .balance-card.outstanding h2 {
+        color: #D9534F;
+    }
+
+    .balance-table-card {
+        background: white;
+        border: 1px solid #DDE5DF;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .balance-table-heading {
+        padding: 20px;
+        border-bottom: 1px solid #DDE5DF;
+    }
+
+    .balance-table-heading h2 {
+        margin: 0;
+        color: #174832;
+        font-size: 19px;
+    }
+
+    .balance-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .balance-table {
+        width: 100%;
+        min-width: 850px;
+        border-collapse: collapse;
+    }
+
+    .balance-table th {
+        background: #E8F3EC;
+        color: #174832;
+        padding: 15px;
+        text-align: left;
+        font-size: 13px;
+    }
+
+    .balance-table td {
+        padding: 16px 15px;
+        border-bottom: 1px solid #DDE5DF;
+        font-size: 14px;
+    }
+
+    .balance-table tr:hover {
+        background: #FAF8F2;
+    }
+
+    .balance-status {
+        display: inline-block;
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-paid {
+        background: #E8F3EC;
+        color: #2E8B57;
+    }
+
+    .status-partial {
+        background: #FFF4DD;
+        color: #A56A00;
+    }
+
+    .status-unpaid {
+        background: #FCE8E7;
+        color: #D9534F;
+    }
+
+    .status-none {
+        background: #EEF1EE;
+        color: #718078;
+    }
+
+    .amount-paid {
+        color: #2E8B57;
+        font-weight: 600;
+    }
+
+    .amount-outstanding {
+        color: #D9534F;
+        font-weight: 600;
+    }
+
+    .empty-balance {
+        text-align: center;
+        padding: 35px;
+        color: #718078;
+    }
+
+    .balance-note {
+        background: #E8F3EC;
+        border: 1px solid #DDE5DF;
+        border-radius: 9px;
+        padding: 15px;
+        margin-top: 20px;
+        color: #174832;
+        font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+        .outstanding-page {
+            padding: 15px;
+        }
+
+        .outstanding-header h1 {
+            font-size: 23px;
+        }
+    }
+</style>
+
+<div class="outstanding-page">
+
+    <!-- Page Header -->
+    <div class="outstanding-header">
+
+        <div>
+            <h1>Supplier Outstanding Balances</h1>
+            <p>Track received purchases, completed payments and remaining balances.</p>
+        </div>
+
+        <a href="{% url 'payment_list' %}" class="back-btn">
+            Back to Payments
+        </a>
+
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="balance-cards">
+
+        <div class="balance-card">
+            <p>Total Received Purchases</p>
+            <h2>Rs. {{ grand_total_purchase|floatformat:2 }}</h2>
+        </div>
+
+        <div class="balance-card">
+            <p>Total Completed Payments</p>
+            <h2 class="amount-paid">
+                Rs. {{ grand_total_paid|floatformat:2 }}
+            </h2>
+        </div>
+
+        <div class="balance-card outstanding">
+            <p>Total Outstanding Balance</p>
+            <h2>
+                Rs. {{ grand_total_outstanding|floatformat:2 }}
+            </h2>
+        </div>
+
+    </div>
+
+    <!-- Supplier Balance Table -->
+    <div class="balance-table-card">
+
+        <div class="balance-table-heading">
+            <h2>Supplier-wise Balance Details</h2>
+        </div>
+
+        <div class="balance-table-wrapper">
+
+            <table class="balance-table">
+
+                <thead>
+                    <tr>
+                        <th>Supplier</th>
+                        <th>Company</th>
+                        <th>Received Purchases</th>
+                        <th>Total Purchase</th>
+                        <th>Total Paid</th>
+                        <th>Outstanding</th>
+                        <th>Payment Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in supplier_balances %}
+
+                    <tr>
+
+                        <td>
+                            <strong>{{ item.supplier.name }}</strong>
+                        </td>
+
+                        <td>
+                            {{ item.supplier.company_name|default:"-" }}
+                        </td>
+
+                        <td>
+                            {{ item.purchase_count }}
+                        </td>
+
+                        <td>
+                            Rs. {{ item.total_purchase|floatformat:2 }}
+                        </td>
+
+                        <td class="amount-paid">
+                            Rs. {{ item.total_paid|floatformat:2 }}
+                        </td>
+
+                        <td class="amount-outstanding">
+                            Rs. {{ item.outstanding|floatformat:2 }}
+                        </td>
+
+                        <td>
+
+                            {% if item.payment_status == 'Paid' %}
+
+                                <span class="balance-status status-paid">
+                                    Paid
+                                </span>
+
+                            {% elif item.payment_status == 'Partially Paid' %}
+
+                                <span class="balance-status status-partial">
+                                    Partially Paid
+                                </span>
+
+                            {% elif item.payment_status == 'Unpaid' %}
+
+                                <span class="balance-status status-unpaid">
+                                    Unpaid
+                                </span>
+
+                            {% else %}
+
+                                <span class="balance-status status-none">
+                                    No Received Purchases
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="7" class="empty-balance">
+                            No supplier records found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Calculation Note -->
+    <div class="balance-note">
+        <strong>Note:</strong>
+        Outstanding balance is calculated using Received purchases
+        minus Completed payments. Pending and Failed payments are
+        not considered completed payments.
+    </div>
+
+</div>
+
+{% endblock %}

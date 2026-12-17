@@ -1,0 +1,747 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Supplier Dashboard | AAROHA</title>
+
+    <style>
+        :root {
+            --primary: #1F5D42;
+            --dark: #174832;
+            --light: #E8F3EC;
+            --bg: #FAF8F2;
+            --text: #26332D;
+            --muted: #718078;
+            --border: #DDE5DF;
+            --warning: #D99A2B;
+            --success: #2E8B57;
+            --danger: #D9534F;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Inter, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .navbar {
+            min-height: 72px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 35px;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        .logout {
+            background: var(--light);
+            color: var(--primary);
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .logout:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 25px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .badge {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 7px 14px;
+            background: var(--light);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-size: 21px;
+            margin-bottom: 18px;
+            color: var(--dark);
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-size: 19px;
+            margin-bottom: 18px;
+            color: var(--dark);
+        }
+
+        .card p {
+            color: var(--muted);
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* Financial Summary */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 3px 12px rgba(23, 72, 50, 0.04);
+        }
+
+        .summary-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--light);
+            color: var(--primary);
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .summary-label {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .summary-value {
+            font-size: clamp(19px, 2vw, 25px);
+            font-weight: 700;
+            color: var(--dark);
+            overflow-wrap: anywhere;
+        }
+
+        .summary-card.outstanding {
+            border-left: 5px solid var(--warning);
+        }
+
+        .summary-card.outstanding .summary-value {
+            color: var(--danger);
+        }
+
+        .summary-note {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 10px;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .profile-item {
+            padding: 14px;
+            background: #FAF8F2;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .profile-item span {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .profile-item strong {
+            font-size: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: var(--light);
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .notice {
+            padding: 15px;
+            border-radius: 8px;
+            background: #FFF6E5;
+            color: #8A641F;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 650px;
+        }
+
+        thead tr {
+            background: var(--light);
+        }
+
+        th, td {
+            padding: 13px 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        th {
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        td {
+            color: var(--text);
+        }
+
+        .payment-status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .completed {
+            background: #E8F3EC;
+            color: #2E8B57;
+        }
+
+        .pending {
+            background: #FFF6E5;
+            color: #A87920;
+        }
+
+        .failed {
+            background: #FCEAEA;
+            color: #D9534F;
+        }
+
+        .empty-message {
+            padding: 15px;
+            background: var(--bg);
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .table-status {
+            display: inline-block;
+            padding: 5px 10px;
+            background: var(--light);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .info-note {
+            padding: 14px;
+            border-radius: 8px;
+            background: var(--light);
+            color: var(--dark);
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 800px) {
+            .summary-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 0 18px;
+            }
+
+            .container {
+                padding: 25px 18px;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
+
+            .profile-grid,
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header class="navbar">
+        <div class="brand">AAROHA</div>
+
+        <a href="{% url 'logout' %}" class="logout">
+            Logout
+        </a>
+    </header>
+
+    <main class="container">
+
+        <!-- Welcome Section -->
+
+        <section class="welcome">
+
+            <h1>
+                Welcome,
+                {% if supplier %}
+                    {{ supplier.name }}
+                {% else %}
+                    {{ request.user.username }}
+                {% endif %}!
+            </h1>
+
+            <p>
+                Welcome to your AAROHA Supplier Dashboard.
+                Manage your supplier activities from here.
+            </p>
+
+            <span class="badge">SUPPLIER ACCOUNT</span>
+
+        </section>
+
+        {% if supplier %}
+
+            <!-- Financial Summary -->
+
+            <h2 class="section-title">
+                Your Financial Summary
+            </h2>
+
+            <section class="summary-grid">
+
+                <article class="summary-card">
+
+                    <div class="summary-icon">Rs</div>
+
+                    <div class="summary-label">
+                        Total Received Purchases
+                    </div>
+
+                    <div class="summary-value">
+                        Rs. {{ total_received_purchase_amount|floatformat:2 }}
+                    </div>
+
+                    <div class="summary-note">
+                        {{ received_purchase_count }} received purchase(s)
+                    </div>
+
+                </article>
+
+                <article class="summary-card">
+
+                    <div class="summary-icon">✓</div>
+
+                    <div class="summary-label">
+                        Total Payments Received
+                    </div>
+
+                    <div class="summary-value">
+                        Rs. {{ total_completed_payment_amount|floatformat:2 }}
+                    </div>
+
+                    <div class="summary-note">
+                        Completed payments against received purchases
+                    </div>
+
+                </article>
+
+                <article class="summary-card outstanding">
+
+                    <div class="summary-icon">!</div>
+
+                    <div class="summary-label">
+                        Outstanding Balance
+                    </div>
+
+                    <div class="summary-value">
+                        Rs. {{ total_outstanding_balance|floatformat:2 }}
+                    </div>
+
+                    <div class="summary-note">
+                        Remaining amount payable to you
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- Supplier Information -->
+
+            <h2 class="section-title">
+                Supplier Information
+            </h2>
+
+            <section class="card">
+
+                <h2>Business Profile</h2>
+
+                <div class="profile-grid">
+
+                    <div class="profile-item">
+                        <span>Supplier Name</span>
+                        <strong>{{ supplier.name }}</strong>
+                    </div>
+
+                    <div class="profile-item">
+                        <span>Company Name</span>
+                        <strong>
+                            {{ supplier.company_name|default:"Not provided" }}
+                        </strong>
+                    </div>
+
+                    <div class="profile-item">
+                        <span>Phone Number</span>
+                        <strong>{{ supplier.phone }}</strong>
+                    </div>
+
+                    <div class="profile-item">
+                        <span>Email Address</span>
+                        <strong>
+                            {{ supplier.email|default:"Not provided" }}
+                        </strong>
+                    </div>
+
+                    <div class="profile-item">
+                        <span>City</span>
+                        <strong>{{ supplier.city }}</strong>
+                    </div>
+
+                    <div class="profile-item">
+                        <span>Account Status</span>
+                        <strong>
+                            <span class="status">{{ supplier.status }}</span>
+                        </strong>
+                    </div>
+
+                    <div class="profile-item">
+                        <span>Business Address</span>
+                        <strong>{{ supplier.address }}</strong>
+                    </div>
+
+                    <div class="profile-item">
+                        <span>Supplier Since</span>
+                        <strong>
+                            {{ supplier.created_at|date:"d M Y" }}
+                        </strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+        {% else %}
+
+            <section class="card">
+
+                <h2>Supplier Profile</h2>
+
+                <div class="notice">
+                    Your supplier business profile has not been linked
+                    to this login account yet. Please contact the
+                    AAROHA administrator.
+                </div>
+
+            </section>
+
+        {% endif %}
+
+        <!-- Supplier Workspace -->
+
+        <section class="card">
+
+            <h2>Supplier Workspace</h2>
+
+            <p>
+                Manage your supplier-related activities
+                through the AAROHA Supplier Portal.
+            </p>
+
+        </section>
+
+        {% if supplier %}
+
+            <!-- Purchase Orders -->
+
+            <section class="card">
+
+                <h2>Purchase Orders</h2>
+
+                <p style="margin-bottom: 18px;">
+                    View the purchases recorded for your supplier account.
+                </p>
+
+                {% if purchases %}
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Purchase ID</th>
+                                    <th>Date</th>
+                                    <th>Products</th>
+                                    <th>Total Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                {% for purchase in purchases %}
+
+                                    <tr>
+
+                                        <td>#{{ purchase.id }}</td>
+
+                                        <td>
+                                            {{ purchase.purchase_date|date:"d M Y" }}
+                                        </td>
+
+                                        <td>
+                                            {% for item in purchase.items.all %}
+                                                {{ item.product.name }}
+                                                ({{ item.quantity }})
+                                                {% if not forloop.last %}<br>{% endif %}
+                                            {% empty %}
+                                                No products
+                                            {% endfor %}
+                                        </td>
+
+                                        <td>
+                                            Rs. {{ purchase.total_amount|floatformat:2 }}
+                                        </td>
+
+                                        <td>
+                                            <span class="table-status">
+                                                {{ purchase.status }}
+                                            </span>
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty-message">
+                        No purchase orders are available for your account yet.
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+            <!-- Payment History -->
+
+            <section class="card">
+
+                <h2>Payment History</h2>
+
+                <p style="margin-bottom: 18px;">
+                    Review payments recorded for your purchases.
+                </p>
+
+                {% if payments %}
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Payment ID</th>
+                                    <th>Purchase ID</th>
+                                    <th>Payment Date</th>
+                                    <th>Amount</th>
+                                    <th>Payment Method</th>
+                                    <th>Status</th>
+                                    <th>Reference Number</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                {% for payment in payments %}
+
+                                    <tr>
+
+                                        <td>#{{ payment.id }}</td>
+
+                                        <td>
+                                            #{{ payment.purchase.id }}
+                                        </td>
+
+                                        <td>
+                                            {{ payment.payment_date|date:"d M Y" }}
+                                        </td>
+
+                                        <td>
+                                            Rs. {{ payment.amount|floatformat:2 }}
+                                        </td>
+
+                                        <td>
+                                            {{ payment.payment_method }}
+                                        </td>
+
+                                        <td>
+
+                                            {% if payment.status == "Completed" %}
+
+                                                <span class="payment-status completed">
+                                                    Completed
+                                                </span>
+
+                                            {% elif payment.status == "Pending" %}
+
+                                                <span class="payment-status pending">
+                                                    Pending
+                                                </span>
+
+                                            {% elif payment.status == "Failed" %}
+
+                                                <span class="payment-status failed">
+                                                    Failed
+                                                </span>
+
+                                            {% else %}
+
+                                                {{ payment.status }}
+
+                                            {% endif %}
+
+                                        </td>
+
+                                        <td>
+                                            {{ payment.reference_number|default:"—" }}
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty-message">
+                        No payment records are available for your account yet.
+                    </div>
+
+                {% endif %}
+
+                <div class="info-note">
+                    Your outstanding balance is calculated using
+                    received purchases minus completed payments.
+                    Pending and failed payments are not counted as received.
+                </div>
+
+            </section>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        © {% now "Y" %} AAROHA Smart Grocery Management System.
+        All rights reserved.
+    </footer>
+
+    <script src="{% static 'js/app.js' %}"></script>
+    <script src="{% static 'js/supplier.js' %}"></script>
+
+</body>
+</html>
