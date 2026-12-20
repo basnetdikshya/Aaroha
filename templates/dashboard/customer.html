@@ -1,52 +1,357 @@
-<!DOCTYPE html>
-<html lang="en">
 
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Customer Dashboard | Aaroha</title>
-
-</head>
-
-
-<body>
-
-    <h1>Customer Dashboard</h1>
-
-    <h2>
-        Welcome, {{ request.user.username }}
-    </h2>
-
-    <p>
-        You are logged in as Customer.
-    </p>
-
-    <hr>
-
-    <h3>Customer Functions</h3>
-
-    <ul>
-        <li>Browse Products</li>
-        <li>Shopping Cart</li>
-        <li>Place Orders</li>
-        <li>Order History</li>
-        <li>Track Delivery</li>
-        <li>Manage Profile</li>
-    </ul>
-
-    <br>
-
-    <a href="{% url 'logout' %}">
-        Logout
-    </a>
-
-</body>
+{% extends 'base.html' %}
 {% load static %}
 
-<script src="{% static 'js/app.js' %}"></script>
-<script src="{% static 'js/customer.js' %}"></script>
-</html>
+{% block title %}
+Customer Dashboard | AAROHA
+{% endblock %}
+
+{% block content %}
+
+<style>
+    .customer-dashboard {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 45px 24px 70px;
+        color: #26332D;
+    }
+
+    .customer-welcome {
+        background: linear-gradient(135deg, #E8F3EC, #FAF8F2);
+        border: 1px solid #DDE5DF;
+        border-radius: 16px;
+        padding: 35px;
+        margin-bottom: 35px;
+    }
+
+    .customer-welcome h1 {
+        font-size: 32px;
+        margin: 0 0 12px;
+        color: #174832;
+    }
+
+    .customer-welcome p {
+        color: #718078;
+        margin: 0 0 20px;
+        line-height: 1.7;
+    }
+
+    .customer-tag {
+        display: inline-block;
+        background: #E8F3EC;
+        color: #1F5D42;
+        padding: 7px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .5px;
+    }
+
+    .customer-section-title {
+        font-size: 23px;
+        color: #174832;
+        margin-bottom: 8px;
+    }
+
+    .customer-section-description {
+        color: #718078;
+        margin-bottom: 22px;
+    }
+
+    .customer-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .customer-card {
+        background: #FFFFFF;
+        border: 1px solid #DDE5DF;
+        border-radius: 12px;
+        padding: 25px;
+        display: flex;
+        flex-direction: column;
+        min-height: 190px;
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .customer-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 22px rgba(31, 93, 66, .09);
+    }
+
+    .customer-card-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 10px;
+        background: #E8F3EC;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+        margin-bottom: 16px;
+    }
+
+    .customer-card h3 {
+        font-size: 18px;
+        color: #26332D;
+        margin: 0 0 9px;
+    }
+
+    .customer-card p {
+        font-size: 14px;
+        color: #718078;
+        line-height: 1.6;
+        margin: 0 0 18px;
+    }
+
+    .customer-card a {
+        display: inline-block;
+        margin-top: auto;
+        color: #1F5D42;
+        font-weight: 700;
+        font-size: 14px;
+        text-decoration: none;
+    }
+
+    .customer-card a:hover {
+        color: #174832;
+        text-decoration: underline;
+    }
+
+    .customer-coming-soon {
+        display: inline-block;
+        background: #F2F3F1;
+        color: #718078;
+        padding: 7px 11px;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-top: auto;
+        width: fit-content;
+    }
+
+    .customer-info {
+        background: #E8F3EC;
+        border: 1px solid #DDE5DF;
+        border-radius: 12px;
+        padding: 25px;
+        margin-top: 30px;
+    }
+
+    .customer-info h3 {
+        color: #174832;
+        margin: 0 0 10px;
+    }
+
+    .customer-info p {
+        color: #718078;
+        margin: 0;
+        line-height: 1.7;
+    }
+
+    @media (max-width: 850px) {
+        .customer-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 550px) {
+        .customer-dashboard {
+            padding: 25px 15px 45px;
+        }
+
+        .customer-welcome {
+            padding: 24px;
+        }
+
+        .customer-welcome h1 {
+            font-size: 25px;
+        }
+
+        .customer-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="customer-dashboard">
+
+    <!-- Welcome Section -->
+    <section class="customer-welcome">
+
+        <span class="customer-tag">CUSTOMER ACCOUNT</span>
+
+        <h1>
+            Welcome, {{ request.user.username }}!
+        </h1>
+
+        <p>
+            Welcome to your AAROHA customer dashboard.
+            Browse groceries, manage your shopping and keep track
+            of your orders in one place.
+        </p>
+
+        <a href="/products/"
+           style="
+                display: inline-block;
+                background: #1F5D42;
+                color: white;
+                padding: 12px 22px;
+                border-radius: 8px;
+                text-decoration: none;
+                font-weight: 600;
+           ">
+            Start Shopping →
+        </a>
+
+    </section>
+
+
+    <!-- Customer Functions -->
+    <section>
+
+        <h2 class="customer-section-title">
+            Your Shopping Activities
+        </h2>
+
+        <p class="customer-section-description">
+            Access your shopping and account activities below.
+        </p>
+
+        <div class="customer-grid">
+
+            <!-- Browse Products -->
+            <div class="customer-card">
+
+                <div class="customer-card-icon">🛍️</div>
+
+                <h3>Browse Products</h3>
+
+                <p>
+                    Explore available groceries and everyday
+                    essentials at AAROHA.
+                </p>
+
+                <a href="/products/">
+                    Explore Products →
+                </a>
+
+            </div>
+
+
+            <!-- Shopping Cart -->
+            <div class="customer-card">
+
+                <div class="customer-card-icon">🛒</div>
+
+                <h3>Shopping Cart</h3>
+
+                <p>
+                    View and manage the products you have
+                    selected for purchase.
+                </p>
+
+                <span class="customer-coming-soon">
+                    Cart Access
+                </span>
+
+            </div>
+
+
+            <!-- Place Orders -->
+            <div class="customer-card">
+
+                <div class="customer-card-icon">📦</div>
+
+                <h3>Place Orders</h3>
+
+                <p>
+                    Proceed with your selected products
+                    and place your grocery orders.
+                </p>
+
+                <span class="customer-coming-soon">
+                    Available through Shopping
+                </span>
+
+            </div>
+
+
+            <!-- Order History -->
+            <div class="customer-card">
+
+                <div class="customer-card-icon">📋</div>
+
+                <h3>Order History</h3>
+
+                <p>
+                    Keep track of your previous purchases
+                    and order information.
+                </p>
+
+                <span class="customer-coming-soon">
+                    Coming Soon
+                </span>
+
+            </div>
+
+
+            <!-- Track Delivery -->
+            <div class="customer-card">
+
+                <div class="customer-card-icon">🚚</div>
+
+                <h3>Track Delivery</h3>
+
+                <p>
+                    Follow the delivery progress of your
+                    grocery orders.
+                </p>
+
+                <span class="customer-coming-soon">
+                    Coming Soon
+                </span>
+
+            </div>
+
+
+            <!-- Manage Profile -->
+            <div class="customer-card">
+
+                <div class="customer-card-icon">👤</div>
+
+                <h3>Manage Profile</h3>
+
+                <p>
+                    Manage your customer account and
+                    personal information.
+                </p>
+
+                <span class="customer-coming-soon">
+                    Coming Soon
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Customer Information -->
+    <section class="customer-info">
+
+        <h3>Your AAROHA Account</h3>
+
+        <p>
+            You are currently logged in as
+            <strong>{{ request.user.username }}</strong>.
+            Enjoy convenient grocery shopping with AAROHA.
+        </p>
+
+    </section>
+
+</div>
+
+{% endblock %}

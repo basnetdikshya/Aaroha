@@ -563,8 +563,10 @@ def manage_orders(request):
     })
 
 
+
 @login_required
 def manage_order_detail(request, order_id):
+    # Only Owner and Staff can manage orders.
     if not request.user.is_superuser:
         try:
             profile = UserProfile.objects.get(user=request.user)
@@ -577,45 +579,77 @@ def manage_order_detail(request, order_id):
 
     order = get_object_or_404(Order, id=order_id)
 
+    # Get all active delivery riders.
     riders = User.objects.filter(
         profile__role='rider',
         is_active=True,
     ).order_by('first_name', 'last_name', 'username')
 
     if request.method == 'POST':
-        new_status = request.POST.get('status')
-        rider_id = request.POST.get('rider')
 
-        valid_statuses = [
-            'Pending', 'Confirmed', 'Processing',
-            'Shipped', 'Delivered', 'Cancelled',
-        ]
+        # ---------------------------------
+        # UPDATE ORDER STATUS
+        # ---------------------------------
+        if 'status' in request.POST:
+            new_status = request.POST.get('status')
 
-        if new_status in valid_statuses:
-            order.status = new_status
+            allowed_transitions = {
+                'Pending': ['Confirmed', 'Cancelled'],
+                'Confirmed': ['Processing', 'Cancelled'],
+                'Processing': ['Shipped', 'Cancelled'],
+                'Shipped': ['Delivered'],
+                'Delivered': [],
+                'Cancelled': [],
+            }
 
-        if rider_id:
-            try:
-                rider = User.objects.get(
-                    id=rider_id,
-                    profile__role='rider',
-                    is_active=True,
-                )
-                order.rider = rider
-            except User.DoesNotExist:
-                pass
-        elif rider_id == '':
-            order.rider = None
+            if new_status in allowed_transitions.get(order.status, []):
 
-        order.save()
+                # A rider must be assigned before shipping.
+                if new_status == 'Shipped' and not order.rider:
+                    return redirect(
+                        'manage_order_detail',
+                        order_id=order.id
+                    )
 
-        return redirect('manage_order_detail', order_id=order.id)
+                order.status = new_status
+                order.save(update_fields=['status', 'updated_at'])
+
+        # ---------------------------------
+        # ASSIGN OR CHANGE RIDER
+        # ---------------------------------
+        elif 'rider' in request.POST:
+
+            # Do not change rider on completed or cancelled orders.
+            if order.status not in ['Delivered', 'Cancelled']:
+
+                rider_id = request.POST.get('rider')
+
+                if rider_id:
+                    try:
+                        rider = User.objects.get(
+                            id=rider_id,
+                            profile__role='rider',
+                            is_active=True,
+                        )
+                        order.rider = rider
+                        order.save(update_fields=['rider', 'updated_at'])
+
+                    except User.DoesNotExist:
+                        pass
+
+                else:
+                    order.rider = None
+                    order.save(update_fields=['rider', 'updated_at'])
+
+        return redirect(
+            'manage_order_detail',
+            order_id=order.id
+        )
 
     return render(request, 'accounts/manage_order_detail.html', {
         'order': order,
         'riders': riders,
     })
-
 
 # =========================================================
 # SALES MANAGEMENT
@@ -957,11 +991,14 @@ def edit_rider(request, rider_id):
 # RIDER ORDER DETAIL
 # =========================================================
 
+
 @login_required
 def rider_order_detail(request, order_id):
+    # Superusers should use the Owner Dashboard.
     if request.user.is_superuser:
         return redirect('owner_dashboard')
 
+    # Check user role.
     try:
         profile = UserProfile.objects.get(user=request.user)
     except UserProfile.DoesNotExist:
@@ -971,6 +1008,7 @@ def rider_order_detail(request, order_id):
     if profile.role != 'rider':
         return redirect_user_by_role(profile.role)
 
+    # Rider can access only their assigned orders.
     order = get_object_or_404(
         Order,
         id=order_id,
@@ -980,22 +1018,29 @@ def rider_order_detail(request, order_id):
     if request.method == 'POST':
         new_status = request.POST.get('status')
 
-        valid_statuses = [
-            'Pending',
-            'Processing',
-            'Shipped',
-            'Delivered',
-        ]
+        # Rider can only update delivery progress.
+        allowed_transitions = {
+            'Processing': ['Shipped'],
+            'Shipped': ['Delivered'],
+            'Delivered': [],
+            'Cancelled': [],
+        }
 
-        if new_status in valid_statuses:
+        if new_status in allowed_transitions.get(order.status, []):
             order.status = new_status
             order.save(update_fields=['status', 'updated_at'])
 
-        return redirect('rider_order_detail', order_id=order.id)
+        return redirect(
+            'rider_order_detail',
+            order_id=order.id
+        )
 
-    return render(request, 'dashboard/rider_order_detail.html', {
-        'order': order,
-    })
+    return render(
+        request,
+        'dashboard/rider_order_detail.html',
+        {'order': order}
+    )
+
 
 
 # =========================================================

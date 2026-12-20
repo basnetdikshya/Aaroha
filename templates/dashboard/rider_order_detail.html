@@ -1,22 +1,139 @@
+
 {% extends 'base.html' %}
 
-{% block title %}
-Rider Order Detail | AAROHA
-{% endblock %}
+{% block title %}Rider Order Detail | AAROHA{% endblock %}
 
 {% block content %}
 
-<div class="container" style="max-width: 1100px; margin: 40px auto; padding: 0 20px;">
+<style>
+    .rider-detail-container {
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 0 20px;
+        color: #26332D;
+    }
+
+    .detail-card {
+        background: #FFFFFF;
+        border: 1px solid #DDE5DF;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 25px;
+    }
+
+    .detail-card h2 {
+        color: #174832;
+        margin-top: 0;
+        margin-bottom: 20px;
+        font-size: 21px;
+    }
+
+    .customer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    .customer-grid strong {
+        color: #174832;
+    }
+
+    .customer-grid p {
+        color: #718078;
+        margin-top: 7px;
+    }
+
+    .status-select {
+        display: block;
+        width: 100%;
+        max-width: 400px;
+        padding: 12px;
+        margin: 10px 0 15px;
+        border: 1px solid #DDE5DF;
+        border-radius: 8px;
+        background: white;
+    }
+
+    .primary-btn {
+        background: #1F5D42;
+        color: white;
+        border: none;
+        padding: 12px 22px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .primary-btn:hover {
+        background: #174832;
+    }
+
+    .status-message {
+        padding: 14px;
+        border-radius: 8px;
+        background: #E8F3EC;
+        color: #174832;
+        border: 1px solid #DDE5DF;
+        margin-top: 15px;
+    }
+
+    .order-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 550px;
+    }
+
+    .order-table th,
+    .order-table td {
+        padding: 14px 12px;
+        border-bottom: 1px solid #DDE5DF;
+        text-align: left;
+    }
+
+    .order-table th {
+        background: #E8F3EC;
+        color: #174832;
+    }
+
+    .order-total {
+        text-align: right;
+        margin-top: 20px;
+        font-size: 20px;
+        color: #174832;
+    }
+
+    .back-link {
+        text-decoration: none;
+        color: #1F5D42;
+        font-weight: 600;
+    }
+
+    .back-link:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+        .rider-detail-container {
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        .detail-card {
+            padding: 18px;
+        }
+    }
+</style>
+
+<div class="rider-detail-container">
 
     <!-- Header -->
     <div style="margin-bottom: 30px;">
 
-        <a href="{% url 'rider_dashboard' %}"
-           style="text-decoration: none; color: #1F5D42; font-weight: 600;">
+        <a href="{% url 'rider_dashboard' %}" class="back-link">
             ← Back to Rider Dashboard
         </a>
 
-        <h1 style="margin-top: 18px; margin-bottom: 8px;">
+        <h1 style="margin-top: 18px; margin-bottom: 8px; color: #174832;">
             Order #{{ order.id }}
         </h1>
 
@@ -26,25 +143,12 @@ Rider Order Detail | AAROHA
 
     </div>
 
+    <!-- Customer Information -->
+    <div class="detail-card">
 
-    <!-- Order Information -->
-    <div style="
-        background: white;
-        border: 1px solid #DDE5DF;
-        border-radius: 12px;
-        padding: 25px;
-        margin-bottom: 25px;
-    ">
+        <h2>Customer Information</h2>
 
-        <h2 style="margin-top: 0;">
-            Customer Information
-        </h2>
-
-        <div style="
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-        ">
+        <div class="customer-grid">
 
             <div>
                 <strong>Customer Name</strong>
@@ -70,171 +174,124 @@ Rider Order Detail | AAROHA
 
     </div>
 
-
     <!-- Delivery Status -->
-    <div style="
-        background: white;
-        border: 1px solid #DDE5DF;
-        border-radius: 12px;
-        padding: 25px;
-        margin-bottom: 25px;
-    ">
+    <div class="detail-card">
 
-        <h2 style="margin-top: 0;">
-            Delivery Status
-        </h2>
+        <h2>Delivery Status</h2>
 
         <p>
             Current Status:
-
-            <strong>
-                {{ order.status }}
-            </strong>
+            <strong>{{ order.status }}</strong>
         </p>
 
+        {% if order.status == 'Processing' %}
 
-        <form method="POST">
+            <form method="POST">
+                {% csrf_token %}
 
-            {% csrf_token %}
+                <label for="status">
+                    <strong>Update Delivery Status</strong>
+                </label>
 
-            <label for="status">
-                <strong>Update Status</strong>
-            </label>
+                <select name="status" id="status" class="status-select">
+                    <option value="Shipped">
+                        Shipped - Order Collected
+                    </option>
+                </select>
 
-            <select
-                name="status"
-                id="status"
-                style="
-                    display: block;
-                    width: 100%;
-                    max-width: 400px;
-                    padding: 12px;
-                    margin-top: 10px;
-                    margin-bottom: 15px;
-                    border: 1px solid #DDE5DF;
-                    border-radius: 8px;
-                    background: white;
-                "
-            >
+                <button type="submit" class="primary-btn">
+                    Mark as Shipped
+                </button>
 
-                <option value="Pending"
-                    {% if order.status == 'Pending' %}selected{% endif %}>
-                    Pending
-                </option>
+            </form>
 
-                <option value="Processing"
-                    {% if order.status == 'Processing' %}selected{% endif %}>
-                    Processing
-                </option>
+        {% elif order.status == 'Shipped' %}
 
-                <option value="Shipped"
-                    {% if order.status == 'Shipped' %}selected{% endif %}>
-                    Shipped
-                </option>
+            <form method="POST">
+                {% csrf_token %}
 
-                <option value="Delivered"
-                    {% if order.status == 'Delivered' %}selected{% endif %}>
-                    Delivered
-                </option>
+                <label for="status">
+                    <strong>Update Delivery Status</strong>
+                </label>
 
-            </select>
+                <select name="status" id="status" class="status-select">
+                    <option value="Delivered">
+                        Delivered - Order Successfully Delivered
+                    </option>
+                </select>
 
+                <button type="submit" class="primary-btn">
+                    Mark as Delivered
+                </button>
 
-            <button
-                type="submit"
-                style="
-                    background: #1F5D42;
-                    color: white;
-                    border: none;
-                    padding: 12px 22px;
-                    border-radius: 8px;
-                    cursor: pointer;
-                    font-weight: 600;
-                "
-            >
-                Update Delivery Status
-            </button>
+            </form>
 
-        </form>
+        {% elif order.status == 'Delivered' %}
+
+            <div class="status-message">
+                <strong>Delivery Completed!</strong>
+                <p style="margin-bottom: 0;">
+                    This order has already been delivered.
+                    No further status updates are available.
+                </p>
+            </div>
+
+        {% elif order.status == 'Cancelled' %}
+
+            <div class="status-message">
+                This order has been cancelled. No delivery update is available.
+            </div>
+
+        {% else %}
+
+            <div class="status-message">
+                This order is currently awaiting processing by the Owner or Staff.
+                You can update its delivery status once it reaches Processing.
+            </div>
+
+        {% endif %}
 
     </div>
 
-
     <!-- Order Items -->
-    <div style="
-        background: white;
-        border: 1px solid #DDE5DF;
-        border-radius: 12px;
-        padding: 25px;
-    ">
+    <div class="detail-card">
 
-        <h2 style="margin-top: 0;">
-            Order Items
-        </h2>
-
+        <h2>Order Items</h2>
 
         {% if order.items.all %}
 
             <div style="overflow-x: auto;">
 
-                <table style="
-                    width: 100%;
-                    border-collapse: collapse;
-                ">
+                <table class="order-table">
 
                     <thead>
-
-                        <tr style="
-                            border-bottom: 2px solid #DDE5DF;
-                            text-align: left;
-                        ">
-
-                            <th style="padding: 12px;">
-                                Product
-                            </th>
-
-                            <th style="padding: 12px;">
-                                Quantity
-                            </th>
-
-                            <th style="padding: 12px;">
-                                Price
-                            </th>
-
-                            <th style="padding: 12px;">
-                                Subtotal
-                            </th>
-
+                        <tr>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Subtotal</th>
                         </tr>
-
                     </thead>
-
 
                     <tbody>
 
                         {% for item in order.items.all %}
 
-                        <tr style="
-                            border-bottom: 1px solid #DDE5DF;
-                        ">
+                            <tr>
+                                <td>{{ item.product.name }}</td>
 
-                            <td style="padding: 12px;">
-                                {{ item.product.name }}
-                            </td>
+                                <td>{{ item.quantity }}</td>
 
-                            <td style="padding: 12px;">
-                                {{ item.quantity }}
-                            </td>
+                                <td>
+                                    Rs. {{ item.price|floatformat:2 }}
+                                </td>
 
-                            <td style="padding: 12px;">
-                                Rs. {{ item.price }}
-                            </td>
-
-                            <td style="padding: 12px;">
-                                Rs. {{ item.get_subtotal }}
-                            </td>
-
-                        </tr>
+                                <td>
+                                    <strong>
+                                        Rs. {{ item.subtotal|floatformat:2 }}
+                                    </strong>
+                                </td>
+                            </tr>
 
                         {% endfor %}
 
@@ -244,17 +301,10 @@ Rider Order Detail | AAROHA
 
             </div>
 
-
-            <div style="
-                text-align: right;
-                margin-top: 20px;
-                font-size: 20px;
-            ">
-
+            <div class="order-total">
                 <strong>
-                    Total: Rs. {{ order.total_amount }}
+                    Total: Rs. {{ order.total_amount|floatformat:2 }}
                 </strong>
-
             </div>
 
         {% else %}

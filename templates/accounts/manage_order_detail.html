@@ -134,72 +134,32 @@ AAROHA | Order #{{ order.id }}
                         Update Status
                     </label>
 
-                    <select
-                        name="status"
-                        id="status"
-                        class="status-select"
-                    >
+                    
+<select name="status" id="status" class="status-select">
 
-                        <option
-                            value="Pending"
-                            {% if order.status == 'Pending' %}
-                                selected
-                            {% endif %}
-                        >
-                            Pending
-                        </option>
+    <option value="{{ order.status }}" selected>
+        {{ order.status }} (Current Status)
+    </option>
 
+    {% if order.status == 'Pending' %}
+        <option value="Confirmed">Confirmed</option>
+        <option value="Cancelled">Cancelled</option>
 
-                        <option
-                            value="Confirmed"
-                            {% if order.status == 'Confirmed' %}
-                                selected
-                            {% endif %}
-                        >
-                            Confirmed
-                        </option>
+    {% elif order.status == 'Confirmed' %}
+        <option value="Processing">Processing</option>
+        <option value="Cancelled">Cancelled</option>
 
+    {% elif order.status == 'Processing' %}
+        <option value="Shipped">Shipped</option>
+        <option value="Cancelled">Cancelled</option>
 
-                        <option
-                            value="Processing"
-                            {% if order.status == 'Processing' %}
-                                selected
-                            {% endif %}
-                        >
-                            Processing
-                        </option>
+    {% elif order.status == 'Shipped' %}
+        <option value="Delivered">Delivered</option>
 
+    {% endif %}
 
-                        <option
-                            value="Shipped"
-                            {% if order.status == 'Shipped' %}
-                                selected
-                            {% endif %}
-                        >
-                            Shipped
-                        </option>
+</select>
 
-
-                        <option
-                            value="Delivered"
-                            {% if order.status == 'Delivered' %}
-                                selected
-                            {% endif %}
-                        >
-                            Delivered
-                        </option>
-
-
-                        <option
-                            value="Cancelled"
-                            {% if order.status == 'Cancelled' %}
-                                selected
-                            {% endif %}
-                        >
-                            Cancelled
-                        </option>
-
-                    </select>
 
 
                     <button
