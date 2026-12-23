@@ -188,7 +188,7 @@
 
                     <!-- SEARCH -->
 
-                    <a href="{% url 'products' %}"
+                    <!-- <a href="{% url 'products' %}"
                        class="nav-action"
                        aria-label="Search products">
 
@@ -210,14 +210,51 @@
 
                         </svg>
 
-                    </a>
+                    </a> -->
+                    <!-- PRODUCT SEARCH -->
+
+<form method="GET"
+      action="{% url 'products' %}"
+      class="navbar-search-form">
+
+    <input
+        type="search"
+        name="q"
+        placeholder="Search products..."
+        aria-label="Search products"
+        value="{{ request.GET.q|default:'' }}"
+    >
+
+    <button type="submit" aria-label="Search">
+        <svg width="20"
+             height="20"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2">
+
+            <circle cx="11" cy="11" r="7"></circle>
+
+            <line x1="16.65"
+                  y1="16.65"
+                  x2="21"
+                  y2="21"></line>
+        </svg>
+    </button>
+
+</form>
 
 
                     <!-- CART -->
 
-                    <a href="#"
-                       class="nav-action cart-action"
-                       aria-label="Shopping cart">
+                    
+<!-- CART -->
+
+                        <a href="{% url 'cart' %}"
+                        class="nav-action cart-action"
+                        aria-label="Shopping cart"
+                        title="Shopping Cart">
+
 
                         <svg width="20"
                              height="20"
@@ -252,26 +289,16 @@
 
                     <!-- LOGIN / ACCOUNT -->
 
-                    <a href="{% url 'login' %}"
-                       class="nav-action"
-                       aria-label="Account">
-
-                        <svg width="20"
-                             height="20"
-                             viewBox="0 0 24 24"
-                             fill="none"
-                             stroke="currentColor"
-                             stroke-width="2">
-
-                            <circle cx="12"
-                                    cy="8"
-                                    r="4"></circle>
-
-                            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
-
-                        </svg>
-
-                    </a>
+                    <!-- LOGIN / LOGOUT -->
+{% if request.user.is_authenticated %}
+    <a href="{% url 'logout' %}" class="nav-action logout-action">
+        Logout
+    </a>
+{% else %}
+    <a href="{% url 'login' %}" class="nav-action">
+        Login
+    </a>
+{% endif %}
 
                 </div>
 

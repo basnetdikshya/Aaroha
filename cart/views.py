@@ -148,44 +148,25 @@ def cart_view(request):
         context
     )
 
+
 def remove_from_cart(request, product_id):
 
-    cart = request.session.get('cart', {})
+    if request.method == 'POST':
 
-    product_id = str(product_id)
+        cart = request.session.get('cart', {})
 
-    if product_id in cart:
-        del cart[product_id]
+        product_id = str(product_id)
 
-    request.session['cart'] = cart
-    request.session.modified = True
+        if product_id in cart:
+            del cart[product_id]
+
+        request.session['cart'] = cart
+        request.session.modified = True
 
     return redirect('cart')
 
 
-# def update_cart(request, product_id):
 
-#     if request.method == 'POST':
-
-#         quantity = int(
-#             request.POST.get('quantity', 1)
-#         )
-
-#         cart = request.session.get('cart', {})
-
-#         product_id = str(product_id)
-
-#         if product_id in cart:
-
-#             if quantity > 0:
-#                 cart[product_id] = quantity
-#             else:
-#                 del cart[product_id]
-
-#         request.session['cart'] = cart
-#         request.session.modified = True
-
-#     return redirect('cart')
 
 
 def update_cart(request, product_id):

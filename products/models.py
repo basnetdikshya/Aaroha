@@ -9,7 +9,9 @@ class Category(models.Model):
         return self.name
 
 
+
 class Product(models.Model):
+
     name = models.CharField(max_length=200)
 
     category = models.ForeignKey(
@@ -23,6 +25,12 @@ class Product(models.Model):
     price = models.DecimalField(
         max_digits=10,
         decimal_places=2
+    )
+
+    # NEW: Product discount percentage
+    discount_percentage = models.PositiveIntegerField(
+        default=0,
+        help_text="Enter discount percentage (0 to 100)."
     )
 
     unit = models.CharField(
@@ -44,9 +52,15 @@ class Product(models.Model):
 
     updated_at = models.DateTimeField(auto_now=True)
 
+    # NEW: Automatically calculate discounted price
+    @property
+    def discounted_price(self):
+        return self.price - (
+            self.price * self.discount_percentage / 100
+        )
+
     def __str__(self):
         return self.name
-
 
 
 class StockMovement(models.Model):

@@ -1,0 +1,456 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Details | AAROHA{% endblock %}
+
+{% block content %}
+
+<style>
+    .order-detail-page {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 40px 24px 70px;
+        color: #26332D;
+    }
+
+    .order-header {
+        background: linear-gradient(135deg, #E8F3EC, #FAF8F2);
+        border: 1px solid #DDE5DF;
+        border-radius: 14px;
+        padding: 28px;
+        margin-bottom: 25px;
+    }
+
+    .order-header h1 {
+        color: #174832;
+        margin: 12px 0;
+        font-size: 28px;
+    }
+
+    .order-header p {
+        color: #718078;
+        margin: 5px 0;
+    }
+
+    .back-link {
+        display: inline-block;
+        color: #1F5D42;
+        font-weight: 700;
+        text-decoration: none;
+        margin-bottom: 15px;
+    }
+
+    .detail-card {
+        background: #FFFFFF;
+        border: 1px solid #DDE5DF;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 22px;
+    }
+
+    .detail-card h2 {
+        color: #174832;
+        font-size: 20px;
+        margin: 0 0 20px;
+    }
+
+    .information-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .information-item span {
+        display: block;
+        color: #718078;
+        font-size: 13px;
+        margin-bottom: 6px;
+    }
+
+    .information-item strong {
+        color: #26332D;
+        font-size: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .order-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .order-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 550px;
+    }
+
+    .order-table th {
+        background: #E8F3EC;
+        color: #174832;
+        padding: 14px;
+        text-align: left;
+        font-size: 13px;
+    }
+
+    .order-table td {
+        padding: 14px;
+        border-bottom: 1px solid #DDE5DF;
+        font-size: 14px;
+    }
+
+    .total-row {
+        text-align: right;
+        padding-top: 20px;
+        font-size: 19px;
+        font-weight: 700;
+        color: #174832;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 7px 13px;
+        border-radius: 20px;
+        background: #F2F3F1;
+        color: #718078;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .delivered {
+        background: #E8F3EC;
+        color: #1F5D42;
+    }
+
+    .cancelled {
+        background: #FCE9E8;
+        color: #D9534F;
+    }
+
+    .shipped {
+        background: #E5F1F5;
+        color: #367B91;
+    }
+
+    .processing,
+    .confirmed {
+        background: #FFF3D9;
+        color: #94651B;
+    }
+
+    .back-button {
+        display: inline-block;
+        background: #1F5D42;
+        color: white;
+        padding: 12px 22px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .back-button:hover {
+        background: #174832;
+        color: white;
+    }
+
+    /* Cancellation section */
+
+    .cancel-section {
+        background: #FFFFFF;
+        border: 1px solid #F0D4D2;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 22px;
+    }
+
+    .cancel-section h2 {
+        color: #D9534F;
+        font-size: 20px;
+        margin: 0 0 10px;
+    }
+
+    .cancel-section p {
+        color: #718078;
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 18px;
+    }
+
+    .cancel-button {
+        background: #D9534F;
+        color: #FFFFFF;
+        border: none;
+        padding: 12px 22px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .cancel-button:hover {
+        background: #B83F3B;
+    }
+
+    .cancelled-notice {
+        background: #FCE9E8;
+        color: #B83F3B;
+        border: 1px solid #F0D4D2;
+        border-radius: 10px;
+        padding: 15px;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 22px;
+    }
+
+    .message-alert {
+        padding: 14px 18px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .message-success {
+        background: #E8F3EC;
+        color: #1F5D42;
+        border: 1px solid #B9D9C3;
+    }
+
+    .message-error {
+        background: #FCE9E8;
+        color: #B83F3B;
+        border: 1px solid #F0D4D2;
+    }
+
+    @media (max-width: 600px) {
+        .order-detail-page {
+            padding: 25px 15px 45px;
+        }
+
+        .information-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .order-header h1 {
+            font-size: 23px;
+        }
+    }
+</style>
+
+<div class="order-detail-page">
+
+    <a href="{% url 'customer_dashboard' %}" class="back-link">
+        ← Back to My Orders
+    </a>
+
+    <!-- Django Messages -->
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message-alert
+                {% if message.tags == 'success' %}message-success
+                {% elif message.tags == 'error' %}message-error
+                {% else %}message-success{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Order Header -->
+
+    <section class="order-header">
+
+        <h1>Order #{{ order.id }}</h1>
+
+        <p>
+            Order placed on:
+            {{ order.created_at|date:"d M Y, h:i A" }}
+        </p>
+
+        <p>
+            Thank you for shopping with AAROHA!
+        </p>
+
+    </section>
+
+    <!-- Order Information -->
+
+    <section class="detail-card">
+
+        <h2>Order Information</h2>
+
+        <div class="information-grid">
+
+            <div class="information-item">
+                <span>Order Number</span>
+                <strong>#{{ order.id }}</strong>
+            </div>
+
+            <div class="information-item">
+                <span>Order Date</span>
+                <strong>{{ order.created_at|date:"d M Y, h:i A" }}</strong>
+            </div>
+
+            <div class="information-item">
+                <span>Order Status</span>
+                <strong>
+                    <span class="status-badge
+                        {% if order.status == 'Delivered' %}delivered
+                        {% elif order.status == 'Cancelled' %}cancelled
+                        {% elif order.status == 'Shipped' %}shipped
+                        {% elif order.status == 'Processing' %}processing
+                        {% elif order.status == 'Confirmed' %}confirmed
+                        {% endif %}">
+                        {{ order.status }}
+                    </span>
+                </strong>
+            </div>
+
+            <div class="information-item">
+                <span>Payment Method</span>
+                <strong>{{ order.get_payment_method_display }}</strong>
+            </div>
+
+            <div class="information-item">
+                <span>Payment Status</span>
+                <strong>{{ order.payment_status }}</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Customer and Delivery Information -->
+
+    <section class="detail-card">
+
+        <h2>Customer & Delivery Information</h2>
+
+        <div class="information-grid">
+
+            <div class="information-item">
+                <span>Customer Name</span>
+                <strong>{{ order.customer_name }}</strong>
+            </div>
+
+            <div class="information-item">
+                <span>Phone Number</span>
+                <strong>{{ order.phone }}</strong>
+            </div>
+
+            <div class="information-item">
+                <span>Delivery Address</span>
+                <strong>{{ order.address }}</strong>
+            </div>
+
+            <div class="information-item">
+                <span>City</span>
+                <strong>{{ order.city }}</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Ordered Products -->
+
+    <section class="detail-card">
+
+        <h2>Ordered Products</h2>
+
+        <div class="order-table-wrapper">
+
+            <table class="order-table">
+
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Unit Price</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in order.items.all %}
+
+                    <tr>
+                        <td>{{ item.product }}</td>
+
+                        <td>{{ item.quantity }}</td>
+
+                        <td>
+                            Rs. {{ item.price|floatformat:2 }}
+                        </td>
+
+                        <td>
+                            Rs. {{ item.subtotal|floatformat:2 }}
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="4">
+                            No order items found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="total-row">
+            Total Amount:
+            Rs. {{ order.total_amount|floatformat:2 }}
+        </div>
+
+    </section>
+
+    <!-- Customer Order Cancellation -->
+
+    {% if order.status == 'Pending' or order.status == 'Confirmed' %}
+
+        <section class="cancel-section">
+
+            <h2>Cancel This Order</h2>
+
+            <p>
+                If you no longer want this order, you can cancel it
+                while its status is Pending or Confirmed.
+                This action cannot be undone.
+            </p>
+
+            <form
+                method="POST"
+                action="{% url 'customer_cancel_order' order.id %}"
+                onsubmit="return confirm('Are you sure you want to cancel Order #{{ order.id }}?');"
+            >
+
+                {% csrf_token %}
+
+                <button type="submit" class="cancel-button">
+                    Cancel Order
+                </button>
+
+            </form>
+
+        </section>
+
+    {% elif order.status == 'Cancelled' %}
+
+        <div class="cancelled-notice">
+            This order has already been cancelled.
+        </div>
+
+    {% endif %}
+
+    <a href="{% url 'customer_dashboard' %}" class="back-button">
+        ← Back to My Orders
+    </a>
+
+</div>
+
+{% endblock %}

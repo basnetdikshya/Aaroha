@@ -6,6 +6,9 @@ from django.conf import settings
 from django.conf.urls.static import static
 from products.models import Category
 from products.models import Product
+from django.contrib import messages
+from django.shortcuts import render, redirect
+from accounts.models import ContactMessage
 
 def home(request):
     return render(request, 'index.html')
@@ -40,7 +43,37 @@ def about(request):
     return render(request, 'pages/about.html')
 
 
+
 def contact(request):
+
+    if request.method == 'POST':
+
+        name = request.POST.get('name', '').strip()
+        email = request.POST.get('email', '').strip()
+        message = request.POST.get('message', '').strip()
+
+        if not name or not email or not message:
+
+            messages.error(
+                request,
+                'Please fill in all the fields.'
+            )
+
+        else:
+
+            ContactMessage.objects.create(
+                name=name,
+                email=email,
+                message=message
+            )
+
+            messages.success(
+                request,
+                'Your message has been sent successfully! Thank you for contacting AAROHA.'
+            )
+
+            return redirect('contact')
+
     return render(request, 'pages/contact.html')
 
 

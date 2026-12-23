@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 
 {% block title %}
@@ -6,90 +7,66 @@ AAROHA | Shopping Cart
 
 {% block content %}
 
-{% if error %}
-
-    <div class="cart-error">
-        {{ error }}
-    </div>
-
-{% endif %}
-
-
 <section class="cart-section">
 
     <div class="container">
 
         <!-- Page Header -->
-
         <div class="cart-header">
+            <span class="section-label">SHOPPING CART</span>
 
-            <span class="section-label">
-                SHOPPING CART
-            </span>
-
-            <h1>
-                Your Shopping Cart
-            </h1>
+            <h1>Your Shopping Cart</h1>
 
             <p>
-                Review your items before proceeding to checkout.
+                Review your selected products before proceeding to checkout.
             </p>
-
         </div>
 
+        <!-- Error Message -->
+        {% if error %}
+        <div class="cart-error" role="alert">
+            {{ error }}
+        </div>
+        {% endif %}
 
         {% if cart_items %}
 
         <div class="cart-layout">
 
-
-            <!-- ==============================
-                 CART ITEMS
-            =============================== -->
-
+            <!-- CART ITEMS -->
             <div class="cart-items">
 
                 {% for item in cart_items %}
 
                 <div class="cart-item">
 
-
                     <!-- Product Image -->
-
                     <div class="cart-product-image">
 
                         {% if item.product.image %}
-
-                            <img
-                                src="{{ item.product.image.url }}"
-                                alt="{{ item.product.name }}"
-                            >
-
+                        <img
+                            src="{{ item.product.image.url }}"
+                            alt="{{ item.product.name }}"
+                        >
                         {% else %}
-
-                            <div class="cart-no-image">
-                                No Image
-                            </div>
-
+                        <div class="cart-no-image">
+                            No Image
+                        </div>
                         {% endif %}
 
                     </div>
 
-
                     <!-- Product Information -->
-
                     <div class="cart-product-info">
 
                         <span class="cart-category">
-                            {{ item.product.category.name }}
+                            {{ item.product.category.name|default:"Grocery" }}
                         </span>
 
-                        <h3>
-                            {{ item.product.name }}
-                        </h3>
+                        <h3>{{ item.product.name }}</h3>
 
                         <p class="cart-unit">
-                            {{ item.product.unit }}
+                            Unit: {{ item.product.unit }}
                         </p>
 
                         <p class="cart-price">
@@ -102,47 +79,37 @@ AAROHA | Shopping Cart
                             {{ item.product.unit }}
                         </p>
 
-
-                        <!-- Stock Warning -->
-
                         {% if item.product.stock == 0 %}
 
-                            <div class="cart-stock-warning">
-                                This product is currently out of stock.
-                                Please remove it from your cart.
-                            </div>
+                        <div class="cart-stock-warning">
+                            This product is currently out of stock.
+                            Please remove it from your cart.
+                        </div>
 
                         {% elif item.quantity > item.product.stock %}
 
-                            <div class="cart-stock-warning">
-                                Only
-                                {{ item.product.stock }}
-                                {{ item.product.unit }}
-                                available.
-                                Please reduce the quantity.
-                            </div>
+                        <div class="cart-stock-warning">
+                            Only {{ item.product.stock }}
+                            {{ item.product.unit }} available.
+                            Please reduce the quantity.
+                        </div>
 
                         {% elif item.product.stock <= 10 %}
 
-                            <div class="cart-stock-warning">
-                                Low stock — only
-                                {{ item.product.stock }}
-                                {{ item.product.unit }}
-                                remaining.
-                            </div>
+                        <div class="cart-stock-warning">
+                            Low stock — only
+                            {{ item.product.stock }}
+                            {{ item.product.unit }} remaining.
+                        </div>
 
                         {% endif %}
 
                     </div>
 
-
-                    <!-- Quantity -->
-
+                    <!-- Quantity Controls -->
                     <div class="cart-quantity">
 
-                        <span>
-                            Quantity
-                        </span>
+                        <span>Quantity</span>
 
                         <form
                             method="POST"
@@ -154,34 +121,28 @@ AAROHA | Shopping Cart
 
                             <div class="quantity-box">
 
-                                <!-- Decrease Quantity -->
-
                                 <button
                                     type="submit"
                                     name="quantity"
                                     value="{{ item.quantity|add:'-1' }}"
                                     {% if item.quantity <= 1 %}
-                                        disabled
+                                    disabled
                                     {% endif %}
+                                    aria-label="Decrease quantity"
                                 >
                                     −
                                 </button>
 
-
-                                <span>
-                                    {{ item.quantity }}
-                                </span>
-
-
-                                <!-- Increase Quantity -->
+                                <span>{{ item.quantity }}</span>
 
                                 <button
                                     type="submit"
                                     name="quantity"
                                     value="{{ item.quantity|add:'1' }}"
                                     {% if item.quantity >= item.product.stock %}
-                                        disabled
+                                    disabled
                                     {% endif %}
+                                    aria-label="Increase quantity"
                                 >
                                     +
                                 </button>
@@ -192,31 +153,32 @@ AAROHA | Shopping Cart
 
                     </div>
 
-
                     <!-- Subtotal -->
-
                     <div class="cart-subtotal">
 
-                        <span>
-                            Subtotal
-                        </span>
+                        <span>Subtotal</span>
 
                         <strong>
-                            Rs. {{ item.subtotal }}
+                            Rs. {{ item.subtotal|floatformat:2 }}
                         </strong>
 
                     </div>
 
-
-                    <!-- Remove -->
-
+                    <!-- Remove Product -->
                     <div class="cart-remove">
 
-                        <a
-                            href="{% url 'remove_from_cart' item.product.id %}"
+                        <form
+                            method="POST"
+                            action="{% url 'remove_from_cart' item.product.id %}"
                         >
-                            Remove
-                        </a>
+
+                            {% csrf_token %}
+
+                            <button type="submit">
+                                Remove
+                            </button>
+
+                        </form>
 
                     </div>
 
@@ -226,72 +188,48 @@ AAROHA | Shopping Cart
 
             </div>
 
-
-            <!-- ==============================
-                 ORDER SUMMARY
-            =============================== -->
-
+            <!-- ORDER SUMMARY -->
             <div class="cart-summary">
 
-                <h2>
-                    Order Summary
-                </h2>
-
+                <h2>Order Summary</h2>
 
                 <div class="summary-row">
 
-                    <span>
-                        Items
-                    </span>
+                    <span>Products</span>
+
+                    <span>{{ cart_items|length }}</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Subtotal</span>
 
                     <span>
-                        {{ cart_items|length }}
+                        Rs. {{ total|floatformat:2 }}
                     </span>
 
                 </div>
 
-
                 <div class="summary-row">
 
-                    <span>
-                        Subtotal
-                    </span>
+                    <span>Delivery</span>
 
-                    <span>
-                        Rs. {{ total }}
-                    </span>
+                    <span>Calculated at checkout</span>
 
                 </div>
-
-
-                <div class="summary-row">
-
-                    <span>
-                        Delivery
-                    </span>
-
-                    <span>
-                        Calculated at checkout
-                    </span>
-
-                </div>
-
 
                 <hr>
 
-
                 <div class="summary-total">
 
-                    <span>
-                        Total
-                    </span>
+                    <span>Total</span>
 
                     <strong>
-                        Rs. {{ total }}
+                        Rs. {{ total|floatformat:2 }}
                     </strong>
 
                 </div>
-
 
                 <a
                     href="{% url 'checkout' %}"
@@ -299,7 +237,6 @@ AAROHA | Shopping Cart
                 >
                     Proceed to Checkout
                 </a>
-
 
                 <a
                     href="{% url 'products' %}"
@@ -312,25 +249,20 @@ AAROHA | Shopping Cart
 
         </div>
 
-
         {% else %}
 
-        <!-- ==============================
-             EMPTY CART
-        =============================== -->
-
+        <!-- EMPTY CART -->
         <div class="empty-cart">
 
             <div class="empty-cart-icon">
                 🛒
             </div>
 
-            <h2>
-                Your Cart is Empty
-            </h2>
+            <h2>Your Cart is Empty</h2>
 
             <p>
                 You haven't added any products to your cart yet.
+                Explore our products and start shopping!
             </p>
 
             <a

@@ -14,6 +14,9 @@ from orders.models import Order
 from suppliers.models import Supplier
 from payments.models import Payment
 from purchases.models import Purchase
+from django.contrib import messages
+from django.db import transaction
+from products.models import Product, StockMovement
 
 # =========================================================
 # ROLE REDIRECTION
@@ -373,6 +376,7 @@ def staff_dashboard(request):
 # CUSTOMER DASHBOARD - MISSING FUNCTION ADDED
 # =========================================================
 
+
 @login_required
 def customer_dashboard(request):
     if request.user.is_superuser:
@@ -387,8 +391,135 @@ def customer_dashboard(request):
     if profile.role != 'customer':
         return redirect_user_by_role(profile.role)
 
-    # Existing customer dashboard template.
-    return render(request, 'dashboard/customer.html')
+    # Fetch orders belonging only to the logged-in customer.
+    orders = Order.objects.filter(
+        user=request.user
+    ).order_by('-created_at')
+
+    context = {
+        'orders': orders,
+        'total_orders': orders.count(),
+        'pending_orders': orders.filter(status='Pending').count(),
+        'delivered_orders': orders.filter(status='Delivered').count(),
+    }
+
+    return render(request, 'dashboard/customer.html', context)
+
+
+
+@login_required
+def customer_order_detail(request, order_id):
+    if request.user.is_superuser:
+        return redirect('owner_dashboard')
+
+    try:
+        profile = UserProfile.objects.get(user=request.user)
+    except UserProfile.DoesNotExist:
+        logout(request)
+        return redirect('login')
+
+    if profile.role != 'customer':
+        return redirect_user_by_role(profile.role)
+
+    # Customers can access only their own orders.
+    order = get_object_or_404(
+        Order,
+        id=order_id,
+        user=request.user
+    )
+
+    return render(
+        request,
+        'dashboard/customer_order_detail.html',
+        {'order': order}
+    )
+
+
+
+
+@login_required
+def customer_cancel_order(request, order_id):
+    if request.user.is_superuser:
+        return redirect('owner_dashboard')
+
+    try:
+        profile = UserProfile.objects.get(user=request.user)
+    except UserProfile.DoesNotExist:
+        logout(request)
+        return redirect('login')
+
+    if profile.role != 'customer':
+        return redirect_user_by_role(profile.role)
+
+    if request.method != 'POST':
+        return redirect(
+            'customer_order_detail',
+            order_id=order_id
+        )
+
+    with transaction.atomic():
+
+        # Lock the order to prevent duplicate cancellation.
+        order = get_object_or_404(
+            Order.objects.select_for_update(),
+            id=order_id,
+            user=request.user
+        )
+
+        # Customers can cancel only Pending or Confirmed orders.
+        if order.status in ['Pending', 'Confirmed']:
+
+            # Restore stock for every product in the order.
+            for item in order.items.all():
+
+                product = Product.objects.select_for_update().get(
+                    pk=item.product_id
+                )
+
+                stock_before = product.stock
+                stock_after = stock_before + item.quantity
+
+                product.stock = stock_after
+
+                product.save(
+                    update_fields=['stock', 'updated_at']
+                )
+
+                # Record the stock restoration.
+                StockMovement.objects.create(
+                    product=product,
+                    movement_type='return',
+                    quantity_change=item.quantity,
+                    stock_before=stock_before,
+                    stock_after=stock_after,
+                    note=f'Restock from cancelled Order #{order.id}'
+                )
+
+            # Update order status after stock restoration.
+            order.status = 'Cancelled'
+
+            order.save(
+                update_fields=['status', 'updated_at']
+            )
+
+            messages.success(
+                request,
+                f'Order #{order.id} has been cancelled successfully. '
+                'Product stock has been restored.'
+            )
+
+        else:
+            messages.error(
+                request,
+                'This order can no longer be cancelled.'
+            )
+
+    return redirect(
+        'customer_order_detail',
+        order_id=order.id
+    )
+
+
 
 
 # =========================================================
@@ -1069,3 +1200,67 @@ def rider_delivery_history(request):
     return render(request, 'dashboard/rider_delivery_history.html', {
         'delivered_orders': delivered_orders,
     })
+
+
+
+@login_required
+def customer_profile(request):
+
+    # Only customers can access this page.
+    try:
+        profile = request.user.profile
+    except UserProfile.DoesNotExist:
+        return redirect('login')
+
+    if profile.role != 'customer':
+        return redirect_user_by_role(profile.role)
+
+    if request.method == 'POST':
+
+        first_name = request.POST.get(
+            'first_name', ''
+        ).strip()
+
+        last_name = request.POST.get(
+            'last_name', ''
+        ).strip()
+
+        email = request.POST.get(
+            'email', ''
+        ).strip()
+
+        # Check whether another user already uses this email.
+        if email and User.objects.filter(
+            email__iexact=email
+        ).exclude(pk=request.user.pk).exists():
+
+            messages.error(
+                request,
+                'This email address is already being used.'
+            )
+
+        else:
+
+            request.user.first_name = first_name
+            request.user.last_name = last_name
+            request.user.email = email
+
+            request.user.save()
+
+            messages.success(
+                request,
+                'Your profile has been updated successfully!'
+            )
+
+            return redirect('customer_profile')
+
+    context = {
+        'user': request.user,
+    }
+
+    return render(
+        request,
+        'accounts/customer_profile.html',
+        context
+    )
+

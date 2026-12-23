@@ -6880,3 +6880,60 @@ color: #FFFFFF;
         text-align: left;
     }
 }
+
+
+/* ==============================
+   NAVBAR PRODUCT SEARCH
+============================== */
+
+.navbar-search-form {
+    display: flex;
+    align-items: center;
+    width: 210px;
+    height: 38px;
+    border: 1px solid #DDE5DF;
+    border-radius: 20px;
+    background: #FAF8F2;
+    overflow: hidden;
+}
+
+.navbar-search-form input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 8px 5px 8px 14px;
+    font-family: inherit;
+    font-size: 12px;
+    color: #26332D;
+}
+
+.navbar-search-form input::placeholder {
+    color: #718078;
+}
+
+.navbar-search-form button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border: none;
+    background: transparent;
+    color: #1F5D42;
+    cursor: pointer;
+}
+
+.navbar-search-form button:hover {
+    color: #E6A93A;
+}
+
+@media (max-width: 768px) {
+    .navbar-search-form {
+        width: 100%;
+        max-width: 280px;
+        margin: 10px 0;
+    }
+}

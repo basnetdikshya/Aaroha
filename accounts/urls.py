@@ -39,6 +39,26 @@ urlpatterns = [
         name='customer_dashboard'
     ),
 
+
+    path(
+        'customer/profile/',
+        views.customer_profile,
+        name='customer_profile'
+    ),
+
+
+    path(
+    'customer/order/<int:order_id>/',
+    views.customer_order_detail,
+    name='customer_order_detail'
+),
+
+path(
+    'customer/order/<int:order_id>/cancel/',
+    views.customer_cancel_order,
+    name='customer_cancel_order'
+),
+
     # Supplier
     path(
         'supplier/',
@@ -65,6 +85,5 @@ urlpatterns = [
    path('riders/<int:rider_id>/toggle-status/',views.toggle_rider_status,name='toggle_rider_status'),
    path('riders/<int:rider_id>/edit/',views.edit_rider,name='edit_rider'),
    path('rider/order/<int:order_id>/',views.rider_order_detail, name='rider_order_detail'),
-   path(
-    'rider/history/',views.rider_delivery_history,name='rider_delivery_history'),
+   path('rider/history/',views.rider_delivery_history,name='rider_delivery_history'),
 ]

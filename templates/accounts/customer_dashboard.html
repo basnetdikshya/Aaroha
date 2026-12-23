@@ -1,9 +1,9 @@
+
 {% extends 'base.html' %}
 
 {% block title %}
 AAROHA | Customer Dashboard
 {% endblock %}
-
 
 {% block content %}
 
@@ -44,9 +44,7 @@ AAROHA | Customer Dashboard
 
                 <div class="dashboard-card-content">
 
-                    <h3>
-                        My Orders
-                    </h3>
+                    <h3>My Orders</h3>
 
                     <p>
                         View your previous orders and track their status.
@@ -71,9 +69,7 @@ AAROHA | Customer Dashboard
 
                 <div class="dashboard-card-content">
 
-                    <h3>
-                        Shopping Cart
-                    </h3>
+                    <h3>Shopping Cart</h3>
 
                     <p>
                         Review products you have added to your cart.
@@ -88,7 +84,7 @@ AAROHA | Customer Dashboard
             </div>
 
 
-            <!-- SHOPPING -->
+            <!-- CONTINUE SHOPPING -->
 
             <div class="dashboard-card">
 
@@ -98,9 +94,7 @@ AAROHA | Customer Dashboard
 
                 <div class="dashboard-card-content">
 
-                    <h3>
-                        Continue Shopping
-                    </h3>
+                    <h3>Continue Shopping</h3>
 
                     <p>
                         Explore products and discover your everyday groceries.
@@ -115,7 +109,7 @@ AAROHA | Customer Dashboard
             </div>
 
 
-            <!-- ACCOUNT -->
+            <!-- MANAGE PROFILE -->
 
             <div class="dashboard-card">
 
@@ -125,16 +119,14 @@ AAROHA | Customer Dashboard
 
                 <div class="dashboard-card-content">
 
-                    <h3>
-                        My Account
-                    </h3>
+                    <h3>Manage Profile</h3>
 
                     <p>
-                        Logged in as {{ request.user.username }}.
+                        View and update your personal account information.
                     </p>
 
-                    <a href="{% url 'logout' %}">
-                        Logout →
+                    <a href="{% url 'customer_profile' %}">
+                        Update Profile →
                     </a>
 
                 </div>
@@ -196,6 +188,15 @@ AAROHA | Customer Dashboard
                 >
                     <span>📦</span>
                     <strong>My Orders</strong>
+                </a>
+
+
+                <a
+                    href="{% url 'customer_profile' %}"
+                    class="quick-action"
+                >
+                    <span>👤</span>
+                    <strong>Manage Profile</strong>
                 </a>
 
             </div>

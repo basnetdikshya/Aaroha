@@ -7,22 +7,35 @@ from accounts.models import UserProfile
 
 
 
-def product_list(request):
-   
-    products = Product.objects.all()
 
+
+def product_list(request):
+
+    products = Product.objects.filter(is_available=True)
+
+    # Category filtering
     category_id = request.GET.get('category')
 
     if category_id:
         products = products.filter(category_id=category_id)
+
+    # Product search
+    search_query = request.GET.get('q', '').strip()
+
+    if search_query:
+        products = products.filter(
+            name__icontains=search_query
+        )
 
     return render(
         request,
         'pages/products.html',
         {
             'products': products,
+            'search_query': search_query,
         }
     )
+
 def product_detail(request, pk):
     product = get_object_or_404(
         Product,

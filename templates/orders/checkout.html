@@ -7,32 +7,407 @@ AAROHA | Checkout
 
 {% block content %}
 
-{% if error %}
-    <div class="checkout-error">
-        {{ error }}
-    </div>
-{% endif %}
+<style>
+
+/* ==============================
+   CHECKOUT MAIN SECTION
+============================== */
+
+.checkout-section {
+    background: #FAF8F2;
+    padding: 55px 20px 80px;
+    min-height: 80vh;
+}
+
+.checkout-container {
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+/* ==============================
+   PAGE HEADER
+============================== */
+
+.checkout-header {
+    margin-bottom: 35px;
+}
+
+.checkout-header .section-label {
+    color: #7BAE8A;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.checkout-header h1 {
+    color: #26332D;
+    font-size: 36px;
+    font-weight: 750;
+    margin: 10px 0;
+}
+
+.checkout-header p {
+    color: #718078;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* ==============================
+   CHECKOUT LAYOUT
+============================== */
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 0.9fr;
+    gap: 30px;
+    align-items: start;
+}
+
+/* ==============================
+   FORM CARD
+============================== */
+
+.checkout-form-card,
+.checkout-summary {
+    background: #FFFFFF;
+    border: 1px solid #DDE5DF;
+    border-radius: 14px;
+    padding: 32px;
+    box-shadow: 0 5px 20px rgba(23, 72, 50, 0.05);
+}
+
+.checkout-form-card h2,
+.checkout-summary h2 {
+    color: #174832;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0 0 25px;
+}
+
+/* ==============================
+   FORM INPUTS
+============================== */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    color: #26332D;
+    font-size: 14px;
+    font-weight: 650;
+    margin-bottom: 9px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="tel"],
+.form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #DDE5DF;
+    border-radius: 8px;
+    background: #FAF8F2;
+    color: #26332D;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #1F5D42;
+    box-shadow: 0 0 0 3px rgba(31, 93, 66, 0.10);
+    background: #FFFFFF;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #9AA59E;
+}
+
+/* ==============================
+   PAYMENT SECTION
+============================== */
+
+.payment-method-group {
+    margin-top: 32px;
+    padding: 22px;
+    background: #F4F8F4;
+    border: 1px solid #DDE5DF;
+    border-radius: 10px;
+}
+
+.payment-method-group h3 {
+    color: #174832;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.payment-description {
+    color: #718078;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.payment-option {
+    display: flex !important;
+    align-items: center;
+    gap: 13px;
+    padding: 16px;
+    background: #FFFFFF;
+    border: 1px solid #7BAE8A;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 0 !important;
+}
+
+.payment-option input[type="radio"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #1F5D42;
+    cursor: pointer;
+}
+
+.payment-option-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.payment-option-content strong {
+    color: #26332D;
+    font-size: 14px;
+}
+
+.payment-option-content small {
+    color: #718078;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* ==============================
+   PLACE ORDER BUTTON
+============================== */
+
+.place-order-button {
+    width: 100%;
+    padding: 15px 20px;
+    margin-top: 28px;
+    background: #1F5D42;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.25s;
+}
+
+.place-order-button:hover {
+    background: #174832;
+    transform: translateY(-2px);
+}
+
+/* ==============================
+   ORDER SUMMARY
+============================== */
+
+.checkout-summary {
+    position: sticky;
+    top: 25px;
+}
+
+.checkout-summary h2 {
+    margin-bottom: 25px;
+}
+
+.checkout-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid #EDF0ED;
+}
+
+.checkout-item div {
+    flex: 1;
+}
+
+.checkout-item div strong {
+    display: block;
+    color: #26332D;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.checkout-item p {
+    color: #718078;
+    font-size: 13px;
+    margin: 0;
+}
+
+.checkout-item > strong {
+    color: #174832;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.checkout-summary hr {
+    border: none;
+    border-top: 1px solid #DDE5DF;
+    margin: 22px 0;
+}
+
+.checkout-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0 15px;
+}
+
+.checkout-total span {
+    color: #26332D;
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.checkout-total strong {
+    color: #1F5D42;
+    font-size: 23px;
+    font-weight: 750;
+}
+
+.checkout-payment-note {
+    margin-top: 15px;
+    padding: 14px;
+    background: #E8F3EC;
+    border-radius: 8px;
+}
+
+.checkout-payment-note p {
+    color: #174832;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* ==============================
+   ERROR MESSAGE
+============================== */
+
+.checkout-error {
+    max-width: 1150px;
+    margin: 20px auto 0;
+    padding: 14px 18px;
+    background: #FCE8E6;
+    border: 1px solid #D9534F;
+    border-radius: 8px;
+    color: #A52A2A;
+    font-size: 14px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 850px) {
+
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-summary {
+        position: static;
+    }
+
+    .checkout-header h1 {
+        font-size: 30px;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .checkout-section {
+        padding: 35px 15px 55px;
+    }
+
+    .checkout-form-card,
+    .checkout-summary {
+        padding: 22px 18px;
+    }
+
+    .checkout-header h1 {
+        font-size: 26px;
+    }
+
+    .checkout-form-card h2,
+    .checkout-summary h2 {
+        font-size: 20px;
+    }
+
+}
+
+</style>
+
 
 <section class="checkout-section">
-    <div class="container">
+
+    <div class="checkout-container">
+
+        <!-- PAGE HEADER -->
 
         <div class="checkout-header">
-            <span class="section-label">CHECKOUT</span>
+
+            <span class="section-label">
+                CHECKOUT
+            </span>
+
             <h1>Complete Your Order</h1>
-            <p>Enter your delivery information and choose your payment method.</p>
+
+            <p>
+                Enter your delivery information and choose your payment method.
+            </p>
+
         </div>
+
+
+        {% if error %}
+            <div class="checkout-error">
+                {{ error }}
+            </div>
+        {% endif %}
+
 
         <div class="checkout-layout">
 
-            <!-- Customer Information and Payment -->
+
+            <!-- DELIVERY INFORMATION -->
+
             <div class="checkout-form-card">
+
                 <h2>Delivery Information</h2>
 
                 <form method="POST">
+
                     {% csrf_token %}
 
+
                     <div class="form-group">
-                        <label for="customer_name">Full Name</label>
+
+                        <label for="customer_name">
+                            Full Name
+                        </label>
+
                         <input
                             type="text"
                             id="customer_name"
@@ -41,10 +416,16 @@ AAROHA | Checkout
                             autocomplete="name"
                             required
                         >
+
                     </div>
 
+
                     <div class="form-group">
-                        <label for="phone">Phone Number</label>
+
+                        <label for="phone">
+                            Phone Number
+                        </label>
+
                         <input
                             type="tel"
                             id="phone"
@@ -53,10 +434,16 @@ AAROHA | Checkout
                             autocomplete="tel"
                             required
                         >
+
                     </div>
 
+
                     <div class="form-group">
-                        <label for="address">Delivery Address</label>
+
+                        <label for="address">
+                            Delivery Address
+                        </label>
+
                         <textarea
                             id="address"
                             name="address"
@@ -65,10 +452,16 @@ AAROHA | Checkout
                             autocomplete="street-address"
                             required
                         ></textarea>
+
                     </div>
 
+
                     <div class="form-group">
-                        <label for="city">City</label>
+
+                        <label for="city">
+                            City
+                        </label>
+
                         <input
                             type="text"
                             id="city"
@@ -77,10 +470,14 @@ AAROHA | Checkout
                             autocomplete="address-level2"
                             required
                         >
+
                     </div>
 
-                    <!-- Cash on Delivery Only -->
+
+                    <!-- PAYMENT METHOD -->
+
                     <div class="form-group payment-method-group">
+
                         <h3>Payment Method</h3>
 
                         <p class="payment-description">
@@ -88,6 +485,7 @@ AAROHA | Checkout
                         </p>
 
                         <label class="payment-option">
+
                             <input
                                 type="radio"
                                 name="payment_method"
@@ -97,65 +495,103 @@ AAROHA | Checkout
                             >
 
                             <span class="payment-option-content">
-                                <strong>Cash on Delivery (COD)</strong>
+
+                                <strong>
+                                    Cash on Delivery (COD)
+                                </strong>
+
                                 <small>
                                     Pay when your order is delivered.
                                 </small>
+
                             </span>
+
                         </label>
+
                     </div>
+
+
+                    <!-- PLACE ORDER BUTTON -->
 
                     <button
                         type="submit"
                         class="place-order-button"
                     >
-                        Place Order
+                        Place Order →
                     </button>
+
                 </form>
+
             </div>
 
-            <!-- Order Summary -->
+
+            <!-- ORDER SUMMARY -->
+
             <div class="checkout-summary">
+
                 <h2>Order Summary</h2>
 
+
                 {% for item in cart_items %}
+
                     <div class="checkout-item">
+
                         <div>
-                            <strong>{{ item.product.name }}</strong>
+
+                            <strong>
+                                {{ item.product.name }}
+                            </strong>
+
                             <p>
                                 {{ item.quantity }}
-                                ×
-                                Rs. {{ item.product.price|floatformat:2 }}
+                                × Rs. {{ item.product.price|floatformat:2 }}
                             </p>
+
                         </div>
 
                         <strong>
                             Rs. {{ item.subtotal|floatformat:2 }}
                         </strong>
+
                     </div>
+
                 {% empty %}
+
                     <p>Your cart is empty.</p>
+
                 {% endfor %}
+
 
                 <hr>
 
+
                 <div class="checkout-total">
+
                     <span>Total</span>
+
                     <strong>
                         Rs. {{ total|floatformat:2 }}
                     </strong>
+
                 </div>
 
+
                 <div class="checkout-payment-note">
+
                     <p>
                         <strong>Payment:</strong>
                         Cash on Delivery (COD)
                     </p>
+
                 </div>
+
             </div>
 
+
         </div>
+
     </div>
+
 </section>
 
 {% endblock %}

@@ -1,0 +1,256 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Manage Profile | AAROHA
+{% endblock %}
+
+{% block content %}
+
+<style>
+.profile-section {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.profile-header {
+    margin-bottom: 25px;
+}
+
+.profile-header h1 {
+    color: #174832;
+    margin: 10px 0;
+}
+
+.profile-header p {
+    color: #718078;
+}
+
+.profile-card {
+    background: #fff;
+    border: 1px solid #DDE5DF;
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.profile-avatar {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #E8F3EC;
+    color: #1F5D42;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.profile-form-group {
+    margin-bottom: 20px;
+}
+
+.profile-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #26332D;
+}
+
+.profile-form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #DDE5DF;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+.profile-form-group input:focus {
+    outline: none;
+    border-color: #1F5D42;
+}
+
+.profile-form-group input[readonly] {
+    background: #f3f5f3;
+    color: #718078;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.profile-save {
+    background: #1F5D42;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.profile-save:hover {
+    background: #174832;
+}
+
+.profile-back {
+    background: #E8F3EC;
+    color: #174832;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.profile-message {
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    background: #E8F3EC;
+    color: #174832;
+}
+
+.profile-error {
+    background: #FCEAEA;
+    color: #B42318;
+}
+
+@media (max-width: 600px) {
+    .profile-card {
+        padding: 20px;
+    }
+}
+</style>
+
+<section class="profile-section">
+
+    <div class="profile-header">
+
+        <span class="section-label">
+            CUSTOMER ACCOUNT
+        </span>
+
+        <h1>Manage Your Profile</h1>
+
+        <p>
+            View and update your personal account information.
+        </p>
+
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-avatar">
+            👤
+        </div>
+
+        <h2>Personal Information</h2>
+
+        <p>
+            Keep your account information up to date.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="profile-message
+                    {% if message.tags == 'error' %}profile-error{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="profile-form-group">
+
+                <label>Username</label>
+
+                <input
+                    type="text"
+                    value="{{ user.username }}"
+                    readonly
+                >
+
+            </div>
+
+            <div class="profile-form-group">
+
+                <label for="first_name">
+                    First Name
+                </label>
+
+                <input
+                    type="text"
+                    id="first_name"
+                    name="first_name"
+                    value="{{ user.first_name }}"
+                    maxlength="150"
+                    required
+                >
+
+            </div>
+
+            <div class="profile-form-group">
+
+                <label for="last_name">
+                    Last Name
+                </label>
+
+                <input
+                    type="text"
+                    id="last_name"
+                    name="last_name"
+                    value="{{ user.last_name }}"
+                    maxlength="150"
+                >
+
+            </div>
+
+            <div class="profile-form-group">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="{{ user.email }}"
+                    maxlength="254"
+                >
+
+            </div>
+
+            <div class="profile-actions">
+
+                <button
+                    type="submit"
+                    class="profile-save"
+                >
+                    Save Changes
+                </button>
+
+                <a
+                    href="{% url 'customer_dashboard' %}"
+                    class="profile-back"
+                >
+                    Back to Dashboard
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}
