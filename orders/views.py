@@ -36,11 +36,15 @@ def checkout(request):
         })
 
     if request.method == 'POST':
-        customer_name = request.POST.get('customer_name', '').strip()
+        customer_name = request.POST.get(
+            'customer_name', ''
+        ).strip()
         phone = request.POST.get('phone', '').strip()
         address = request.POST.get('address', '').strip()
         city = request.POST.get('city', '').strip()
-        payment_method = request.POST.get('payment_method', 'COD').strip()
+        payment_method = request.POST.get(
+            'payment_method', 'COD'
+        ).strip()
 
         if not all([customer_name, phone, address, city]):
             return render(request, 'orders/checkout.html', {
@@ -49,15 +53,20 @@ def checkout(request):
                 'error': 'Please fill in all customer details.',
             })
 
-        # Accept Cash on Delivery only
-        if payment_method != 'COD':
+        # Validate selected payment method
+        valid_payment_methods = [
+            choice[0]
+            for choice in Order.PAYMENT_METHOD_CHOICES
+        ]
+
+        if payment_method not in valid_payment_methods:
             return render(request, 'orders/checkout.html', {
                 'cart_items': cart_items,
                 'total': total,
-                'error': 'Only Cash on Delivery (COD) is currently available.',
+                'error': 'Please select a valid payment method.',
             })
 
-        # Lock products and validate stock before creating the order
+        # Lock products and validate stock
         with transaction.atomic():
             locked_products = {}
 
@@ -88,6 +97,7 @@ def checkout(request):
                         ),
                     })
 
+            # Create order
             order = Order.objects.create(
                 user=request.user,
                 customer_name=customer_name,
@@ -95,10 +105,11 @@ def checkout(request):
                 address=address,
                 city=city,
                 total_amount=total,
-                payment_method='COD',
+                payment_method=payment_method,
                 payment_status='Pending',
             )
 
+            # Create order items and update stock
             for product_id, quantity in cart.items():
                 product = locked_products[str(product_id)]
                 subtotal = product.price * quantity
@@ -114,6 +125,7 @@ def checkout(request):
                 product.stock -= quantity
                 product.save(update_fields=['stock'])
 
+        # Clear cart after successful order creation
         request.session['cart'] = {}
         request.session.modified = True
 
@@ -123,6 +135,7 @@ def checkout(request):
         'cart_items': cart_items,
         'total': total,
     })
+
 
 
 # =========================================================

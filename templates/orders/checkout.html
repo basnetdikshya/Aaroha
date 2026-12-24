@@ -170,6 +170,37 @@ AAROHA | Checkout
     margin: 0 !important;
 }
 
+
+/* PAYMENT OPTIONS */
+.payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.payment-option {
+    transition: 0.2s ease;
+}
+
+.payment-option:has(input:checked) {
+    border: 2px solid #1F5D42;
+    background: #E8F3EC;
+}
+
+.payment-brand {
+    margin-left: auto;
+    font-size: 15px;
+    font-weight: 800;
+    color: #1F5D42;
+}
+
+.esewa-brand {
+    color: #60A820;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+
 .payment-option input[type="radio"] {
     width: 17px;
     height: 17px;
@@ -474,41 +505,71 @@ AAROHA | Checkout
                     </div>
 
 
-                    <!-- PAYMENT METHOD -->
+                   
+<!-- PAYMENT METHOD -->
 
-                    <div class="form-group payment-method-group">
+<div class="form-group payment-method-group">
 
-                        <h3>Payment Method</h3>
+    <h3>Payment Method</h3>
 
-                        <p class="payment-description">
-                            Pay for your order when it arrives.
-                        </p>
+    <p class="payment-description">
+        Choose how you would like to pay for your order.
+    </p>
 
-                        <label class="payment-option">
+    <div class="payment-options">
 
-                            <input
-                                type="radio"
-                                name="payment_method"
-                                value="COD"
-                                checked
-                                required
-                            >
+        <!-- CASH ON DELIVERY -->
 
-                            <span class="payment-option-content">
+        <label class="payment-option">
 
-                                <strong>
-                                    Cash on Delivery (COD)
-                                </strong>
+            <input
+                type="radio"
+                name="payment_method"
+                value="COD"
+                checked
+                required
+            >
 
-                                <small>
-                                    Pay when your order is delivered.
-                                </small>
+            <span class="payment-option-content">
+                <strong>Cash on Delivery (COD)</strong>
 
-                            </span>
+                <small>
+                    Pay when your order is delivered.
+                </small>
+            </span>
 
-                        </label>
+            <span class="payment-brand">COD</span>
 
-                    </div>
+        </label>
+
+
+        <!-- ESEWA -->
+
+        <label class="payment-option">
+
+            <input
+                type="radio"
+                name="payment_method"
+                value="ESEWA"
+                required
+            >
+
+            <span class="payment-option-content">
+                <strong>Pay with eSewa</strong>
+
+                <small>
+                    Pay online using your eSewa wallet.
+                </small>
+            </span>
+
+            <span class="esewa-brand">eSewa</span>
+
+        </label>
+
+    </div>
+
+</div>
+ 
 
 
                     <!-- PLACE ORDER BUTTON -->
@@ -576,14 +637,12 @@ AAROHA | Checkout
                 </div>
 
 
-                <div class="checkout-payment-note">
-
-                    <p>
-                        <strong>Payment:</strong>
-                        Cash on Delivery (COD)
-                    </p>
-
-                </div>
+               <div class="checkout-payment-note">
+    <p>
+        <strong>Payment:</strong>
+        Select your preferred payment method above.
+    </p>
+</div>
 
             </div>
 
