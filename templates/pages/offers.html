@@ -1,0 +1,901 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Special Offers | AAROHA{% endblock %}
+
+{% block content %}
+
+<style>
+/* =========================
+   AAROHA OFFERS PAGE
+========================= */
+
+.offers-page {
+    background: #FAF8F2;
+    color: #26332D;
+    padding-bottom: 60px;
+    overflow: hidden;
+}
+
+.offers-container {
+    width: min(1200px, 92%);
+    margin: auto;
+}
+
+/* PROMOTION TICKER */
+
+.offer-ticker {
+    background: #174832;
+    color: white;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 15px 0;
+    border-bottom: 3px solid #E6A93A;
+}
+
+.ticker-track {
+    display: flex;
+    width: max-content;
+    animation: tickerMove 32s linear infinite;
+}
+
+.offer-ticker:hover .ticker-track {
+    animation-play-state: paused;
+}
+
+.ticker-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.ticker-link {
+    color: white;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 32px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: color .2s;
+}
+
+.ticker-link:hover {
+    color: #E6A93A;
+}
+
+.ticker-link svg {
+    width: 19px;
+    height: 19px;
+    stroke: #E6A93A;
+    fill: none;
+    stroke-width: 1.8;
+}
+
+.ticker-separator {
+    color: #E6A93A;
+    font-size: 18px;
+}
+
+@keyframes tickerMove {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* HERO */
+
+.offers-hero {
+    background: linear-gradient(115deg, #E8F3EC, #F7F3E7);
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.offers-hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    color: #174832;
+    margin: 0 0 15px;
+    font-weight: 800;
+}
+
+.offers-hero p {
+    color: #718078;
+    font-size: 16px;
+    max-width: 600px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+.hero-label {
+    display: inline-block;
+    background: white;
+    color: #1F5D42;
+    padding: 8px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+/* PROMOTION SHORTCUTS */
+
+.promo-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 35px auto 50px;
+}
+
+.promo-shortcut {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 19px;
+    background: white;
+    border: 1px solid #DDE5DF;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #26332D;
+    transition: .25s;
+}
+
+.promo-shortcut:hover {
+    border-color: #7BAE8A;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(23,72,50,.08);
+}
+
+.promo-shortcut svg {
+    width: 25px;
+    height: 25px;
+    stroke: #1F5D42;
+    fill: none;
+    stroke-width: 1.7;
+    flex-shrink: 0;
+}
+
+.promo-shortcut strong {
+    display: block;
+    font-size: 13px;
+}
+
+.promo-shortcut small {
+    display: block;
+    margin-top: 4px;
+    color: #718078;
+    font-size: 11px;
+}
+
+/* SECTION */
+
+.offers-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.offers-heading h2 {
+    color: #174832;
+    font-size: 27px;
+    margin: 0;
+}
+
+.offers-heading p {
+    color: #718078;
+    margin: 7px 0 0;
+    font-size: 13px;
+}
+
+/* CATEGORY FILTER */
+
+.offer-filter select {
+    border: 1px solid #DDE5DF;
+    padding: 11px 15px;
+    border-radius: 8px;
+    background: white;
+    color: #26332D;
+    outline: none;
+    min-width: 170px;
+}
+
+/* PRODUCT GRID */
+
+.offer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.offer-card {
+    background: white;
+    border: 1px solid #DDE5DF;
+    border-radius: 13px;
+    overflow: hidden;
+    transition: .25s;
+    position: relative;
+}
+
+.offer-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(23,72,50,.09);
+}
+
+.offer-image {
+    height: 205px;
+    background: #F4F6F2;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.offer-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.offer-image-placeholder {
+    color: #718078;
+    font-size: 13px;
+}
+
+.discount-badge {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    background: #D9534F;
+    color: white;
+    padding: 7px 11px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.offer-details {
+    padding: 17px;
+}
+
+.offer-category {
+    color: #7BAE8A;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+}
+
+.offer-details h3 {
+    font-size: 16px;
+    margin: 8px 0;
+    color: #26332D;
+}
+
+.offer-description {
+    color: #718078;
+    font-size: 12px;
+    line-height: 1.5;
+    min-height: 36px;
+}
+
+.offer-price {
+    margin: 15px 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.new-price {
+    font-size: 20px;
+    color: #1F5D42;
+    font-weight: 800;
+}
+
+.old-price {
+    color: #9AA39D;
+    font-size: 13px;
+    text-decoration: line-through;
+}
+
+.offer-unit {
+    color: #718078;
+    font-size: 11px;
+}
+
+.add-offer-cart {
+    width: 100%;
+    border: none;
+    background: #1F5D42;
+    color: white;
+    border-radius: 8px;
+    padding: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.add-offer-cart:hover {
+    background: #174832;
+}
+
+.empty-offers {
+    text-align: center;
+    padding: 65px 20px;
+    background: white;
+    border: 1px solid #DDE5DF;
+    border-radius: 12px;
+    color: #718078;
+}
+
+/* PROMOTION INFORMATION */
+
+.promotion-info {
+    margin-top: 55px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.promotion-info article {
+    background: #E8F3EC;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #DDE5DF;
+}
+
+.promotion-info h3 {
+    color: #174832;
+    font-size: 16px;
+    margin: 0 0 10px;
+}
+
+.promotion-info p {
+    color: #718078;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.promo-anchor {
+    scroll-margin-top: 100px;
+}
+
+/* POPUP */
+
+.offer-popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 40, 28, .65);
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.offer-popup-overlay.show {
+    display: flex;
+}
+
+.offer-popup {
+    background: #FAF8F2;
+    width: min(450px, 100%);
+    padding: 38px 28px;
+    border-radius: 17px;
+    text-align: center;
+    position: relative;
+    animation: popupAppear .3s ease;
+}
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.popup-close {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    border: none;
+    background: none;
+    font-size: 26px;
+    cursor: pointer;
+    color: #718078;
+}
+
+.popup-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 18px;
+    background: #E8F3EC;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1F5D42;
+}
+
+.popup-icon svg {
+    width: 27px;
+    height: 27px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.7;
+}
+
+.offer-popup h2 {
+    color: #174832;
+    margin: 0 0 12px;
+}
+
+.offer-popup p {
+    color: #718078;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.popup-cta {
+    display: inline-block;
+    background: #1F5D42;
+    color: white;
+    text-decoration: none;
+    padding: 13px 23px;
+    border-radius: 8px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+    .offer-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .promo-shortcuts {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .offer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .offer-image {
+        height: 150px;
+    }
+
+    .offer-details {
+        padding: 12px;
+    }
+
+    .offer-details h3 {
+        font-size: 14px;
+    }
+
+    .new-price {
+        font-size: 17px;
+    }
+
+    .offers-hero {
+        padding: 45px 18px;
+    }
+
+    .offers-heading h2 {
+        font-size: 22px;
+    }
+
+    .promotion-info {
+        grid-template-columns: 1fr;
+    }
+
+    .promo-shortcuts {
+        gap: 10px;
+    }
+
+    .promo-shortcut {
+        padding: 13px 10px;
+        gap: 8px;
+    }
+
+    .promo-shortcut strong {
+        font-size: 11px;
+    }
+
+    .promo-shortcut small {
+        font-size: 10px;
+    }
+
+    .ticker-link {
+        padding: 0 19px;
+        font-size: 11px;
+    }
+}
+
+@media(max-width: 370px) {
+    .offer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+
+<div class="offers-page">
+
+    <!-- MOVING PROMOTION BELT -->
+
+    <div class="offer-ticker">
+        <div class="ticker-track">
+
+            {% for copy in "12" %}
+            <div class="ticker-group">
+
+                <a href="#new-year-deals" class="ticker-link">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="17" rx="2"/>
+                        <path d="M16 2v4M8 2v4M3 10h18"/>
+                    </svg>
+                    NEW YEAR DEALS
+                </a>
+
+                <span class="ticker-separator">◆</span>
+
+                <a href="#festive-deals" class="ticker-link">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 12v9H4v-9M2 7h20v5H2z"/>
+                        <path d="M12 7v14M12 7H7a2.5 2.5 0 1 1 2.5-2.5C9.5 6 12 7 12 7z"/>
+                        <path d="M12 7h5a2.5 2.5 0 1 0-2.5-2.5C14.5 6 12 7 12 7z"/>
+                    </svg>
+                    FESTIVE DEALS
+                </a>
+
+                <span class="ticker-separator">◆</span>
+
+                <a href="#coupon-section" class="ticker-link">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 8V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a3 3 0 0 0 0 8v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a3 3 0 0 0 0-8z"/>
+                        <path d="M13 5v2M13 11v2M13 17v2"/>
+                    </svg>
+                    COUPON ZONE
+                </a>
+
+                <span class="ticker-separator">◆</span>
+
+                <a href="#rewards-section" class="ticker-link">
+                    <svg viewBox="0 0 24 24">
+                        <path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+                    </svg>
+                    REWARD POINTS
+                </a>
+
+                <span class="ticker-separator">◆</span>
+
+                <a href="#available-offers" class="ticker-link">
+                    <svg viewBox="0 0 24 24">
+                        <path d="m13 2-3 9h7l-6 11 1-9H5z"/>
+                    </svg>
+                    SPECIAL OFFERS
+                </a>
+
+                <span class="ticker-separator">◆</span>
+
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+
+
+    <!-- HERO -->
+
+    <section class="offers-hero">
+        <div class="offers-container">
+
+            <span class="hero-label">AAROHA SPECIAL COLLECTION</span>
+
+            <h1>Discover Amazing Offers</h1>
+
+            <p>
+                Great products, special prices and exciting seasonal deals.
+                Explore our latest discounts and enjoy more savings with AAROHA.
+            </p>
+
+        </div>
+    </section>
+
+
+    <div class="offers-container">
+
+        <!-- PROMOTION SHORTCUTS -->
+
+        <section class="promo-shortcuts">
+
+            <a href="#new-year-deals" class="promo-shortcut">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="17" rx="2"/>
+                    <path d="M16 2v4M8 2v4M3 10h18"/>
+                </svg>
+                <span>
+                    <strong>New Year</strong>
+                    <small>Seasonal savings</small>
+                </span>
+            </a>
+
+            <a href="#festive-deals" class="promo-shortcut">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 12v9H4v-9M2 7h20v5H2z"/>
+                    <path d="M12 7v14"/>
+                </svg>
+                <span>
+                    <strong>Festive Deals</strong>
+                    <small>Celebrate and save</small>
+                </span>
+            </a>
+
+            <a href="#coupon-section" class="promo-shortcut">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 8V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a3 3 0 0 0 0 8v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a3 3 0 0 0 0-8z"/>
+                    <path d="M13 5v2M13 11v2M13 17v2"/>
+                </svg>
+                <span>
+                    <strong>Coupons</strong>
+                    <small>Special savings zone</small>
+                </span>
+            </a>
+
+            <a href="#rewards-section" class="promo-shortcut">
+                <svg viewBox="0 0 24 24">
+                    <path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+                </svg>
+                <span>
+                    <strong>Reward Gems</strong>
+                    <small>Rewards information</small>
+                </span>
+            </a>
+
+        </section>
+
+
+        <!-- AVAILABLE PRODUCTS -->
+
+        <section id="available-offers" class="promo-anchor">
+
+            <div class="offers-heading">
+
+                <div>
+                    <h2>Today's Special Offers</h2>
+                    <p>Handpicked products at discounted prices.</p>
+                </div>
+
+                <form method="GET" class="offer-filter">
+
+                    <select name="category" onchange="this.form.submit()">
+
+                        <option value="">All Categories</option>
+
+                        {% for category in categories %}
+                        <option value="{{ category.id }}"
+                            {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}>
+                            {{ category.name }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+
+                </form>
+
+            </div>
+
+
+            {% if products %}
+
+            <div class="offer-grid">
+
+                {% for product in products %}
+
+                <article class="offer-card">
+
+                    <div class="offer-image">
+
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                            <span class="offer-image-placeholder">Product Image</span>
+                        {% endif %}
+
+                        <span class="discount-badge">
+                            {{ product.discount_percentage }}% OFF
+                        </span>
+
+                    </div>
+
+                    <div class="offer-details">
+
+                        <span class="offer-category">
+                            {{ product.category.name }}
+                        </span>
+
+                        <h3>{{ product.name }}</h3>
+
+                        <p class="offer-description">
+                            {{ product.description|truncatewords:12 }}
+                        </p>
+
+                        <div class="offer-price">
+
+                            <span class="new-price">
+                                Rs. {{ product.discounted_price|floatformat:2 }}
+                            </span>
+
+                            <span class="old-price">
+                                Rs. {{ product.price|floatformat:2 }}
+                            </span>
+
+                        </div>
+
+                        <div class="offer-unit">
+                            Per {{ product.unit }}
+                        </div>
+
+                        <form method="POST"
+                              action="{% url 'add_to_cart' product.id %}">
+
+                            {% csrf_token %}
+
+                            <input type="hidden" name="quantity" value="1">
+
+                            <button type="submit" class="add-offer-cart">
+                                Add to Cart
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-offers">
+                <h3>No active offers available</h3>
+                <p>New discounts will appear here when products are added to the offer collection.</p>
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- PROMOTION INFORMATION -->
+
+        <section class="promotion-info">
+
+            <article id="new-year-deals" class="promo-anchor">
+                <h3>New Year Deals</h3>
+                <p>
+                    Welcome the New Year with exciting savings on selected
+                    grocery products. Check the discounted products above.
+                </p>
+            </article>
+
+            <article id="festive-deals" class="promo-anchor">
+                <h3>Festive Deals</h3>
+                <p>
+                    Celebrate special occasions with seasonal offers
+                    and selected products at attractive prices.
+                </p>
+            </article>
+
+            <article id="coupon-section" class="promo-anchor">
+                <h3>Coupon Zone</h3>
+                <p>
+                    Stay tuned for AAROHA coupon promotions.
+                    Coupon redemption can be connected when the coupon system is implemented.
+                </p>
+            </article>
+
+            <article id="rewards-section" class="promo-anchor">
+                <h3>Reward Gems</h3>
+                <p>
+                    Explore the AAROHA rewards concept.
+                    Reward-point earning and redemption can be connected to a rewards system.
+                </p>
+            </article>
+
+        </section>
+
+    </div>
+
+</div>
+
+
+<!-- WELCOME OFFER POPUP -->
+
+<div class="offer-popup-overlay" id="offerPopup">
+
+    <div class="offer-popup">
+
+        <button class="popup-close" id="closeOfferPopup" aria-label="Close">
+            &times;
+        </button>
+
+        <div class="popup-icon">
+            <svg viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="17" rx="2"/>
+                <path d="M16 2v4M8 2v4M3 10h18"/>
+            </svg>
+        </div>
+
+        <h2>Celebrate with AAROHA!</h2>
+
+        <p>
+            Discover our special New Year and seasonal promotions.
+            Explore selected products and enjoy available discounts.
+        </p>
+
+        <a href="#available-offers" class="popup-cta" id="popupShopButton">
+            Explore Offers
+        </a>
+
+    </div>
+
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const popup = document.getElementById("offerPopup");
+    const closeButton = document.getElementById("closeOfferPopup");
+    const shopButton = document.getElementById("popupShopButton");
+
+    // Show popup once per browser tab session
+    if (!sessionStorage.getItem("aarohaOfferPopupShown")) {
+        setTimeout(function () {
+            popup.classList.add("show");
+            sessionStorage.setItem("aarohaOfferPopupShown", "yes");
+        }, 700);
+    }
+
+    function closePopup() {
+        popup.classList.remove("show");
+    }
+
+    closeButton.addEventListener("click", closePopup);
+    shopButton.addEventListener("click", closePopup);
+
+    popup.addEventListener("click", function (event) {
+        if (event.target === popup) {
+            closePopup();
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closePopup();
+        }
+    });
+
+});
+</script>
+
+{% endblock %}

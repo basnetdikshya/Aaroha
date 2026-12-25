@@ -1,57 +1,132 @@
+
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
 AAROHA | Smart Everyday Shopping
 {% endblock %}
 
+{% block nav_home %}active{% endblock %}
 
-{% block nav_home %}
-active
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
 {% endblock %}
-
 
 {% block content %}
 
-<!-- =====================================================
-     HERO SECTION
-====================================================== -->
+<!-- PROMOTIONAL MOVING BELT -->
+<section class="home-ticker" aria-label="AAROHA announcements">
+    <div class="home-ticker-track" id="homeTickerTrack">
 
-<section class="hero-section">
+        <div class="home-ticker-group">
+            <a href="{% url 'products' %}" class="ticker-item">
+                <span class="ticker-symbol">↗</span>
+                FREE DELIVERY ON ORDERS ABOVE RS. 2000
+            </a>
+            <a href="{% url 'products' %}" class="ticker-item">
+                <span class="ticker-symbol">✦</span>
+                SPECIAL OFFERS ON SELECTED PRODUCTS
+            </a>
+            <a href="{% url 'products' %}" class="ticker-item">
+                <span class="ticker-symbol">◇</span>
+                SHOP SMARTER WITH AAROHA
+            </a>
+            <a href="{% url 'products' %}" class="ticker-item">
+                <span class="ticker-symbol">%</span>
+                DISCOVER TODAY'S BEST DEALS
+            </a>
+        </div>
 
-    <div class="container">
+        <!-- JavaScript creates the seamless duplicate -->
 
-        <div class="hero-content">
+    </div>
+</section>
 
-            <div class="hero-text">
 
-                <span class="hero-label">
-                    AAROHA
-                </span>
+<!-- HERO SECTION -->
+<section class="home-hero">
 
-                <h1>
-                    Fresh choices.
-                    <br>
-                    Everyday convenience.
-                </h1>
+    <div class="home-hero-background"></div>
 
-                <p>
-                    Discover quality groceries and daily
-                    essentials at prices you can trust.
-                </p>
+    <div class="home-container home-hero-layout">
 
-                <div class="hero-actions">
+        <div class="home-hero-copy">
 
-                    <a href="{% url 'products' %}"
-                       class="btn btn-primary">
-                        Shop Now
-                    </a>
+            <span class="home-eyebrow">
+                WELCOME TO AAROHA
+            </span>
 
-                    <a href="{% url 'categories' %}"
-                       class="btn btn-secondary">
-                        Explore Categories
-                    </a>
+            <h1>
+                Fresh choices.<br>
+                <span>Everyday convenience.</span>
+            </h1>
+
+            <p>
+                Discover quality groceries and daily essentials
+                at prices you can trust. A smarter way to shop,
+                all in one place.
+            </p>
+
+            <div class="home-hero-actions">
+                <a href="{% url 'products' %}" class="home-btn home-btn-primary">
+                    Shop Now <span>→</span>
+                </a>
+
+                <a href="{% url 'products' %}" class="home-btn home-btn-outline">
+                    Explore Offers
+                </a>
+            </div>
+
+            <div class="home-trust-note">
+                <span class="home-trust-check">✓</span>
+                Convenient shopping for everyday needs
+            </div>
+
+        </div>
+
+
+        <!-- REAL WEBSITE DEVICE PREVIEW -->
+        <div class="home-device-area">
+
+            <div class="home-device-glow"></div>
+
+            <div class="home-laptop">
+
+                <div class="home-laptop-screen">
+
+                    <div class="home-device-topbar">
+                        <span></span><span></span><span></span>
+                        <small>AAROHA · LIVE PREVIEW</small>
+                    </div>
+
+                    <iframe
+    src="{% url 'products' %}"
+    title="AAROHA website desktop preview"
+    loading="eager"
+    width="100%"
+    height="100%"
+    allowfullscreen>
+</iframe>
 
                 </div>
+
+                <div class="home-laptop-base"></div>
+
+            </div>
+
+
+            <div class="home-phone">
+
+                <div class="home-phone-camera"></div>
+
+                <iframe
+    src="{% url 'products' %}"
+    title="AAROHA website mobile preview"
+    loading="eager"
+    width="100%"
+    height="100%"
+    allowfullscreen>
+</iframe>
 
             </div>
 
@@ -62,24 +137,90 @@ active
 </section>
 
 
-<!-- =====================================================
-     WELCOME SECTION
-====================================================== -->
+<!-- SHOPPING BENEFITS -->
+<section class="home-benefits-section">
 
-<section class="welcome-section">
+    <div class="home-container home-benefits">
 
-    <div class="container">
+        <div class="home-benefit">
+            <span class="home-benefit-icon">↗</span>
+            <div>
+                <h3>Convenient Shopping</h3>
+                <p>Everyday essentials in one place</p>
+            </div>
+        </div>
 
-        <div class="card">
+        <div class="home-benefit">
+            <span class="home-benefit-icon">✓</span>
+            <div>
+                <h3>Secure Payments</h3>
+                <p>Choose your preferred payment method</p>
+            </div>
+        </div>
 
-            <h2>
-                Welcome to AAROHA
-            </h2>
+        <div class="home-benefit">
+            <span class="home-benefit-icon">⌂</span>
+            <div>
+                <h3>Easy Ordering</h3>
+                <p>Simple and convenient checkout</p>
+            </div>
+        </div>
 
-            <p>
-                Your trusted destination for everyday
-                products and convenient shopping.
-            </p>
+        <div class="home-benefit">
+            <span class="home-benefit-icon">%</span>
+            <div>
+                <h3>Special Offers</h3>
+                <p>Save more on selected products</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CATEGORIES -->
+<section class="home-section" id="home-categories">
+
+    <div class="home-container">
+
+        <div class="home-section-heading">
+            <div>
+                <span class="home-eyebrow">EXPLORE AAROHA</span>
+                <h2>Shop by Category</h2>
+                <p>Find what you need, with ease.</p>
+            </div>
+
+            <a href="{% url 'categories' %}" class="home-text-link">
+                View all categories →
+            </a>
+        </div>
+
+
+        <div class="home-category-grid">
+
+            {% for category in categories %}
+
+                <a href="{% url 'categories' %}"
+                   class="home-category-card">
+
+                    <span class="home-category-mark">✦</span>
+
+                    <h3>{{ category.name }}</h3>
+
+                    <span class="home-category-link">
+                        Explore products →
+                    </span>
+
+                </a>
+
+            {% empty %}
+
+                <p class="home-empty">
+                    Categories will appear here once added.
+                </p>
+
+            {% endfor %}
 
         </div>
 
@@ -87,4 +228,217 @@ active
 
 </section>
 
+
+<!-- SPECIAL OFFERS -->
+<section class="home-section home-offers-section" id="home-offers">
+
+    <div class="home-container">
+
+        <div class="home-section-heading">
+
+            <div>
+                <span class="home-eyebrow">HANDPICKED FOR YOU</span>
+                <h2>Today's Special Offers</h2>
+                <p>Enjoy selected products at discounted prices.</p>
+            </div>
+
+            <a href="{% url 'products' %}" class="home-text-link">
+                View all products →
+            </a>
+
+        </div>
+
+
+        <div class="home-product-grid">
+
+            {% for product in special_offers %}
+
+                <article class="home-product-card">
+
+                    <a href="{% url 'product_detail' product.id %}"
+                       class="home-product-image">
+
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}"
+                                 alt="{{ product.name }}"
+                                 loading="lazy">
+                        {% else %}
+                            <div class="home-no-image">
+                                AAROHA
+                            </div>
+                        {% endif %}
+
+                        <span class="home-discount-badge">
+                            {{ product.discount_percentage }}% OFF
+                        </span>
+
+                    </a>
+
+
+                    <div class="home-product-info">
+
+                        <span class="home-product-category">
+                            {{ product.category.name }}
+                        </span>
+
+                        <h3>
+                            <a href="{% url 'product_detail' product.id %}">
+                                {{ product.name }}
+                            </a>
+                        </h3>
+
+                        <div class="home-price-row">
+
+                            <strong>
+                                Rs. {{ product.discounted_price|floatformat:2 }}
+                            </strong>
+
+                            <del>
+                                Rs. {{ product.price|floatformat:2 }}
+                            </del>
+
+                        </div>
+
+                        <a href="{% url 'product_detail' product.id %}"
+                           class="home-product-link">
+                            View Product →
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="home-no-offers">
+                    <h3>New offers are coming soon.</h3>
+                    <p>Check back for exciting AAROHA deals.</p>
+                    <a href="{% url 'products' %}" class="home-btn home-btn-primary">
+                        Browse Products
+                    </a>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ALL PRODUCTS -->
+<section class="home-section home-latest-section">
+
+    <div class="home-container">
+
+        <div class="home-section-heading">
+
+            <div>
+                <span class="home-eyebrow">FRESH FINDS</span>
+                <h2>Explore Our Products</h2>
+                <p>Discover everyday essentials for your home.</p>
+            </div>
+
+            <a href="{% url 'products' %}" class="home-text-link">
+                Shop all →
+            </a>
+
+        </div>
+
+
+        <div class="home-latest-grid">
+
+            {% for product in products %}
+
+                <a href="{% url 'product_detail' product.id %}"
+                   class="home-latest-card">
+
+                    <div class="home-latest-image">
+
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}"
+                                 alt="{{ product.name }}"
+                                 loading="lazy">
+                        {% else %}
+                            <span>AAROHA</span>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="home-latest-info">
+                        <small>{{ product.category.name }}</small>
+                        <h3>{{ product.name }}</h3>
+
+                        {% if product.discount_percentage > 0 %}
+                            <strong>
+                                Rs. {{ product.discounted_price|floatformat:2 }}
+                            </strong>
+                        {% else %}
+                            <strong>
+                                Rs. {{ product.price|floatformat:2 }}
+                            </strong>
+                        {% endif %}
+                    </div>
+
+                </a>
+
+            {% empty %}
+
+                <p class="home-empty">
+                    Products will appear here once added.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT AAROHA -->
+<section class="home-about-section">
+
+    <div class="home-container home-about-layout">
+
+        <div>
+            <span class="home-eyebrow">ABOUT AAROHA</span>
+
+            <h2>
+                Smarter shopping.<br>
+                Better everyday living.
+            </h2>
+
+            <p>
+                AAROHA brings everyday shopping and smart grocery
+                management together in one convenient platform.
+                Explore products, manage your cart and enjoy a
+                simpler shopping experience.
+            </p>
+
+            <a href="{% url 'about' %}" class="home-btn home-btn-primary">
+                Discover AAROHA →
+            </a>
+        </div>
+
+        <div class="home-about-card">
+            <span class="home-about-symbol">A</span>
+            <h3>Grow Smarter, Shop Better.</h3>
+            <p>
+                Your everyday shopping companion.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script src="{% static 'js/home.js' %}"></script>
 {% endblock %}

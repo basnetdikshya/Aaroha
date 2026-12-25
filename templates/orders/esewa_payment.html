@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting to eSewa | AAROHA</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #FAF8F2;
+            font-family: Arial, sans-serif;
+            color: #26332D;
+        }
+
+        .payment-box {
+            width: 90%;
+            max-width: 440px;
+            padding: 40px 25px;
+            text-align: center;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #1F5D42;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #718078;
+            line-height: 1.6;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 13px 28px;
+            border: none;
+            border-radius: 8px;
+            background: #1F5D42;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="payment-box">
+
+        <h1>AAROHA</h1>
+
+        <h2>Redirecting to eSewa</h2>
+
+        <p>
+            Please wait while we securely connect you
+            to eSewa to complete your payment.
+        </p>
+
+        <form
+            id="esewa-payment-form"
+            action="{{ payment_url }}"
+            method="POST"
+        >
+
+            {% for name, value in payment_data.items %}
+                <input
+                    type="hidden"
+                    name="{{ name }}"
+                    value="{{ value }}"
+                >
+            {% endfor %}
+
+            <button type="submit">
+                Continue to eSewa
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

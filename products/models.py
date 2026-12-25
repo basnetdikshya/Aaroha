@@ -63,6 +63,13 @@ class Product(models.Model):
         return self.name
 
 
+discount_percentage = models.PositiveIntegerField(default=0)
+
+@property
+def discounted_price(self):
+    return self.price - (self.price * self.discount_percentage / 100)
+
+
 class StockMovement(models.Model):
     MOVEMENT_TYPES = [
         ("purchase", "Purchase Received"),
@@ -100,3 +107,5 @@ class StockMovement(models.Model):
             f"{self.quantity_change:+d} "
             f"({self.movement_type})"
         )
+
+

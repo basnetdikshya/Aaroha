@@ -453,18 +453,25 @@ AAROHA | Checkout
 
                     <div class="form-group">
 
-                        <label for="phone">
-                            Phone Number
-                        </label>
+                         <label for="phone">Phone Number</label>
 
-                        <input
-                            type="tel"
-                            id="phone"
-                            name="phone"
-                            placeholder="Enter your phone number"
-                            autocomplete="tel"
-                            required
-                        >
+    <input
+        type="tel"
+        id="phone"
+        name="phone"
+        placeholder="Enter your phone number (10 digit only)"
+        inputmode="numeric"
+        pattern="[0-9]{10}"
+        minlength="10"
+        maxlength="10"
+        title="Please enter exactly 10 digits."
+        oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)"
+        required
+    >
+
+    <small style="color: #718078; font-size: 12px;">
+        Enter your phone number (10 digit only)
+    </small>
 
                     </div>
 

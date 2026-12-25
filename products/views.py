@@ -1,7 +1,7 @@
 from itertools import product
 
 from django.shortcuts import render,get_object_or_404,redirect
-from .models import Product,StockMovement
+from .models import Product,StockMovement,Category
 from django.contrib.auth.decorators import login_required
 from accounts.models import UserProfile
 
@@ -174,5 +174,29 @@ def update_stock(request, pk):
         'products/update_stock.html',
         {
             'product': product,
+        }
+    )
+
+def offers(request):
+    products = Product.objects.filter(
+        is_available=True,
+        stock__gt=0,
+        discount_percentage__gt=0
+    ).select_related('category').order_by('-discount_percentage', 'name')
+
+    category_id = request.GET.get('category')
+
+    if category_id:
+        products = products.filter(category_id=category_id)
+
+    categories = Category.objects.all().order_by('name')
+
+    return render(
+        request,
+        'pages/offers.html',
+        {
+            'products': products,
+            'categories': categories,
+            'selected_category': category_id,
         }
     )

@@ -22,7 +22,6 @@
         {% endblock %}
     </title>
 
-
     <!-- GOOGLE FONT - INTER -->
 
     <link rel="preconnect"
@@ -35,12 +34,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
           rel="stylesheet">
 
-
     <!-- CUSTOM AAROHA CSS -->
 
     <link rel="stylesheet"
           href="{% static 'css/app.css' %}">
-
 
     <!-- EXTRA PAGE CSS -->
 
@@ -49,9 +46,7 @@
 
 </head>
 
-
 <body>
-
 
 <!-- SITE HEADER / NAVBAR -->
 
@@ -60,7 +55,6 @@
     <nav class="navbar">
 
         <div class="navbar-container">
-
 
             <!-- LOGO -->
 
@@ -84,7 +78,6 @@
 
             </a>
 
-
             <!-- MOBILE MENU BUTTON -->
 
             <button type="button"
@@ -98,7 +91,6 @@
                 <span></span>
 
             </button>
-
 
             <!-- MAIN NAVIGATION -->
 
@@ -118,7 +110,6 @@
 
                     </li>
 
-
                     <li class="nav-item">
 
                         <a href="{% url 'products' %}"
@@ -129,7 +120,6 @@
                         </a>
 
                     </li>
-
 
                     <li class="nav-item">
 
@@ -142,18 +132,18 @@
 
                     </li>
 
+                    <!-- CORRECTED OFFERS LINK -->
 
                     <li class="nav-item">
 
-                        <a href="{% url 'products' %}"
-                           class="nav-link">
+                        <a href="{% url 'offers' %}"
+                           class="nav-link {% block nav_offers %}{% endblock %}">
 
                             Offers
 
                         </a>
 
                     </li>
-
 
                     <li class="nav-item">
 
@@ -165,7 +155,6 @@
                         </a>
 
                     </li>
-
 
                     <li class="nav-item">
 
@@ -180,81 +169,55 @@
 
                 </ul>
 
-
                 <!-- NAVBAR ACTIONS -->
 
                 <div class="navbar-actions">
 
-
-                    <!-- SEARCH -->
-
-                    <!-- <a href="{% url 'products' %}"
-                       class="nav-action"
-                       aria-label="Search products">
-
-                        <svg width="20"
-                             height="20"
-                             viewBox="0 0 24 24"
-                             fill="none"
-                             stroke="currentColor"
-                             stroke-width="2">
-
-                            <circle cx="11"
-                                    cy="11"
-                                    r="7"></circle>
-
-                            <line x1="16.65"
-                                  y1="16.65"
-                                  x2="21"
-                                  y2="21"></line>
-
-                        </svg>
-
-                    </a> -->
                     <!-- PRODUCT SEARCH -->
 
-<form method="GET"
-      action="{% url 'products' %}"
-      class="navbar-search-form">
+                    <form method="GET"
+                          action="{% url 'products' %}"
+                          class="navbar-search-form">
 
-    <input
-        type="search"
-        name="q"
-        placeholder="Search products..."
-        aria-label="Search products"
-        value="{{ request.GET.q|default:'' }}"
-    >
+                        <input
+                            type="search"
+                            name="q"
+                            placeholder="Search products..."
+                            aria-label="Search products"
+                            value="{{ request.GET.q|default:'' }}"
+                        >
 
-    <button type="submit" aria-label="Search">
-        <svg width="20"
-             height="20"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="2">
+                        <button type="submit"
+                                aria-label="Search">
 
-            <circle cx="11" cy="11" r="7"></circle>
+                            <svg width="20"
+                                 height="20"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="2">
 
-            <line x1="16.65"
-                  y1="16.65"
-                  x2="21"
-                  y2="21"></line>
-        </svg>
-    </button>
+                                <circle cx="11"
+                                        cy="11"
+                                        r="7"></circle>
 
-</form>
+                                <line x1="16.65"
+                                      y1="16.65"
+                                      x2="21"
+                                      y2="21"></line>
 
+                            </svg>
+
+                        </button>
+
+                    </form>
 
                     <!-- CART -->
 
-                    
-<!-- CART -->
-
-                        <a href="{% url 'cart' %}"
-                        class="nav-action cart-action"
-                        aria-label="Shopping cart"
-                        title="Shopping Cart">
-
+                    <a href="{% url 'cart' %}"
+                       class="nav-action cart-action"
+                       aria-label="Shopping cart"
+                       title="Shopping Cart">
 
                         <svg width="20"
                              height="20"
@@ -275,7 +238,6 @@
 
                         </svg>
 
-
                         {% if cart_count %}
 
                             <span class="cart-count">
@@ -286,19 +248,27 @@
 
                     </a>
 
-
-                    <!-- LOGIN / ACCOUNT -->
-
                     <!-- LOGIN / LOGOUT -->
-{% if request.user.is_authenticated %}
-    <a href="{% url 'logout' %}" class="nav-action logout-action">
-        Logout
-    </a>
-{% else %}
-    <a href="{% url 'login' %}" class="nav-action">
-        Login
-    </a>
-{% endif %}
+
+                    {% if request.user.is_authenticated %}
+
+                        <a href="{% url 'logout' %}"
+                           class="nav-action logout-action">
+
+                            Logout
+
+                        </a>
+
+                    {% else %}
+
+                        <a href="{% url 'login' %}"
+                           class="nav-action">
+
+                            Login
+
+                        </a>
+
+                    {% endif %}
 
                 </div>
 
@@ -310,7 +280,6 @@
 
 </header>
 
-
 <!-- MAIN CONTENT -->
 
 <main id="main-content">
@@ -320,13 +289,11 @@
 
 </main>
 
-
 <!-- FOOTER -->
 
 <footer class="site-footer">
 
     <div class="footer-container">
-
 
         <!-- FOOTER BRAND -->
 
@@ -339,14 +306,12 @@
 
             </a>
 
-
             <p class="footer-description">
 
                 Fresh, trusted and convenient shopping
                 for your everyday needs.
 
             </p>
-
 
             <div class="footer-social">
 
@@ -358,7 +323,6 @@
 
                 </a>
 
-
                 <a href="#"
                    aria-label="Instagram"
                    class="social-link">
@@ -366,7 +330,6 @@
                     ig
 
                 </a>
-
 
                 <a href="#"
                    aria-label="TikTok"
@@ -380,7 +343,6 @@
 
         </div>
 
-
         <!-- QUICK LINKS -->
 
         <div class="footer-column">
@@ -388,7 +350,6 @@
             <h3 class="footer-heading">
                 Quick Links
             </h3>
-
 
             <ul class="footer-links">
 
@@ -410,6 +371,14 @@
                     </a>
                 </li>
 
+                <!-- CORRECTED FOOTER OFFERS LINK -->
+
+                <li>
+                    <a href="{% url 'offers' %}">
+                        Offers
+                    </a>
+                </li>
+
                 <li>
                     <a href="{% url 'about' %}">
                         About Us
@@ -426,7 +395,6 @@
 
         </div>
 
-
         <!-- CUSTOMER SERVICE -->
 
         <div class="footer-column">
@@ -434,7 +402,6 @@
             <h3 class="footer-heading">
                 Customer Service
             </h3>
-
 
             <ul class="footer-links">
 
@@ -472,7 +439,6 @@
 
         </div>
 
-
         <!-- CONTACT -->
 
         <div class="footer-column">
@@ -481,7 +447,6 @@
                 Contact Us
             </h3>
 
-
             <div class="footer-contact">
 
                 <p>
@@ -489,12 +454,10 @@
                     info@aaroha.com
                 </p>
 
-
                 <p>
                     <strong>Phone</strong><br>
                     +977-98XXXXXXXX
                 </p>
-
 
                 <p>
                     <strong>Location</strong><br>
@@ -507,7 +470,6 @@
 
     </div>
 
-
     <!-- FOOTER BOTTOM -->
 
     <div class="footer-bottom">
@@ -519,7 +481,6 @@
                 All Rights Reserved.
             </p>
 
-
             <p>
                 Built for smarter everyday shopping.
             </p>
@@ -530,17 +491,14 @@
 
 </footer>
 
-
 <!-- JAVASCRIPT -->
 
 <script src="{% static 'js/app.js' %}"></script>
-
 
 <!-- EXTRA PAGE JAVASCRIPT -->
 
 {% block extra_js %}
 {% endblock %}
-
 
 </body>
 

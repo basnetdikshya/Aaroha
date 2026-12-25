@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 from pathlib import Path
+from decouple import config
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -140,3 +141,15 @@ MAILERS = {
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+# eSewa Sandbox Configuration
+
+ESEWA_PRODUCT_CODE = config('ESEWA_PRODUCT_CODE')
+ESEWA_SECRET_KEY = config('ESEWA_SECRET_KEY')
+
+ESEWA_PAYMENT_URL = config('ESEWA_PAYMENT_URL')
+ESEWA_STATUS_URL = config('ESEWA_STATUS_URL')
+
+
+# Allow AAROHA pages to display inside same-origin iframes
+X_FRAME_OPTIONS = 'SAMEORIGIN'

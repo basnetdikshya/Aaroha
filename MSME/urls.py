@@ -11,7 +11,32 @@ from django.shortcuts import render, redirect
 from accounts.models import ContactMessage
 
 def home(request):
-    return render(request, 'index.html')
+
+    from products.models import Product, Category
+
+    # Available products
+    products = Product.objects.filter(
+        is_available=True,
+        stock__gt=0
+    ).order_by('-created_at')[:8]
+
+    # Products with active discounts
+    special_offers = Product.objects.filter(
+        is_available=True,
+        stock__gt=0,
+        discount_percentage__gt=0
+    ).order_by('-discount_percentage')[:4]
+
+    # All product categories
+    categories = Category.objects.all().order_by('name')
+
+    context = {
+        'products': products,
+        'special_offers': special_offers,
+        'categories': categories,
+    }
+
+    return render(request, 'index.html', context)
 
 
 def products(request):

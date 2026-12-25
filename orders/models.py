@@ -106,3 +106,69 @@ class OrderItem(models.Model):
 
     def __str__(self):
         return f"{self.product.name} × {self.quantity}"
+
+
+
+class EsewaTransaction(models.Model):
+
+    STATUS_CHOICES = [
+        ('Initiated', 'Initiated'),
+        ('Completed', 'Completed'),
+        ('Failed', 'Failed'),
+    ]
+
+    order = models.ForeignKey(
+        Order,
+        on_delete=models.PROTECT,
+        related_name='esewa_transactions'
+    )
+
+    transaction_uuid = models.CharField(
+        max_length=100,
+        unique=True
+    )
+
+    product_code = models.CharField(
+        max_length=50
+    )
+
+    amount = models.DecimalField(
+        max_digits=12,
+        decimal_places=2
+    )
+
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default='Initiated'
+    )
+
+    gateway_reference_id = models.CharField(
+        max_length=100,
+        blank=True
+    )
+
+    gateway_status = models.CharField(
+        max_length=30,
+        blank=True
+    )
+
+    response_data = models.JSONField(
+        default=dict,
+        blank=True
+    )
+
+    verified_at = models.DateTimeField(
+        null=True,
+        blank=True
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return (
+            f"eSewa Transaction {self.transaction_uuid} "
+            f"- Order #{self.order.id}"
+        )

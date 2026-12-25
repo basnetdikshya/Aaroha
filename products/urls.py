@@ -27,4 +27,6 @@ urlpatterns = [
         views.product_detail,
         name='product_detail'
     ),
+
+    path('offers/', views.offers, name='offers'),
 ]

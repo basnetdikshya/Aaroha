@@ -1,409 +1,633 @@
 
+
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}
-About Us | AAROHA
-{% endblock %}
+{% block title %}About Us | AAROHA{% endblock %}
 
 {% block content %}
 
 <style>
-
-/* ================================
+/* =====================================
    AAROHA ABOUT PAGE
-================================ */
+===================================== */
 
 .about-page {
-    background: #FAF8F2;
-    color: #26332D;
+    --green: #1F5D42;
+    --dark-green: #174832;
+    --light-green: #E8F3EC;
+    --sage: #7BAE8A;
+    --gold: #E6A93A;
+    --bg: #FAF8F2;
+    --text: #26332D;
+    --muted: #718078;
+    --border: #DDE5DF;
+
+    background: var(--bg);
+    color: var(--text);
     font-family: Arial, sans-serif;
+    overflow: hidden;
 }
 
-/* HERO SECTION */
+.about-page * {
+    box-sizing: border-box;
+}
+
+.about-container {
+    width: min(92%, 1240px);
+    margin: auto;
+}
+
+/* =====================================
+   HERO
+===================================== */
 
 .about-hero {
-    background: linear-gradient(120deg, #174832, #1F5D42);
-    color: #ffffff;
-    padding: 85px 25px;
-    text-align: center;
+    min-height: 410px;
+    display: flex;
+    align-items: center;
+    padding: 65px 6%;
+    color: white;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(20, 55, 35, 0.48),
+            rgba(20, 55, 35, 0.05)
+        ),
+        url("{% static 'images/about-grocery-hero.png' %}");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .about-hero-content {
-    max-width: 850px;
-    margin: auto;
+    max-width: 650px;
 }
 
 .about-label {
     display: inline-block;
-    color: #E6A93A;
+    color: #C6E8A5;
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 2px;
-    margin-bottom: 18px;
+    margin-bottom: 17px;
+    text-transform: uppercase;
 }
 
 .about-hero h1 {
-    font-size: 46px;
-    line-height: 1.2;
-    margin-bottom: 20px;
-    font-weight: 700;
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.12;
+    margin: 0 0 20px;
+    font-weight: 800;
 }
 
 .about-hero h1 span {
-    color: #E6A93A;
+    color: #B8E18C;
 }
 
 .about-hero p {
-    color: #E8F3EC;
-    font-size: 17px;
+    max-width: 540px;
+    color: #F0F5EE;
+    font-size: 16px;
     line-height: 1.8;
-    max-width: 700px;
-    margin: auto;
+    margin: 0 0 28px;
 }
 
-/* COMMON CONTAINER */
-
-.about-container {
-    width: 90%;
-    max-width: 1200px;
-    margin: auto;
-}
-
-/* INTRODUCTION */
-
-.about-intro {
-    padding: 80px 0;
-}
-
-.about-intro-grid {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 55px;
+.about-primary-btn {
+    display: inline-flex;
     align-items: center;
+    gap: 12px;
+    padding: 13px 24px;
+    border: 1px solid #C5E5A7;
+    border-radius: 30px;
+    background: var(--green);
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .3s ease;
+}
+
+.about-primary-btn:hover {
+    background: #2D8055;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* =====================================
+   SECTION COMMON
+===================================== */
+
+.about-section {
+    padding: 75px 0;
 }
 
 .about-section-label {
-    color: #1F5D42;
+    color: var(--green);
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 1.5px;
     text-transform: uppercase;
 }
 
-.about-intro h2,
-.about-section-heading h2 {
-    font-size: 34px;
-    line-height: 1.3;
-    color: #174832;
-    margin: 15px 0;
+.about-heading {
+    color: var(--dark-green);
+    font-size: clamp(27px, 3vw, 36px);
+    line-height: 1.25;
+    margin: 12px 0;
 }
 
-.about-intro p {
-    color: #718078;
+.about-description {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+/* =====================================
+   WHO WE ARE
+===================================== */
+
+.about-intro-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.about-intro-text p {
+    color: var(--muted);
     font-size: 15px;
     line-height: 1.9;
-    margin-bottom: 15px;
+    margin: 14px 0;
 }
 
-.about-intro-box {
-    background: #E8F3EC;
-    border-left: 5px solid #1F5D42;
-    border-radius: 12px;
+.about-purpose-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
     padding: 35px;
+    box-shadow: 0 8px 28px rgba(31, 93, 66, .06);
+    position: relative;
+    overflow: hidden;
 }
 
-.about-intro-box h3 {
-    color: #174832;
-    font-size: 23px;
-    margin-bottom: 15px;
+.about-purpose-card::after {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    right: -55px;
+    bottom: -65px;
+    background: var(--light-green);
+    border-radius: 50%;
 }
 
-.about-intro-box p {
-    margin-bottom: 0;
-}
-
-/* FEATURES */
-
-.about-features {
-    padding: 75px 0;
-    background: #ffffff;
-}
-
-.about-section-heading {
-    text-align: center;
-    max-width: 700px;
-    margin: 0 auto 45px;
-}
-
-.about-section-heading p {
-    color: #718078;
-    line-height: 1.8;
-    font-size: 15px;
-}
-
-.about-feature-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
-
-.about-feature-card {
-    background: #FAF8F2;
-    border: 1px solid #DDE5DF;
-    border-radius: 12px;
-    padding: 30px 25px;
-    transition: 0.3s ease;
-}
-
-.about-feature-card:hover {
-    transform: translateY(-5px);
-    border-color: #7BAE8A;
-    box-shadow: 0 8px 25px rgba(31, 93, 66, 0.08);
-}
-
-.about-feature-icon {
+.about-purpose-icon {
     width: 55px;
     height: 55px;
-    background: #E8F3EC;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 27px;
+    border-radius: 14px;
+    background: var(--light-green);
+    display: grid;
+    place-items: center;
+    font-size: 26px;
     margin-bottom: 20px;
 }
 
-.about-feature-card h3 {
-    color: #174832;
-    font-size: 19px;
-    margin-bottom: 12px;
+.about-purpose-card h3 {
+    color: var(--dark-green);
+    font-size: 23px;
+    margin: 0 0 12px;
 }
 
-.about-feature-card p {
-    color: #718078;
-    font-size: 14px;
+.about-purpose-card p {
+    color: var(--muted);
     line-height: 1.8;
     margin: 0;
 }
 
-/* WHY AAROHA */
+/* =====================================
+   MISSION AND VISION
+===================================== */
 
-.about-why {
-    padding: 80px 0;
+.about-values {
+    background: white;
+    padding: 65px 0;
 }
 
-.about-why-grid {
+.about-values-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 25px;
 }
 
-.about-why-item {
+.about-value-card {
     display: flex;
-    gap: 18px;
+    gap: 22px;
     align-items: flex-start;
-    background: #ffffff;
-    padding: 25px;
-    border-radius: 12px;
-    border: 1px solid #DDE5DF;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 16px;
+    transition: .3s ease;
 }
 
-.about-why-icon {
-    font-size: 25px;
-    background: #E8F3EC;
-    min-width: 48px;
-    height: 48px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.about-value-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--sage);
+    box-shadow: 0 10px 25px rgba(31, 93, 66, .08);
 }
 
-.about-why-item h3 {
-    color: #174832;
-    font-size: 17px;
-    margin-bottom: 8px;
+.about-value-icon {
+    min-width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    background: var(--light-green);
+    border-radius: 14px;
+    color: var(--green);
+    font-size: 27px;
 }
 
-.about-why-item p {
-    color: #718078;
+.about-value-card h3 {
+    color: var(--dark-green);
+    font-size: 21px;
+    margin: 2px 0 10px;
+}
+
+.about-value-card p {
+    color: var(--muted);
     font-size: 14px;
-    line-height: 1.7;
+    line-height: 1.8;
     margin: 0;
 }
 
-/* MISSION SECTION */
+/* =====================================
+   HORIZONTAL OFFER CAROUSEL
+===================================== */
 
-.about-mission {
-    background: #E8F3EC;
-    padding: 65px 25px;
-    text-align: center;
+.about-offers {
+    padding: 75px 0;
 }
 
-.about-mission-content {
-    max-width: 800px;
-    margin: auto;
+.about-section-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 25px;
+    margin-bottom: 32px;
 }
 
-.about-mission h2 {
-    color: #174832;
-    font-size: 32px;
-    margin: 15px 0;
+.about-section-top .about-description {
+    max-width: 600px;
+    margin-bottom: 0;
 }
 
-.about-mission p {
-    color: #52665A;
-    font-size: 16px;
-    line-height: 1.9;
+.about-slider-controls {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
 }
 
-/* CTA */
-
-.about-cta {
-    background: #174832;
-    color: #ffffff;
-    padding: 65px 25px;
-    text-align: center;
+.about-slider-btn {
+    width: 43px;
+    height: 43px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: white;
+    color: var(--green);
+    font-size: 21px;
+    cursor: pointer;
+    transition: .25s ease;
 }
 
-.about-cta h2 {
-    font-size: 30px;
+.about-slider-btn:hover {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+}
+
+.about-slider {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    padding: 8px 3px 22px;
+    cursor: grab;
+    scrollbar-width: thin;
+    scrollbar-color: var(--sage) transparent;
+}
+
+.about-slider:active {
+    cursor: grabbing;
+}
+
+.about-slider::-webkit-scrollbar {
+    height: 6px;
+}
+
+.about-slider::-webkit-scrollbar-thumb {
+    background: var(--sage);
+    border-radius: 10px;
+}
+
+.about-feature-card {
+    flex: 0 0 calc((100% - 40px) / 3);
+    min-width: 250px;
+    scroll-snap-align: start;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 25px;
+    transition: .3s ease;
+}
+
+.about-feature-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--sage);
+    box-shadow: 0 10px 28px rgba(31, 93, 66, .09);
+}
+
+.about-feature-icon {
+    width: 57px;
+    height: 57px;
+    border-radius: 15px;
+    background: var(--light-green);
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.about-feature-card h3 {
+    color: var(--dark-green);
+    font-size: 19px;
+    margin: 0 0 12px;
+}
+
+.about-feature-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* =====================================
+   WHY AAROHA
+===================================== */
+
+.about-why {
+    background: white;
+    padding: 75px 0;
+}
+
+.about-why-grid {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    padding: 8px 2px 20px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--sage) transparent;
+}
+
+.about-why-card {
+    flex: 0 0 270px;
+    scroll-snap-align: start;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--bg);
+}
+
+.about-why-card .about-feature-icon {
     margin-bottom: 15px;
 }
 
+.about-why-card h3 {
+    color: var(--dark-green);
+    font-size: 17px;
+    margin: 0 0 9px;
+}
+
+.about-why-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.75;
+    margin: 0;
+}
+
+/* =====================================
+   CALL TO ACTION
+===================================== */
+
+.about-cta {
+    margin: 65px auto;
+    width: min(92%, 1240px);
+    padding: 55px 25px;
+    text-align: center;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #174832, #28734E);
+    color: white;
+}
+
+.about-cta h2 {
+    font-size: clamp(25px, 3vw, 34px);
+    margin: 0 0 14px;
+}
+
 .about-cta p {
+    max-width: 620px;
+    margin: 0 auto 25px;
     color: #E8F3EC;
     line-height: 1.8;
-    margin-bottom: 25px;
 }
 
 .about-cta a {
     display: inline-block;
-    background: #E6A93A;
-    color: #174832;
-    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 9px;
+    background: var(--gold);
+    color: var(--dark-green);
     font-weight: 700;
-    padding: 14px 30px;
-    border-radius: 8px;
-    transition: 0.3s ease;
+    text-decoration: none;
+    transition: .3s ease;
 }
 
 .about-cta a:hover {
-    background: #ffffff;
+    background: white;
+    transform: translateY(-3px);
 }
 
-/* RESPONSIVE DESIGN */
+/* =====================================
+   RESPONSIVE
+===================================== */
 
 @media (max-width: 850px) {
-
     .about-intro-grid {
         grid-template-columns: 1fr;
         gap: 30px;
     }
 
-    .about-feature-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .about-feature-card {
+        flex-basis: calc((100% - 20px) / 2);
     }
 
+    .about-hero {
+        background-position: 58% center;
+    }
 }
 
 @media (max-width: 600px) {
+   .about-hero {
+    min-height: 470px;
+    padding: 55px 7%;
 
-    .about-hero {
-        padding: 60px 20px;
-    }
+    background:
+        linear-gradient(
+            90deg,
+            rgba(20, 55, 35, 0.48),
+            rgba(20, 55, 35, 0.05)
+        ),
+        url("{% static 'images/about-grocery-hero.png' %}");
+
+    background-size: cover;
+    background-position: center;
+}
 
     .about-hero h1 {
-        font-size: 34px;
+        font-size: 39px;
     }
 
-    .about-intro h2,
-    .about-section-heading h2 {
-        font-size: 27px;
+    .about-hero p {
+        font-size: 14px;
     }
 
-    .about-feature-grid,
-    .about-why-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .about-intro,
-    .about-why,
-    .about-features {
+    .about-section {
         padding: 55px 0;
     }
 
-    .about-cta h2,
-    .about-mission h2 {
-        font-size: 25px;
+    .about-intro-grid {
+        gap: 25px;
     }
 
+    .about-purpose-card {
+        padding: 25px;
+    }
+
+    .about-values {
+        padding: 50px 0;
+    }
+
+    .about-values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-value-card {
+        padding: 23px;
+    }
+
+    .about-section-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .about-slider-controls {
+        align-self: flex-end;
+    }
+
+    .about-feature-card {
+        flex: 0 0 82%;
+        min-width: 0;
+    }
+
+    .about-why-card {
+        flex-basis: 82%;
+    }
+
+    .about-cta {
+        margin: 45px auto;
+        padding: 42px 22px;
+    }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .about-page *,
+    .about-page *::before,
+    .about-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
 </style>
 
 
 <div class="about-page">
 
-    <!-- HERO SECTION -->
+    <!-- HERO -->
 
     <section class="about-hero">
-
         <div class="about-hero-content">
 
             <span class="about-label">
-                WELCOME TO AAROHA
+                Welcome to AAROHA
             </span>
 
             <h1>
-                Making Everyday Grocery Shopping
-                <span>Simpler.</span>
+                Grow Smarter,
+                <span>Shop Better.</span>
             </h1>
 
             <p>
-                AAROHA is a smart grocery management platform
-                designed to make shopping convenient and help
-                organize essential grocery store activities
-                through one digital system.
+                Simplifying Grocery Management,
+                Connecting Businesses and Customers.
+
+                Explore fresh groceries, everyday essentials
+                and a smarter way to manage grocery shopping.
             </p>
 
-        </div>
+            <a href="{% url 'products' %}"
+               class="about-primary-btn">
+                Explore Our Platform <span>→</span>
+            </a>
 
+        </div>
     </section>
 
 
-    <!-- ABOUT INTRODUCTION -->
+    <!-- WHO WE ARE -->
 
-    <section class="about-intro">
-
+    <section class="about-section">
         <div class="about-container">
 
             <div class="about-intro-grid">
 
-                <div>
+                <div class="about-intro-text">
 
                     <span class="about-section-label">
-                        WHO WE ARE
+                        Who We Are
                     </span>
 
-                    <h2>
-                        About AAROHA
+                    <h2 class="about-heading">
+                        Your Trusted Partner
+                        in Smart Retail
                     </h2>
 
                     <p>
                         AAROHA Smart Grocery Management System
                         is a digital platform developed to
-                        simplify the grocery shopping experience
-                        and improve the management of grocery
-                        store operations.
+                        simplify grocery shopping and improve
+                        the management of grocery store
+                        operations.
                     </p>
 
                     <p>
-                        Through AAROHA, customers can explore
-                        grocery products, browse categories,
-                        add items to their shopping cart and
-                        place orders conveniently.
+                        Customers can explore grocery products,
+                        browse categories, add items to their
+                        shopping cart and place orders
+                        conveniently.
                     </p>
 
                     <p>
@@ -416,19 +640,18 @@ About Us | AAROHA
 
                 </div>
 
+                <div class="about-purpose-card">
 
-                <div class="about-intro-box">
+                    <div class="about-purpose-icon">🌱</div>
 
-                    <h3>
-                        Our Purpose
-                    </h3>
+                    <h3>Our Purpose</h3>
 
                     <p>
-                        Our purpose is to bring grocery shopping
-                        and store management together in one
-                        organized digital platform, making
-                        everyday shopping easier for customers
-                        and daily operations more manageable
+                        To bring grocery shopping and store
+                        management together in one organized
+                        digital platform, making everyday
+                        shopping easier for customers and
+                        daily operations more manageable
                         for store administrators.
                     </p>
 
@@ -437,306 +660,246 @@ About Us | AAROHA
             </div>
 
         </div>
+    </section>
 
+
+    <!-- MISSION AND VISION -->
+
+    <section class="about-values">
+        <div class="about-container">
+
+            <div class="about-section-top">
+                <div>
+                    <span class="about-section-label">
+                        Our Direction
+                    </span>
+
+                    <h2 class="about-heading">
+                        What Drives AAROHA
+                    </h2>
+                </div>
+            </div>
+
+            <div class="about-values-grid">
+
+                <div class="about-value-card">
+
+                    <div class="about-value-icon">🎯</div>
+
+                    <div>
+                        <h3>Our Mission</h3>
+
+                        <p>
+                            To provide a convenient,
+                            accessible and organized grocery
+                            shopping experience while
+                            supporting effective grocery
+                            store management through
+                            technology.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="about-value-card">
+
+                    <div class="about-value-icon">👁️</div>
+
+                    <div>
+                        <h3>Our Vision</h3>
+
+                        <p>
+                            To make grocery shopping and
+                            store operations more connected,
+                            efficient and accessible through
+                            a simple digital platform.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
     </section>
 
 
     <!-- WHAT WE OFFER -->
 
-    <section class="about-features">
-
+    <section class="about-offers">
         <div class="about-container">
 
-            <div class="about-section-heading">
+            <div class="about-section-top">
 
-                <span class="about-section-label">
-                    OUR PLATFORM
-                </span>
+                <div>
+                    <span class="about-section-label">
+                        Our Platform
+                    </span>
 
-                <h2>
-                    What AAROHA Offers
-                </h2>
+                    <h2 class="about-heading">
+                        What AAROHA Offers
+                    </h2>
 
-                <p>
-                    Explore the features that connect customers
-                    with grocery products and support organized
-                    store operations.
-                </p>
+                    <p class="about-description">
+                        Explore the features that connect
+                        customers with grocery products and
+                        support organized store operations.
+                    </p>
+                </div>
+
+                <div class="about-slider-controls">
+
+                    <button type="button"
+                            class="about-slider-btn"
+                            data-slider="offers"
+                            data-direction="left"
+                            aria-label="Scroll offers left">
+                        &#8592;
+                    </button>
+
+                    <button type="button"
+                            class="about-slider-btn"
+                            data-slider="offers"
+                            data-direction="right"
+                            aria-label="Scroll offers right">
+                        &#8594;
+                    </button>
+
+                </div>
 
             </div>
 
 
-            <div class="about-feature-grid">
+            <div class="about-slider" id="about-offer-slider">
 
-                <div class="about-feature-card">
-
-                    <div class="about-feature-icon">
-                        🛍️
-                    </div>
-
-                    <h3>
-                        Online Shopping
-                    </h3>
-
+                <article class="about-feature-card">
+                    <div class="about-feature-icon">🛍️</div>
+                    <h3>Online Shopping</h3>
                     <p>
-                        Browse available grocery products and
-                        explore different categories through
-                        a simple shopping interface.
+                        Browse available grocery products
+                        and explore different categories
+                        through a simple shopping interface.
                     </p>
+                </article>
 
-                </div>
-
-
-                <div class="about-feature-card">
-
-                    <div class="about-feature-icon">
-                        🛒
-                    </div>
-
-                    <h3>
-                        Shopping Cart
-                    </h3>
-
+                <article class="about-feature-card">
+                    <div class="about-feature-icon">🛒</div>
+                    <h3>Shopping Cart</h3>
                     <p>
                         Add products to your cart, adjust
-                        quantities and review your selected
+                        quantities and review selected
                         items before placing an order.
                     </p>
+                </article>
 
-                </div>
-
-
-                <div class="about-feature-card">
-
-                    <div class="about-feature-icon">
-                        📦
-                    </div>
-
-                    <h3>
-                        Order Management
-                    </h3>
-
+                <article class="about-feature-card">
+                    <div class="about-feature-icon">📦</div>
+                    <h3>Order Management</h3>
                     <p>
                         Support the process of placing,
                         reviewing and managing customer
                         orders through the system.
                     </p>
+                </article>
 
-                </div>
-
-
-                <div class="about-feature-card">
-
-                    <div class="about-feature-icon">
-                        📊
-                    </div>
-
-                    <h3>
-                        Inventory Management
-                    </h3>
-
+                <article class="about-feature-card">
+                    <div class="about-feature-icon">📊</div>
+                    <h3>Inventory Management</h3>
                     <p>
                         Organize product information,
                         monitor available stock and
                         support stock updates.
                     </p>
+                </article>
 
-                </div>
-
-
-                <div class="about-feature-card">
-
-                    <div class="about-feature-icon">
-                        🤝
-                    </div>
-
-                    <h3>
-                        Supplier Management
-                    </h3>
-
+                <article class="about-feature-card">
+                    <div class="about-feature-icon">🤝</div>
+                    <h3>Supplier Management</h3>
                     <p>
                         Maintain supplier information and
                         support purchase and supplier
                         payment management.
                     </p>
+                </article>
 
-                </div>
-
-
-                <div class="about-feature-card">
-
-                    <div class="about-feature-icon">
-                        🚚
-                    </div>
-
-                    <h3>
-                        Delivery Coordination
-                    </h3>
-
+                <article class="about-feature-card">
+                    <div class="about-feature-icon">🚚</div>
+                    <h3>Delivery Coordination</h3>
                     <p>
                         Support delivery assignment and
                         delivery-related activities through
                         the delivery rider section.
                     </p>
-
-                </div>
+                </article>
 
             </div>
 
         </div>
-
     </section>
 
 
-    <!-- WHY CHOOSE AAROHA -->
+    <!-- WHY AAROHA -->
 
     <section class="about-why">
-
         <div class="about-container">
 
-            <div class="about-section-heading">
+            <span class="about-section-label">
+                The AAROHA Experience
+            </span>
 
-                <span class="about-section-label">
-                    THE AAROHA EXPERIENCE
-                </span>
+            <h2 class="about-heading">
+                Why Choose AAROHA?
+            </h2>
 
-                <h2>
-                    Why Choose AAROHA?
-                </h2>
-
-                <p>
-                    AAROHA brings important grocery shopping
-                    and management activities together
-                    in one platform.
-                </p>
-
-            </div>
-
+            <p class="about-description">
+                Important grocery shopping and management
+                activities come together in one platform.
+            </p>
 
             <div class="about-why-grid">
 
-                <div class="about-why-item">
+                <article class="about-why-card">
+                    <div class="about-feature-icon">🛍️</div>
+                    <h3>Convenient Shopping</h3>
+                    <p>
+                        Explore products and manage shopping
+                        activities from one convenient
+                        online platform.
+                    </p>
+                </article>
 
-                    <div class="about-why-icon">
-                        ✓
-                    </div>
+                <article class="about-why-card">
+                    <div class="about-feature-icon">📋</div>
+                    <h3>Organized Operations</h3>
+                    <p>
+                        Bring product, inventory, order
+                        and supplier activities into
+                        a structured system.
+                    </p>
+                </article>
 
-                    <div>
+                <article class="about-why-card">
+                    <div class="about-feature-icon">🧭</div>
+                    <h3>Easy Navigation</h3>
+                    <p>
+                        Use a simple interface to access
+                        important shopping and account
+                        features.
+                    </p>
+                </article>
 
-                        <h3>
-                            Convenient Shopping
-                        </h3>
-
-                        <p>
-                            Explore products and manage
-                            shopping activities from one
-                            convenient online platform.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div class="about-why-item">
-
-                    <div class="about-why-icon">
-                        ✓
-                    </div>
-
-                    <div>
-
-                        <h3>
-                            Organized Operations
-                        </h3>
-
-                        <p>
-                            Bring product, inventory,
-                            order and supplier activities
-                            into a structured system.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div class="about-why-item">
-
-                    <div class="about-why-icon">
-                        ✓
-                    </div>
-
-                    <div>
-
-                        <h3>
-                            Easy Navigation
-                        </h3>
-
-                        <p>
-                            Use a simple interface to
-                            access important shopping
-                            and account features.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div class="about-why-item">
-
-                    <div class="about-why-icon">
-                        ✓
-                    </div>
-
-                    <div>
-
-                        <h3>
-                            Connected Management
-                        </h3>
-
-                        <p>
-                            Support different store roles
-                            and their respective activities
-                            through dedicated dashboards.
-                        </p>
-
-                    </div>
-
-                </div>
+                <article class="about-why-card">
+                    <div class="about-feature-icon">👥</div>
+                    <h3>Connected Management</h3>
+                    <p>
+                        Support different store roles and
+                        their respective activities through
+                        dedicated dashboards.
+                    </p>
+                </article>
 
             </div>
 
         </div>
-
-    </section>
-
-
-    <!-- OUR MISSION -->
-
-    <section class="about-mission">
-
-        <div class="about-mission-content">
-
-            <span class="about-section-label">
-                OUR MISSION
-            </span>
-
-            <h2>
-                Growing Together Through Simpler Shopping
-            </h2>
-
-            <p>
-                Our mission is to provide a convenient,
-                accessible and organized grocery shopping
-                experience while supporting the effective
-                management of everyday grocery store
-                activities through technology.
-            </p>
-
-        </div>
-
     </section>
 
 
@@ -744,25 +907,98 @@ About Us | AAROHA
 
     <section class="about-cta">
 
-        <div>
+        <h2>Ready to Explore AAROHA?</h2>
 
-            <h2>
-                Ready to Explore AAROHA?
-            </h2>
+        <p>
+            Discover grocery products and enjoy a
+            convenient online shopping experience.
+        </p>
 
-            <p>
-                Discover grocery products and enjoy a
-                convenient online shopping experience.
-            </p>
-
-            <a href="{% url 'products' %}">
-                Explore Products →
-            </a>
-
-        </div>
+        <a href="{% url 'products' %}">
+            Explore Products →
+        </a>
 
     </section>
 
 </div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Horizontal arrow controls
+
+    document.querySelectorAll(
+        ".about-slider-btn"
+    ).forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const slider = document.getElementById(
+                "about-offer-slider"
+            );
+
+            const direction = this.dataset.direction;
+
+            const amount = slider.clientWidth * 0.8;
+
+            slider.scrollBy({
+                left: direction === "right"
+                    ? amount
+                    : -amount,
+                behavior: "smooth"
+            });
+
+        });
+
+    });
+
+
+    // Mouse drag support for the offer cards
+
+    const slider = document.getElementById(
+        "about-offer-slider"
+    );
+
+    let isDragging = false;
+    let startX = 0;
+    let scrollStart = 0;
+
+    slider.addEventListener("pointerdown", function (event) {
+
+        if (event.pointerType !== "mouse") return;
+
+        if (event.target.closest("button, a")) return;
+
+        isDragging = true;
+        startX = event.clientX;
+        scrollStart = slider.scrollLeft;
+
+        slider.classList.add("dragging");
+
+        slider.setPointerCapture(event.pointerId);
+    });
+
+    slider.addEventListener("pointermove", function (event) {
+
+        if (!isDragging) return;
+
+        const distance = event.clientX - startX;
+
+        slider.scrollLeft = scrollStart - distance;
+
+    });
+
+    function stopDragging() {
+        isDragging = false;
+        slider.classList.remove("dragging");
+    }
+
+    slider.addEventListener("pointerup", stopDragging);
+    slider.addEventListener("pointercancel", stopDragging);
+    slider.addEventListener("lostpointercapture", stopDragging);
+
+});
+</script>
 
 {% endblock %}
