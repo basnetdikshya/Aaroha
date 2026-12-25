@@ -85,56 +85,54 @@ AAROHA | Smart Everyday Shopping
         </div>
 
 
-        <!-- REAL WEBSITE DEVICE PREVIEW -->
-        <div class="home-device-area">
+        <!-- AAROHA DEVICE PREVIEW + QR CODE -->
+<div class="home-device-area">
 
-            <div class="home-device-glow"></div>
+    <div class="home-device-glow"></div>
 
-            <div class="home-laptop">
+    <!-- LAPTOP -->
+    <div class="home-laptop">
+        <div class="home-laptop-screen">
 
-                <div class="home-laptop-screen">
-
-                    <div class="home-device-topbar">
-                        <span></span><span></span><span></span>
-                        <small>AAROHA · LIVE PREVIEW</small>
-                    </div>
-
-                    <iframe
-    src="{% url 'products' %}"
-    title="AAROHA website desktop preview"
-    loading="eager"
-    width="100%"
-    height="100%"
-    allowfullscreen>
-</iframe>
-
-                </div>
-
-                <div class="home-laptop-base"></div>
-
+            <div class="home-device-topbar">
+                <span></span>
+                <span></span>
+                <span></span>
+                <small>AAROHA · WEBSITE PREVIEW</small>
             </div>
 
-
-            <div class="home-phone">
-
-                <div class="home-phone-camera"></div>
-
-                <iframe
-    src="{% url 'products' %}"
-    title="AAROHA website mobile preview"
-    loading="eager"
-    width="100%"
-    height="100%"
-    allowfullscreen>
-</iframe>
-
-            </div>
+            <img
+                src="{% static 'images/aaroha-preview.png' %}"
+                alt="AAROHA website desktop preview"
+                class="home-preview-image"
+            >
 
         </div>
 
+        <div class="home-laptop-base"></div>
     </div>
 
-</section>
+    <!-- MOBILE PHONE -->
+    <div class="home-phone">
+        <div class="home-phone-camera"></div>
+
+        <img
+            src="{% static 'images/aaroha-preview.png' %}"
+            alt="AAROHA website mobile preview"
+            class="home-phone-image"
+        >
+    </div>
+
+    <!-- QR CODE -->
+    <div class="home-qr-card">
+        <div id="aarohaQr"></div>
+        <div>
+            <strong>Explore AAROHA</strong>
+            <span>Scan to visit our website</span>
+        </div>
+    </div>
+
+</div>
 
 
 <!-- SHOPPING BENEFITS -->
@@ -197,33 +195,26 @@ AAROHA | Smart Everyday Shopping
         </div>
 
 
-        <div class="home-category-grid">
+      <div class="home-category-grid">
+    {% for category in categories %}
+        <a href="{% url 'products' %}?category={{ category.id }}"
+           class="home-category-card">
 
-            {% for category in categories %}
+            <span class="home-category-mark">✦</span>
 
-                <a href="{% url 'categories' %}"
-                   class="home-category-card">
+            <h3>{{ category.name }}</h3>
 
-                    <span class="home-category-mark">✦</span>
+            <span class="home-category-link">
+                Explore products →
+            </span>
 
-                    <h3>{{ category.name }}</h3>
-
-                    <span class="home-category-link">
-                        Explore products →
-                    </span>
-
-                </a>
-
-            {% empty %}
-
-                <p class="home-empty">
-                    Categories will appear here once added.
-                </p>
-
-            {% endfor %}
-
-        </div>
-
+        </a>
+    {% empty %}
+        <p class="home-empty">
+            Categories will appear here once added.
+        </p>
+    {% endfor %}
+</div>  
     </div>
 
 </section>
@@ -440,5 +431,6 @@ AAROHA | Smart Everyday Shopping
 
 
 {% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="{% static 'js/home.js' %}"></script>
 {% endblock %}

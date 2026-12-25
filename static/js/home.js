@@ -1,47 +1,57 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // =========================================
-    // SEAMLESS HORIZONTAL PROMOTIONAL BELT
-    // =========================================
+    // ==========================================
+    // AAROHA MOVING PROMOTIONAL BELT
+    // ==========================================
 
     const tickerTrack = document.getElementById("homeTickerTrack");
 
     if (tickerTrack) {
 
-        const originalGroup = tickerTrack.querySelector(
-            ".home-ticker-group"
-        );
+        const originalGroup = tickerTrack.querySelector(".home-ticker-group");
 
         if (originalGroup) {
 
-            // Duplicate the original messages for continuous movement
+            // Remove any previous duplicate
+            const existingDuplicate = tickerTrack.querySelector(
+                ".home-ticker-group.clone"
+            );
+
+            if (existingDuplicate) {
+                existingDuplicate.remove();
+            }
+
+            // Create an identical group for seamless movement
             const duplicateGroup = originalGroup.cloneNode(true);
 
+            duplicateGroup.classList.add("clone");
             duplicateGroup.setAttribute("aria-hidden", "true");
 
-            // Make duplicate links non-focusable
-            duplicateGroup.querySelectorAll("a").forEach(function (link) {
-                link.setAttribute("tabindex", "-1");
-            });
-
+            // Add duplicate beside original
             tickerTrack.appendChild(duplicateGroup);
 
-            // Pause animation when user focuses a belt link
-            tickerTrack.querySelectorAll(".ticker-item").forEach(function (link) {
-
-                link.addEventListener("focus", function () {
-                    tickerTrack.style.animationPlayState = "paused";
-                });
-
-                link.addEventListener("blur", function () {
-                    tickerTrack.style.animationPlayState = "";
-                });
-
-            });
-
         }
+    }
 
+
+        // ==========================================
+    // AAROHA QR CODE
+    // ==========================================
+
+    const qrContainer = document.getElementById("aarohaQr");
+
+    if (qrContainer && typeof QRCode !== "undefined") {
+        qrContainer.innerHTML = "";
+
+        new QRCode(qrContainer, {
+            text: window.location.origin + "/",
+            width: 76,
+            height: 76,
+            colorDark: "#174832",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
     }
 
 });

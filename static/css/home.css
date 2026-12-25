@@ -880,3 +880,88 @@
         transition: none;
     }
 }
+
+
+/* =========================================
+   AAROHA SCREENSHOT DEVICE PREVIEWS
+========================================= */
+
+.home-laptop-screen {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.home-preview-image {
+    display: block;
+    width: 100%;
+    height: calc(100% - 23px);
+    object-fit: cover;
+    object-position: top center;
+    background: white;
+}
+
+.home-phone {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.home-phone-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 12px;
+}
+
+.home-qr-card {
+    position: absolute;
+    z-index: 5;
+    left: 0;
+    bottom: -75px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: #fff;
+    border: 1px solid var(--home-border);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(23, 72, 50, 0.12);
+}
+
+#aarohaQr {
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+}
+
+#aarohaQr img,
+#aarohaQr canvas {
+    width: 76px !important;
+    height: 76px !important;
+}
+
+.home-qr-card strong,
+.home-qr-card span {
+    display: block;
+}
+
+.home-qr-card strong {
+    color: var(--home-dark);
+    font-size: 13px;
+}
+
+.home-qr-card span {
+    color: var(--home-muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+@media (max-width: 560px) {
+    .home-qr-card {
+        left: 50%;
+        bottom: -85px;
+        transform: translateX(-50%);
+    }
+}

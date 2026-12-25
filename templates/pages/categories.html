@@ -1,84 +1,111 @@
+
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
 AAROHA | Categories
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/categories.css' %}">
 {% endblock %}
 
 {% block content %}
 
 <section class="categories-section">
 
-    <div class="container">
+    <div class="categories-decoration categories-decoration-top"></div>
+    <div class="categories-decoration categories-decoration-bottom"></div>
 
-        <!-- Page Header -->
+    <div class="categories-container">
 
-        <div class="categories-header">
+        <header class="categories-header">
 
-            <span class="section-label">
+            <span class="categories-label">
+                <span class="categories-label-dot"></span>
                 SHOP BY CATEGORY
             </span>
 
             <h1>
-                Product Categories
+                Product <span>Categories</span>
             </h1>
 
             <p>
-                Explore our grocery categories and find
-                everything you need for your everyday shopping.
+                Explore our grocery categories and find everything
+                you need for your everyday shopping.
             </p>
 
-        </div>
+            <div class="categories-heading-line"></div>
 
-
-        <!-- Categories -->
+        </header>
 
         <div class="categories-grid">
 
             {% for category in categories %}
 
-                <div class="category-card">
+                <article class="category-card">
 
-                    <div class="category-icon">
-                        🛒
+                    <div class="category-image">
+
+                        {% with sample_product=category.products.first %}
+
+                            {% if sample_product.image %}
+
+                                <img
+                                    src="{{ sample_product.image.url }}"
+                                    alt="{{ category.name }}"
+                                    loading="lazy"
+                                >
+
+                            {% else %}
+
+                                <div class="category-image-placeholder">
+                                    <span>A</span>
+                                </div>
+
+                            {% endif %}
+
+                        {% endwith %}
+
+                        <span class="category-image-overlay"></span>
+
                     </div>
 
                     <div class="category-content">
 
-                        <h3>
-                            {{ category.name }}
-                        </h3>
+                        <h3>{{ category.name }}</h3>
 
                         <p>
-                            {{ category.description }}
+                            {{ category.description|default:"Explore our selection of everyday essentials." }}
                         </p>
 
                         <a
                             href="{% url 'products' %}?category={{ category.id }}"
                             class="category-button"
                         >
-                            View Products →
+                            View Products
+                            <span>→</span>
                         </a>
 
                     </div>
 
-                </div>
+                </article>
 
             {% empty %}
 
                 <div class="empty-category">
-
-                    <h3>
-                        No Categories Available
-                    </h3>
-
-                    <p>
-                        Categories will appear here once they are added.
-                    </p>
-
+                    <h3>No Categories Available</h3>
+                    <p>Categories will appear here once they are added.</p>
                 </div>
 
             {% endfor %}
 
+        </div>
+
+        <div class="categories-bottom-note">
+            <span></span>
+            <p>FRESH CHOICES. EVERYDAY CONVENIENCE.</p>
+            <span></span>
         </div>
 
     </div>
