@@ -6937,3 +6937,410 @@ color: #FFFFFF;
         margin: 10px 0;
     }
 }
+
+
+
+/* =====================================================
+   AAROHA — PREMIUM PRODUCTS PAGE
+   Visual improvements only
+===================================================== */
+
+.products-section {
+    padding: 55px 0 75px;
+    background: #FAF8F2;
+    min-height: 70vh;
+}
+
+.products-section .container {
+    max-width: 1320px;
+}
+
+/* Page heading */
+
+.products-section h1 {
+    color: #26332D;
+    font-size: 36px;
+    font-weight: 750;
+    margin-bottom: 12px;
+    letter-spacing: -0.7px;
+}
+
+/* Product grid */
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+    margin-top: 30px;
+    align-items: stretch;
+}
+
+/* Product card */
+
+.products-section .product-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #FFFFFF;
+    border: 1px solid #E2E8E2;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(38, 51, 45, 0.045);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.products-section .product-card:hover {
+    transform: translateY(-6px);
+    border-color: #7BAE8A;
+    box-shadow: 0 12px 28px rgba(38, 51, 45, 0.10);
+}
+
+/* Product images */
+
+.products-section .product-card > img {
+    width: 100%;
+    height: 235px;
+    display: block;
+    object-fit: cover;
+    background: #F5F5EF;
+    transition: transform 0.4s ease;
+}
+
+.products-section .product-card:hover > img {
+    transform: scale(1.025);
+}
+
+.products-section .product-image-placeholder {
+    width: 100%;
+    height: 235px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #E8F3EC;
+    color: #718078;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Product information */
+
+.products-section .product-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 22px;
+}
+
+/* Category */
+
+.products-section .product-category {
+    display: inline-block;
+    color: #7BAE8A;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 8px;
+}
+
+/* Product name */
+
+.products-section .product-info h3 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.products-section .product-info h3 a {
+    color: #26332D;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.products-section .product-info h3 a:hover {
+    color: #1F5D42;
+}
+
+/* Description */
+
+.products-section .product-info p {
+    color: #718078;
+    font-size: 13px;
+    line-height: 1.65;
+    margin-bottom: 16px;
+    min-height: 43px;
+}
+
+/* Price */
+
+.products-section .product-price {
+    color: #1F5D42;
+    font-size: 22px;
+    font-weight: 750;
+    margin-bottom: 4px;
+}
+
+/* Unit */
+
+.products-section .product-unit {
+    color: #718078;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+/* Quantity and cart */
+
+.products-section .product-cart-form {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.products-section .product-quantity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.products-section .product-quantity label {
+    color: #718078;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.products-section .product-quantity input {
+    width: 75px;
+    height: 38px;
+    padding: 7px 10px;
+    border: 1px solid #DDE5DF;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #26332D;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.products-section .product-quantity input:focus {
+    border-color: #1F5D42;
+    box-shadow: 0 0 0 3px rgba(31, 93, 66, 0.09);
+}
+
+/* Add to Cart button */
+
+.products-section .add-cart-button {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 9px;
+    background: #1F5D42;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.products-section .add-cart-button:hover:not(:disabled) {
+    background: #174832;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(31, 93, 66, 0.18);
+}
+
+.products-section .add-cart-button.disabled,
+.products-section .add-cart-button:disabled {
+    background: #E5EAE5;
+    color: #718078;
+    cursor: not-allowed;
+}
+
+/* Responsive tablet */
+
+@media (max-width: 1000px) {
+    .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+/* Responsive mobile */
+
+@media (max-width: 600px) {
+    .products-section {
+        padding: 35px 0 50px;
+    }
+
+    .products-section .container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .products-section h1 {
+        font-size: 29px;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-top: 22px;
+    }
+
+    .products-section .product-card > img,
+    .products-section .product-image-placeholder {
+        height: 220px;
+    }
+
+    .products-section .product-info {
+        padding: 19px;
+    }
+}
+
+
+.products-section h1 {
+    color: red !important;
+}
+
+
+
+
+
+/* =====================================================
+   AAROHA PRODUCT PAGE - VISUAL ENHANCEMENT
+===================================================== */
+
+/* Product section */
+.products-section {
+    padding: 55px 0 75px;
+    background: #FAF8F2;
+}
+
+/* Page heading */
+.products-section h1 {
+    color: #26332D;
+    font-size: 34px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    margin-bottom: 28px;
+}
+
+/* Product grid */
+.products-section .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* Product card */
+.products-section .product-card {
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #E2E8E2;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(38, 51, 45, 0.04);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.products-section .product-card:hover {
+    transform: translateY(-5px);
+    border-color: #A9C7B2;
+    box-shadow: 0 12px 28px rgba(31, 93, 66, 0.10);
+}
+
+/* Product image */
+.products-section .product-card > img {
+    width: 100%;
+    height: 235px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.products-section .product-card:hover > img {
+    transform: scale(1.035);
+}
+
+/* Product information */
+.products-section .product-info {
+    padding: 22px 20px;
+}
+
+/* Category */
+.products-section .product-category {
+    display: inline-block;
+    color: #648C70;
+    font-size: 12px;
+    font-weight: 650;
+    margin-bottom: 9px;
+}
+
+/* Product name */
+.products-section .product-info h3 {
+    color: #26332D;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+
+.products-section .product-info h3 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Description */
+.products-section .product-info p {
+    color: #718078;
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 44px;
+    margin-bottom: 13px;
+}
+
+/* Price */
+.products-section .product-price {
+    color: #1F5D42;
+    font-size: 21px;
+    font-weight: 750;
+    margin-bottom: 5px;
+}
+
+/* Unit */
+.products-section .product-unit {
+    color: #87938B;
+    font-size: 12px;
+    margin-bottom: 17px;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+    .products-section .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .products-section {
+        padding: 35px 0 50px;
+    }
+
+    .products-section h1 {
+        font-size: 28px;
+    }
+
+    .products-section .products-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .products-section .product-card > img {
+        height: 220px;
+    }
+}
