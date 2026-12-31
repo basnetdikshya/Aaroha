@@ -8298,3 +8298,59 @@ color: #FFFFFF;
     border-color: #1F5D42 !important;
     box-shadow: 0 0 0 3px rgba(31, 93, 66, 0.10);
 }
+
+
+
+
+/* =========================================
+   AAROHA ADJUSTABLE NAVBAR LOGO
+========================================= */
+
+:root {
+    /* Change these two values to resize logo */
+    --aaroha-logo-width: 100px;
+    --aaroha-logo-height: 58px;
+}
+
+.site-header .navbar {
+    height: 62px;
+    min-height: 62px;
+}
+
+.site-header .navbar-container {
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+}
+
+.site-header .brand-logo {
+    width: var(--aaroha-logo-width) !important;
+    min-width: var(--aaroha-logo-width) !important;
+    height: 62px !important;
+    flex: 0 0 var(--aaroha-logo-width) !important;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 2px;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.site-header .brand-logo img.logo {
+    width: 100%;
+    height: var(--aaroha-logo-height);
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Mobile adjustment */
+@media (max-width: 768px) {
+    :root {
+        --aaroha-logo-width: 76px;
+        --aaroha-logo-height: 52px;
+    }
+}
