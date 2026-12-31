@@ -1,0 +1,75 @@
+
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}
+Privacy Policy | AAROHA
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'css/privacy_policy.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="customer-service-page privacy-policy-page">
+
+    <div class="customer-service-container">
+
+        <span class="service-eyebrow">
+            CUSTOMER SUPPORT
+        </span>
+
+        <h1>Privacy Policy</h1>
+
+        <p class="service-intro">
+            Your privacy matters to us. This policy explains how
+            AAROHA handles information provided through our platform.
+        </p>
+
+        <div class="service-card">
+            <h2>Information We Collect</h2>
+            <p>
+                We may collect information such as your name,
+                email address, contact details, delivery address
+                and order information when you use our services.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h2>How We Use Your Information</h2>
+            <p>
+                Your information is used to manage your account,
+                process orders, coordinate deliveries and provide
+                customer support.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h2>Account Security</h2>
+            <p>
+                We use account authentication to help protect
+                access to your account. You should keep your
+                password confidential.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h2>Contact Us</h2>
+            <p>
+                If you have questions about this policy,
+                please contact our customer support team.
+            </p>
+
+            <a href="{% url 'contact' %}" class="service-button">
+                Contact AAROHA
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

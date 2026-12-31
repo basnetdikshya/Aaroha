@@ -30,28 +30,33 @@ document.addEventListener("DOMContentLoaded", function () {
 
             // Add duplicate beside original
             tickerTrack.appendChild(duplicateGroup);
-
         }
     }
 
-
-        // ==========================================
+    // ==========================================
     // AAROHA QR CODE
     // ==========================================
 
     const qrContainer = document.getElementById("aarohaQr");
 
-    if (qrContainer && typeof QRCode !== "undefined") {
+    if (qrContainer) {
+
         qrContainer.innerHTML = "";
 
-        new QRCode(qrContainer, {
-            text: window.location.origin + "/",
-            width: 76,
-            height: 76,
-            colorDark: "#174832",
-            colorLight: "#ffffff",
-            correctLevel: QRCode.CorrectLevel.H
-        });
+        if (typeof QRCode !== "undefined") {
+
+            new QRCode(qrContainer, {
+                text: window.location.origin + "/",
+                width: 76,
+                height: 76,
+                colorDark: "#174832",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+
+        } else {
+            qrContainer.textContent = "QR code unavailable.";
+        }
     }
 
 });

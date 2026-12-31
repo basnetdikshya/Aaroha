@@ -1,0 +1,533 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Promotions | AAROHA</title>
+
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+
+    <style>
+
+        :root {
+            --primary: #1F5D42;
+            --dark: #174832;
+            --light: #E8F3EC;
+            --bg: #FAF8F2;
+            --text: #26332D;
+            --muted: #718078;
+            --border: #DDE5DF;
+            --white: #FFFFFF;
+            --gold: #E6A93A;
+            --danger: #C94C4C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Inter, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* HEADER */
+
+        .header {
+            min-height: 76px;
+            background: var(--white);
+            padding: 15px 5%;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--primary);
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 48px 30px 70px;
+        }
+
+        /* PAGE HEADING */
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        h1 {
+            color: var(--text);
+            font-size: 30px;
+            font-weight: 750;
+            letter-spacing: -0.6px;
+            margin-bottom: 7px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--primary);
+            color: white;
+            padding: 13px 21px;
+            text-decoration: none;
+            border: 1px solid var(--primary);
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            background: var(--dark);
+            border-color: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(31, 93, 66, 0.15);
+        }
+
+        /* MESSAGES */
+
+        .message {
+            padding: 14px 18px;
+            background: var(--light);
+            color: var(--primary);
+            border: 1px solid #C9DFD0;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* PROMOTION CARD */
+
+        .promotion-card {
+            position: relative;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px 30px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 16px rgba(31, 93, 66, 0.045);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .promotion-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(31, 93, 66, 0.09);
+        }
+
+        .promotion-card h3 {
+            color: var(--primary);
+            font-size: 21px;
+            font-weight: 750;
+            margin-bottom: 10px;
+        }
+
+        .promotion-card > p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* PROMOTION DETAILS */
+
+        .details {
+            background: #FAFCFA;
+            border: 1px solid #EDF1ED;
+            border-radius: 9px;
+            padding: 16px 18px;
+            font-size: 13px;
+            line-height: 2;
+            color: var(--text);
+            margin: 15px 0 20px;
+        }
+
+        .details strong {
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        /* STATUS BADGES */
+
+        .status-active,
+        .status-inactive,
+        .status-scheduled {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .status-active {
+            background: #E5F4E9;
+            color: #237A43;
+        }
+
+        .status-inactive {
+            background: #FCE8E8;
+            color: #B42318;
+        }
+
+        .status-scheduled {
+            background: #FFF3D9;
+            color: #946200;
+        }
+
+        /* ACTIONS */
+
+        .actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .actions a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            background: var(--light);
+            border: 1px solid #D5E7DA;
+            border-radius: 7px;
+            padding: 9px 15px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .actions a:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ACTIVATE / DEACTIVATE BUTTON */
+
+        .actions form {
+            display: inline-flex !important;
+        }
+
+        .actions button {
+            background: #FFF4E3;
+            color: #95600B;
+            border: 1px solid #F0D9AC;
+            border-radius: 7px;
+            padding: 9px 15px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .actions button:hover {
+            background: #F4E1BD;
+            transform: translateY(-1px);
+        }
+
+        /* EMPTY STATE */
+
+        .empty {
+            background: var(--white);
+            border: 1px dashed #B8CCBE;
+            border-radius: 14px;
+            padding: 65px 25px;
+            text-align: center;
+        }
+
+        .empty h2 {
+            color: var(--dark);
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 10px 0 23px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 768px) {
+
+            .container {
+                padding: 32px 20px 50px;
+            }
+
+            .top-section {
+                align-items: flex-start;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .promotion-card {
+                padding: 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .header {
+                padding: 14px 18px;
+            }
+
+            .brand {
+                font-size: 22px;
+            }
+
+            .container {
+                padding: 25px 15px 40px;
+            }
+
+            .top-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .top-section .btn {
+                width: 100%;
+            }
+
+            .promotion-card {
+                padding: 19px;
+            }
+
+            .promotion-card h3 {
+                font-size: 19px;
+            }
+
+            .actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .actions a,
+            .actions button {
+                width: 100%;
+            }
+
+            .empty {
+                padding: 40px 18px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="brand">AAROHA</div>
+
+        <a href="{% url 'logout' %}" class="btn">
+            Logout
+        </a>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+        <!-- PAGE HEADING -->
+
+        <section class="top-section">
+
+            <div>
+
+                <h1>Promotion Management</h1>
+
+                <p class="subtitle">
+                    Create, organize and manage your store promotions.
+                </p>
+
+            </div>
+
+            <a href="{% url 'create_promotion' %}" class="btn">
+                + Create Promotion
+            </a>
+
+        </section>
+
+
+        <!-- SUCCESS MESSAGES -->
+
+        {% for message in messages %}
+
+            <div class="message">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+
+        <!-- PROMOTION LIST -->
+
+        {% for promotion in promotions %}
+
+            <div class="promotion-card">
+
+                <h3>
+                    {{ promotion.title }}
+                </h3>
+
+                <p>
+                    {{ promotion.description|default:"No description provided." }}
+                </p>
+
+
+                <!-- PROMOTION DETAILS -->
+
+                <div class="details">
+
+                    <strong>Start Date:</strong>
+                    {{ promotion.start_date|date:"M. d, Y" }}
+
+                    <br>
+
+                    <strong>End Date:</strong>
+                    {{ promotion.end_date|date:"M. d, Y" }}
+
+                    <br>
+
+                    <strong>Status:</strong>
+
+                    {% if not promotion.is_active %}
+
+                        <span class="status-inactive">
+                            Deactivated
+                        </span>
+
+                    {% elif promotion.is_currently_active %}
+
+                        <span class="status-active">
+                            Active
+                        </span>
+
+                    {% else %}
+
+                        <span class="status-scheduled">
+                            Scheduled or expired
+                        </span>
+
+                    {% endif %}
+
+                    <br>
+
+                    <strong>Products:</strong>
+
+                    {% for product in promotion.products.all %}
+
+                        {{ product.name }}{% if not forloop.last %}, {% endif %}
+
+                    {% empty %}
+
+                        No products selected
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- ACTION BUTTONS -->
+
+                <div class="actions">
+
+                    <a href="{% url 'edit_promotion' promotion.pk %}">
+                        Edit Promotion
+                    </a>
+
+                    <form
+                        method="POST"
+                        action="{% url 'toggle_promotion' promotion.pk %}"
+                    >
+
+                        {% csrf_token %}
+
+                        <button type="submit">
+
+                            {% if promotion.is_active %}
+                                Deactivate
+                            {% else %}
+                                Activate
+                            {% endif %}
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <!-- EMPTY PROMOTION MESSAGE -->
+
+            <div class="empty">
+
+                <h2>No Promotions Yet</h2>
+
+                <p>
+                    You have not created any store promotions.
+                    Start by creating your first promotion.
+                </p>
+
+                <a href="{% url 'create_promotion' %}" class="btn">
+                    + Create Your First Promotion
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </main>
+
+</body>
+</html>

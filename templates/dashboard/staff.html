@@ -117,12 +117,18 @@
         }
 
         .dashboard-card {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 24px;
-            transition: 0.2s ease;
-        }
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    min-height: 260px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    transition: 0.2s ease;
+}
 
         .dashboard-card:hover {
             transform: translateY(-3px);
@@ -155,12 +161,15 @@
         }
 
         .card-link {
-            display: inline-block;
-            color: var(--primary);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 700;
-        }
+    display: inline-block;
+    margin-top: auto;
+    padding-top: 15px;
+
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+}
 
         .card-link:hover {
             color: var(--dark);
@@ -229,7 +238,7 @@
     </style>
 </head>
 
-<body>
+<body class="staff-dashboard-page">
 
     <header class="navbar">
         <div class="brand">AAROHA</div>
@@ -261,14 +270,22 @@
                 </a>
             </div>
 
-            <div class="dashboard-card">
-                <div class="card-icon">📦</div>
-                <h3>Order Management</h3>
-                <p>View and manage customer orders and their processing activities.</p>
-                <a href="{% url 'order_management' %}" class="card-link">
-                    Manage Orders →
-                </a>
-            </div>
+            
+<div class="dashboard-card">
+    <div class="card-icon">🚚</div>
+
+    <h3>Manage Orders & Assign Riders</h3>
+
+    <p>
+        Review customer orders, assign delivery riders,
+        and manage order processing and delivery status.
+    </p>
+
+    <a href="{% url 'order_management' %}" class="card-link">
+        Manage Orders & Riders →
+    </a>
+</div>
+
 
             <div class="dashboard-card">
                 <div class="card-icon">📊</div>
@@ -288,12 +305,15 @@
                 </a>
             </div>
 
-            <div class="dashboard-card">
-                <div class="card-icon">🎁</div>
-                <h3>Promotions</h3>
-                <p>Promotion management can be connected when its functionality is ready.</p>
-                <span class="coming-soon">Coming Soon</span>
-            </div>
+           <div class="dashboard-card">
+    <div class="card-icon">🎁</div>
+    <h3>Promotions</h3>
+    <p>Create and manage store promotions and organize promotional products.</p>
+
+    <a href="{% url 'promotion_list' %}" class="card-link">
+        Manage Promotions →
+    </a>
+</div>
 
         </section>
 

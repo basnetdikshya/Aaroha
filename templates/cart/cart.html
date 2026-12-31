@@ -1,8 +1,12 @@
-
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
 AAROHA | Shopping Cart
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/cart.css' %}">
 {% endblock %}
 
 {% block content %}

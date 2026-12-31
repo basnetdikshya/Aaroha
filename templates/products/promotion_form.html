@@ -1,0 +1,377 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% if promotion %}Edit Promotion{% else %}Create Promotion{% endif %} | AAROHA
+    </title>
+
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+
+    <style>
+        :root {
+            --primary: #1F5D42;
+            --dark: #174832;
+            --light: #E8F3EC;
+            --background: #FAF8F2;
+            --text: #26332D;
+            --muted: #718078;
+            --border: #DDE5DF;
+            --gold: #E6A93A;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 35px 15px;
+            background: var(--background);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+        }
+
+        .promotion-container {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 32px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .promotion-header {
+            margin-bottom: 28px;
+        }
+
+        .promotion-header h1 {
+            margin: 0 0 8px;
+            color: var(--dark);
+            font-size: 27px;
+        }
+
+        .promotion-header p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        input[type="text"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            background: white;
+            color: var(--text);
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(31,93,66,0.10);
+        }
+
+        .date-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .product-list {
+            max-height: 260px;
+            overflow-y: auto;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .product-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 5px;
+            border-bottom: 1px solid #EEF1EE;
+        }
+
+        .product-option:last-child {
+            border-bottom: none;
+        }
+
+        .product-option label {
+            margin: 0;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        .product-option input {
+            accent-color: var(--primary);
+        }
+
+        .help-text {
+            margin-top: 7px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .error-message {
+            margin-bottom: 20px;
+            padding: 13px;
+            color: #A52A2A;
+            background: #FDECEC;
+            border: 1px solid #F3CACA;
+            border-radius: 8px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--dark);
+        }
+
+        .btn-secondary {
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        @media (max-width: 600px) {
+            .promotion-container {
+                padding: 22px 17px;
+            }
+
+            .date-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="promotion-container">
+
+    <div class="promotion-header">
+        <h1>
+            {% if promotion %}
+                Edit Promotion
+            {% else %}
+                Create New Promotion
+            {% endif %}
+        </h1>
+
+        <p>
+            Create a campaign and select the products you want to feature
+            on the AAROHA Offers page.
+        </p>
+    </div>
+
+    {% if error %}
+        <div class="error-message">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="title">Promotion Title *</label>
+
+            <input
+                type="text"
+                id="title"
+                name="title"
+                placeholder="Example: AAROHA New Year Mega Sale"
+                value="{{ promotion.title|default:'' }}"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="description">Promotion Description</label>
+
+            <textarea
+                id="description"
+                name="description"
+                placeholder="Describe your promotion..."
+            >{{ promotion.description|default:'' }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="campaign_type">Campaign Category *</label>
+
+            <select id="campaign_type" name="campaign_type" required>
+
+                <option
+                    value="new_year"
+                    {% if selected_campaign_type == 'new_year' or promotion.campaign_type == 'new_year' %}selected{% endif %}
+                >
+                    New Year
+                </option>
+
+                <option
+                    value="festive"
+                    {% if selected_campaign_type == 'festive' or promotion.campaign_type == 'festive' %}selected{% endif %}
+                >
+                    Festive Deals
+                </option>
+
+                <option
+                    value="general"
+                    {% if selected_campaign_type == 'general' or promotion.campaign_type == 'general' or not promotion and not selected_campaign_type %}selected{% endif %}
+                >
+                    General Promotion
+                </option>
+
+            </select>
+
+            <p class="help-text">
+                Choose which section of the Offers page should display this campaign.
+            </p>
+        </div>
+
+        <div class="date-row">
+
+            <div class="form-group">
+                <label for="start_date">Start Date *</label>
+
+                <input
+                    type="date"
+                    id="start_date"
+                    name="start_date"
+                    value="{{ promotion.start_date|date:'Y-m-d'|default:'' }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="end_date">End Date *</label>
+
+                <input
+                    type="date"
+                    id="end_date"
+                    name="end_date"
+                    value="{{ promotion.end_date|date:'Y-m-d'|default:'' }}"
+                    required
+                >
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label>Select Products *</label>
+
+            <div class="product-list">
+
+                {% for product in products %}
+
+                    <div class="product-option">
+
+                        <input
+                            type="checkbox"
+                            id="product_{{ product.id }}"
+                            name="products"
+                            value="{{ product.id }}"
+                            {% if promotion and product in promotion.products.all %}checked{% endif %}
+                        >
+
+                        <label for="product_{{ product.id }}">
+                            {{ product.name }}
+                            — Rs. {{ product.price }}
+                        </label>
+
+                    </div>
+
+                {% empty %}
+
+                    <p>No available products found.</p>
+
+                {% endfor %}
+
+            </div>
+
+            <p class="help-text">
+                Select at least one available product for this promotion.
+            </p>
+        </div>
+
+        <div class="form-actions">
+
+            <button type="submit" class="btn btn-primary">
+                {% if promotion %}
+                    Update Promotion
+                {% else %}
+                    Create Promotion
+                {% endif %}
+            </button>
+
+            <a href="{% url 'promotion_list' %}" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

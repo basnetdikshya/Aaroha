@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 
 {% block title %}
@@ -8,203 +9,188 @@ Login | AAROHA
 
 <section class="login-section">
 
-```
-<div class="login-container">
+    <div class="login-container">
 
-    <!-- =====================================================
-         LEFT SIDE - WELCOME
-    ====================================================== -->
+        <!-- LEFT SIDE - WELCOME -->
 
-    <div class="login-welcome">
+        <div class="login-welcome">
 
-        <div class="login-brand">
-            AAROHA
-        </div>
-
-        <h1>Welcome Back!</h1>
-
-        <p>
-            Login to your AAROHA account and continue
-            your smart and convenient shopping experience.
-        </p>
-
-        <div class="login-features">
-
-            <div class="login-feature">
-                <span>✓</span>
-                <p>Shop your favorite products</p>
+            <div class="login-brand">
+                AAROHA
             </div>
 
-            <div class="login-feature">
-                <span>✓</span>
-                <p>Manage your orders easily</p>
-            </div>
-
-            <div class="login-feature">
-                <span>✓</span>
-                <p>Enjoy a simple shopping experience</p>
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- =====================================================
-         RIGHT SIDE - LOGIN FORM
-    ====================================================== -->
-
-    <div class="login-form-container">
-
-        <div class="login-form-header">
-
-            <h2>Login</h2>
+            <h1>Welcome Back!</h1>
 
             <p>
-                Enter your details to access your account.
+                Login to your AAROHA account and continue
+                your smart and convenient shopping experience.
             </p>
+
+            <div class="login-features">
+
+                <div class="login-feature">
+                    <span>✓</span>
+                    <p>Shop your favorite products</p>
+                </div>
+
+                <div class="login-feature">
+                    <span>✓</span>
+                    <p>Manage your orders easily</p>
+                </div>
+
+                <div class="login-feature">
+                    <span>✓</span>
+                    <p>Enjoy a simple shopping experience</p>
+                </div>
+
+            </div>
 
         </div>
 
+        <!-- RIGHT SIDE - LOGIN FORM -->
 
-        <!-- =================================================
-             LOGIN FORM
-        ================================================== -->
+        <div class="login-form-container">
 
-        <form method="POST" action="{% url 'login' %}">
+            <div class="login-form-header">
 
-            {% csrf_token %}
+                <h2>Login</h2>
 
+                <p>
+                    Enter your details to access your account.
+                </p>
+
+            </div>
+
+            <!-- Django Messages -->
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="login-success">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
 
             <!-- Error Message -->
 
             {% if error %}
-
                 <div class="login-error">
                     {{ error }}
                 </div>
-
             {% endif %}
 
+            <!-- LOGIN FORM -->
 
-            <!-- Username -->
+            <form method="POST" action="{% url 'login' %}">
 
-            <div class="login-input-group">
+                {% csrf_token %}
 
-                <label for="username">
-                    Username
-                </label>
+                <div class="login-input-group">
 
-                <input
-                    type="text"
-                    id="username"
-                    name="username"
-                    placeholder="Enter your username"
-                    value="{{ username|default:'' }}"
-                    autocomplete="username"
-                    required
-                >
+                    <label for="username">
+                        Username
+                    </label>
 
-            </div>
-
-
-            <!-- Password -->
-
-            <div class="login-input-group">
-
-                <label for="password">
-                    Password
-                </label>
-
-                <div class="password-wrapper">
-
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Enter your password"
-                        autocomplete="current-password"
-                        required
-                    >
-
-                    <button
-                        type="button"
-                        class="password-toggle"
-                        onclick="togglePassword()"
-                        aria-label="Show password"
-                        id="passwordToggle"
-                    >
-                        👁
-                    </button>
+                  <input
+    type="text"
+    id="username"
+    name="username"
+    placeholder="Enter your username"
+    value="{{ username|default:'' }}"
+    autocomplete="username"
+    pattern="[A-Za-z]+"
+    title="Username must contain English letters only."
+    oninput="this.value = this.value.replace(/[^A-Za-z]/g, '')"
+    required
+>
 
                 </div>
 
-            </div>
+                <div class="login-input-group">
 
+                    <label for="password">
+                        Password
+                    </label>
 
-            <!-- Remember Me / Forgot Password -->
+                    <div class="password-wrapper">
 
-            <div class="login-options">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
 
-                <label class="remember-me">
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="togglePassword()"
+                            aria-label="Show password"
+                            id="passwordToggle"
+                        >
+                            👁
+                        </button>
 
-                    <input
-                        type="checkbox"
-                        name="remember"
+                    </div>
+
+                </div>
+
+                <!-- REMEMBER ME / FORGOT PASSWORD -->
+
+                <div class="login-options">
+
+                    <label class="remember-me">
+
+                        <input
+                            type="checkbox"
+                            name="remember"
+                        >
+
+                        <span>Remember me</span>
+
+                    </label>
+
+                    <a
+                        href="{% url 'password_reset' %}"
+                        class="forgot-password"
                     >
+                        Forgot Password?
+                    </a>
 
-                    <span>
-                        Remember me
-                    </span>
+                </div>
 
-                </label>
-
-                <a
-                    href="#"
-                    class="forgot-password"
+                <button
+                    type="submit"
+                    class="login-button"
                 >
-                    Forgot Password?
+                    Login
+                </button>
+
+            </form>
+
+            <!-- REGISTER -->
+
+            <div class="register-link">
+
+                <span>
+                    Don't have an account?
+                </span>
+
+                <a href="{% url 'register' %}">
+                    Create an account
                 </a>
 
             </div>
-
-
-            <!-- Login Button -->
-
-            <button
-                type="submit"
-                class="login-button"
-            >
-                Login
-            </button>
-
-        </form>
-
-
-        <!-- Register -->
-
-        <div class="register-link">
-
-            <span>
-                Don't have an account?
-            </span>
-
-            <a href="#">
-                Create an account
-            </a>
 
         </div>
 
     </div>
 
-</div>
-```
-
 </section>
 
-<!-- =========================================================
-     PASSWORD TOGGLE
-========================================================== -->
+<!-- PASSWORD VISIBILITY TOGGLE -->
 
 <script>
 
@@ -216,11 +202,9 @@ function togglePassword() {
     const passwordToggle =
         document.getElementById("passwordToggle");
 
-
     if (passwordInput.type === "password") {
 
         passwordInput.type = "text";
-
         passwordToggle.innerHTML = "🙈";
 
         passwordToggle.setAttribute(
@@ -231,7 +215,6 @@ function togglePassword() {
     } else {
 
         passwordInput.type = "password";
-
         passwordToggle.innerHTML = "👁";
 
         passwordToggle.setAttribute(

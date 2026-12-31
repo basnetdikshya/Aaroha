@@ -29,4 +29,28 @@ urlpatterns = [
     ),
 
     path('offers/', views.offers, name='offers'),
+
+    path(
+    'promotions/',
+    views.promotion_list,
+    name='promotion_list'
+),
+
+path(
+    'promotions/create/',
+    views.create_promotion,
+    name='create_promotion'
+),
+
+path(
+    'promotions/<int:pk>/edit/',
+    views.edit_promotion,
+    name='edit_promotion'
+),
+
+path(
+    'promotions/<int:pk>/toggle/',
+    views.toggle_promotion,
+    name='toggle_promotion'
+),
 ]

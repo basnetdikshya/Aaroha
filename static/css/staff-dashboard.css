@@ -1,0 +1,306 @@
+
+/* =========================================
+   AAROHA STAFF DASHBOARD
+========================================= */
+
+:root {
+    --staff-green: #1F5D42;
+    --staff-dark: #174832;
+    --staff-light: #E8F3EC;
+    --staff-bg: #FAF8F2;
+    --staff-text: #26332D;
+    --staff-muted: #718078;
+    --staff-border: #DDE5DF;
+    --staff-white: #FFFFFF;
+}
+
+/* Page */
+
+body.staff-dashboard-page {
+    background: var(--staff-bg);
+    color: var(--staff-text);
+    font-family: Inter, Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.staff-dashboard-page * {
+    box-sizing: border-box;
+}
+
+/* Navbar */
+
+.staff-dashboard-page .navbar {
+    min-height: 72px;
+    background: var(--staff-white);
+    border-bottom: 1px solid var(--staff-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    gap: 20px;
+}
+
+.staff-dashboard-page .brand {
+    color: var(--staff-green);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.staff-dashboard-page .user-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--staff-muted);
+    font-size: 14px;
+}
+
+.staff-dashboard-page .logout {
+    background: var(--staff-light);
+    color: var(--staff-green);
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 650;
+    transition: .2s ease;
+}
+
+.staff-dashboard-page .logout:hover {
+    background: var(--staff-green);
+    color: var(--staff-white);
+}
+
+/* Main container */
+
+.staff-dashboard-page .container {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+    padding: 42px 0;
+}
+
+/* Welcome section */
+
+.staff-dashboard-page .welcome-section {
+    margin-bottom: 38px;
+    padding: 28px 30px;
+    background: var(--staff-white);
+    border: 1px solid var(--staff-border);
+    border-left: 5px solid var(--staff-green);
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(23, 72, 50, .04);
+}
+
+.staff-dashboard-page .welcome-section h1 {
+    color: var(--staff-dark);
+    font-size: clamp(25px, 3vw, 33px);
+    font-weight: 750;
+    margin-bottom: 10px;
+}
+
+.staff-dashboard-page .welcome-section p {
+    color: var(--staff-muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.staff-dashboard-page .role-badge {
+    display: inline-block;
+    margin-top: 17px;
+    background: var(--staff-light);
+    color: var(--staff-green);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .4px;
+}
+
+/* Section heading */
+
+.staff-dashboard-page .section-title {
+    color: var(--staff-dark);
+    font-size: 21px;
+    font-weight: 750;
+    margin-bottom: 20px;
+}
+
+/* Dashboard cards */
+
+.staff-dashboard-page .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.staff-dashboard-page .dashboard-card {
+    position: relative;
+    background: var(--staff-white);
+    border: 1px solid var(--staff-border);
+    border-radius: 14px;
+    padding: 25px;
+    min-width: 0;
+    box-shadow: 0 4px 15px rgba(23, 72, 50, .04);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.staff-dashboard-page .dashboard-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(23, 72, 50, .09);
+    border-color: #B8D3C0;
+}
+
+.staff-dashboard-page .card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--staff-light);
+    color: var(--staff-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.staff-dashboard-page .dashboard-card h3 {
+    color: var(--staff-dark);
+    font-size: 17px;
+    font-weight: 750;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.staff-dashboard-page .dashboard-card p {
+    color: var(--staff-muted);
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 66px;
+    margin-bottom: 18px;
+}
+
+.staff-dashboard-page .card-link {
+    display: inline-flex;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 12px;
+
+    color: var(--staff-green);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 750;
+    transition: .2s ease;
+}
+
+.staff-dashboard-page .card-link:hover {
+    color: var(--staff-dark);
+    text-decoration: underline;
+}
+
+.staff-dashboard-page .card-link:focus-visible,
+.staff-dashboard-page .logout:focus-visible {
+    outline: 2px solid var(--staff-green);
+    outline-offset: 3px;
+}
+
+/* Staff information panel */
+
+.staff-dashboard-page .info-section {
+    margin-top: 30px;
+    padding: 25px 28px;
+    background: var(--staff-light);
+    border: 1px solid var(--staff-border);
+    border-radius: 14px;
+}
+
+.staff-dashboard-page .info-section h3 {
+    color: var(--staff-dark);
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.staff-dashboard-page .info-section p {
+    color: var(--staff-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Footer */
+
+.staff-dashboard-page footer {
+    text-align: center;
+    color: var(--staff-muted);
+    font-size: 12px;
+    padding: 25px 15px;
+    margin-top: 20px;
+    border-top: 1px solid var(--staff-border);
+    background: var(--staff-white);
+}
+
+/* Tablet */
+
+@media (max-width: 950px) {
+    .staff-dashboard-page .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .staff-dashboard-page .navbar {
+        padding: 14px 5%;
+        min-height: 65px;
+        flex-wrap: wrap;
+    }
+
+    .staff-dashboard-page .brand {
+        font-size: 21px;
+    }
+
+    .staff-dashboard-page .user-info {
+        gap: 10px;
+        font-size: 12px;
+    }
+
+    .staff-dashboard-page .container {
+        width: 92%;
+        padding: 25px 0;
+    }
+
+    .staff-dashboard-page .welcome-section {
+        padding: 22px 19px;
+    }
+
+    .staff-dashboard-page .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    
+.staff-dashboard-page .dashboard-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    background: var(--staff-white);
+    border: 1px solid var(--staff-border);
+    border-radius: 14px;
+
+    padding: 25px;
+    min-width: 0;
+    min-height: 270px;
+
+    box-shadow: 0 4px 15px rgba(23, 72, 50, .04);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+
+    .staff-dashboard-page .dashboard-card p {
+        min-height: auto;
+    }
+
+    .staff-dashboard-page .info-section {
+        padding: 20px;
+    }
+}

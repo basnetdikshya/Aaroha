@@ -1,7 +1,14 @@
+
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
 AAROHA | Products
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'css/products.css' %}">
 {% endblock %}
 
 {% block content %}

@@ -1,0 +1,60 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Delivery Information | AAROHA{% endblock %}
+
+{% block content %}
+
+<section class="customer-service-page">
+    <div class="customer-service-container">
+
+        <span class="service-eyebrow">CUSTOMER SUPPORT</span>
+        <h1>Delivery Information</h1>
+
+        <p class="service-intro">
+            We want your everyday grocery shopping to be simple,
+            convenient and reliable.
+        </p>
+
+        <div class="service-card">
+            <h2>How Delivery Works</h2>
+            <p>
+                Browse your favourite products, add them to your cart
+                and complete checkout. Your order details will be
+                available through your My Orders section.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h2>Delivery Charges</h2>
+            <p>
+                Any applicable delivery charges will be displayed
+                during checkout before you confirm your order.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h2>Delivery Availability</h2>
+            <p>
+                Delivery availability depends on the service area
+                supported by AAROHA. Please check the availability
+                shown during checkout.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h2>Track Your Order</h2>
+            <p>
+                Visit your My Orders page to view your order details
+                and check its latest status.
+            </p>
+
+            <a href="{% url 'my_orders' %}" class="service-button">
+                View My Orders
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

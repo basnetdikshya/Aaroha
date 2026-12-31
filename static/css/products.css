@@ -1,0 +1,400 @@
+
+/* ==========================================
+   AAROHA - PRODUCTS PAGE
+========================================== */
+
+.products-section {
+    background: #FAF8F2;
+    min-height: 75vh;
+    padding: 55px 25px 75px;
+    box-sizing: border-box;
+}
+
+.products-section .container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Page heading */
+
+.products-section h1 {
+    color: #174832;
+    font-size: 36px;
+    font-weight: 750;
+    margin: 0 0 28px;
+    line-height: 1.3;
+}
+
+/* Product grid */
+
+.products-section .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+/* Product card */
+
+.products-section .product-card {
+    background: #FFFFFF;
+    border: 1px solid #DDE5DF;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 5px 18px rgba(31, 93, 66, 0.06);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.products-section .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(31, 93, 66, 0.12);
+}
+
+/* Product images */
+
+.products-section .product-card > img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    background: #E8F3EC;
+}
+
+.products-section .product-image-placeholder {
+    width: 100%;
+    height: 210px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #E8F3EC;
+    color: #718078;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Product information */
+
+.products-section .product-info {
+    padding: 20px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* Category */
+
+.products-section .product-category {
+    color: #7BAE8A;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+/* Product name */
+
+.products-section .product-info h3 {
+    margin: 0 0 10px;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.products-section .product-info h3 a {
+    color: #26332D;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.products-section .product-info h3 a:hover {
+    color: #1F5D42;
+}
+
+/* Description */
+
+.products-section .product-info > p {
+    color: #718078;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0 0 15px;
+}
+
+/* Product price */
+
+.products-section .product-price {
+    color: #1F5D42;
+    font-size: 19px;
+    font-weight: 750;
+    margin-bottom: 5px;
+}
+
+/* Product unit */
+
+.products-section .product-unit {
+    color: #718078;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+/* Add to cart form */
+
+.products-section .product-cart-form {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Quantity area */
+
+.products-section .product-quantity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.products-section .product-quantity label {
+    color: #718078;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.products-section .product-quantity input {
+    width: 75px;
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid #DDE5DF;
+    border-radius: 7px;
+    color: #26332D;
+    background: #FFFFFF;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.products-section .product-quantity input:focus {
+    border-color: #1F5D42;
+    box-shadow: 0 0 0 3px rgba(31, 93, 66, 0.10);
+}
+
+/* Add to cart button */
+
+.products-section .add-cart-button {
+    display: block;
+    width: 100%;
+    min-height: 42px;
+    border: none;
+    border-radius: 8px;
+    background: #1F5D42;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.25s ease,
+                transform 0.25s ease;
+}
+
+.products-section .add-cart-button:hover:not(:disabled) {
+    background: #174832;
+    transform: translateY(-2px);
+}
+
+/* Out of stock */
+
+.products-section .add-cart-button.disabled,
+.products-section .add-cart-button:disabled {
+    background: #DDE5DF;
+    color: #718078;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+/* Empty product message */
+
+.products-section .products-grid > p {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px 20px;
+    color: #718078;
+    background: #FFFFFF;
+    border: 1px solid #DDE5DF;
+    border-radius: 12px;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .products-section .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .products-section {
+        padding: 35px 15px 50px;
+    }
+
+    .products-section h1 {
+        font-size: 29px;
+        margin-bottom: 22px;
+    }
+
+    .products-section .products-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .products-section .product-card > img,
+    .products-section .product-image-placeholder {
+        height: 220px;
+    }
+
+    .products-section .product-info {
+        padding: 18px;
+    }
+
+}
+
+
+
+
+/* =================================================
+   AAROHA PRODUCTS - ADDITIONAL DESIGN ENHANCEMENTS
+================================================= */
+
+/* Slightly wider product section */
+
+.products-section .container {
+    max-width: 1250px;
+}
+
+/* Decorative heading */
+
+.products-section h1 {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 13px;
+    letter-spacing: -0.7px;
+}
+
+.products-section h1::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 65px;
+    height: 4px;
+    background: #E6A93A;
+    border-radius: 10px;
+}
+
+/* Improve product grid spacing */
+
+.products-section .products-grid {
+    column-gap: 27px;
+    row-gap: 30px;
+}
+
+/* Product image hover animation */
+
+.products-section .product-card > img {
+    transition: transform 0.45s ease;
+}
+
+.products-section .product-card:hover > img {
+    transform: scale(1.045);
+}
+
+/* Improve category label */
+
+.products-section .product-category {
+    display: inline-block;
+    align-self: flex-start;
+    background: #E8F3EC;
+    color: #1F5D42;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    letter-spacing: 0.2px;
+    margin-bottom: 12px;
+}
+
+/* Product title refinement */
+
+.products-section .product-info h3 {
+    font-size: 20px;
+    letter-spacing: -0.3px;
+}
+
+/* Product description */
+
+.products-section .product-info > p {
+    min-height: 44px;
+}
+
+/* Price enhancement */
+
+.products-section .product-price {
+    font-size: 21px;
+    letter-spacing: -0.3px;
+}
+
+/* Unit label */
+
+.products-section .product-unit {
+    display: inline-block;
+    color: #718078;
+    font-size: 12px;
+}
+
+/* Card hover refinement */
+
+.products-section .product-card:hover {
+    border-color: #B8D3C0;
+    box-shadow: 0 15px 32px rgba(31, 93, 66, 0.13);
+}
+
+/* Quantity input refinement */
+
+.products-section .product-quantity input {
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.products-section .product-quantity input:hover {
+    border-color: #7BAE8A;
+}
+
+/* Add to Cart button refinement */
+
+.products-section .add-cart-button {
+    letter-spacing: 0.2px;
+    box-shadow: 0 3px 8px rgba(31, 93, 66, 0.08);
+}
+
+.products-section .add-cart-button:hover:not(:disabled) {
+    box-shadow: 0 6px 14px rgba(31, 93, 66, 0.18);
+}
+
+/* Responsive adjustment */
+
+@media (max-width: 600px) {
+
+    .products-section .product-info > p {
+        min-height: auto;
+    }
+
+    .products-section h1::after {
+        width: 50px;
+    }
+
+}

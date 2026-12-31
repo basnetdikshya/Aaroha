@@ -4,7 +4,7 @@ from django.db import models
 class Category(models.Model):
     name = models.CharField(max_length=100)
     description = models.TextField(blank=True)
-
+    
     def __str__(self):
         return self.name
 
@@ -63,11 +63,6 @@ class Product(models.Model):
         return self.name
 
 
-discount_percentage = models.PositiveIntegerField(default=0)
-
-@property
-def discounted_price(self):
-    return self.price - (self.price * self.discount_percentage / 100)
 
 
 class StockMovement(models.Model):
@@ -109,3 +104,74 @@ class StockMovement(models.Model):
         )
 
 
+
+
+class Promotion(models.Model):
+
+    CAMPAIGN_TYPES = [
+        ('new_year', 'New Year'),
+        ('festive', 'Festive Deals'),
+        ('general', 'General Promotion'),
+    ]
+
+    title = models.CharField(
+        max_length=200
+    )
+
+    description = models.TextField(
+        blank=True
+    )
+
+    campaign_type = models.CharField(
+        max_length=20,
+        choices=CAMPAIGN_TYPES,
+        default='general'
+    )
+
+    products = models.ManyToManyField(
+        Product,
+        related_name='promotions'
+    )
+
+    start_date = models.DateField()
+
+    end_date = models.DateField()
+
+    is_active = models.BooleanField(
+        default=True
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True
+    )
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+
+        if self.end_date and self.start_date:
+            if self.end_date < self.start_date:
+                raise ValidationError(
+                    "End date cannot be earlier than start date."
+                )
+
+    @property
+    def is_currently_active(self):
+        from django.utils import timezone
+
+        today = timezone.localdate()
+
+        return (
+            self.is_active
+            and self.start_date <= today
+            and self.end_date >= today
+        )
+
+    def __str__(self):
+        return self.title

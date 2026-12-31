@@ -1,0 +1,133 @@
+
+/* ==========================================
+   AAROHA - PRIVACY POLICY PAGE
+========================================== */
+
+.privacy-policy-page {
+    background: #FAF8F2;
+    min-height: 75vh;
+    padding: 65px 25px 80px;
+    box-sizing: border-box;
+}
+
+.privacy-policy-page .customer-service-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.privacy-policy-page .service-eyebrow {
+    display: inline-block;
+    color: #2E8B57;
+    background: #E8F3EC;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.privacy-policy-page h1 {
+    color: #174832;
+    font-size: 42px;
+    font-weight: 750;
+    margin: 0 0 15px;
+    line-height: 1.2;
+}
+
+.privacy-policy-page .service-intro {
+    color: #718078;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 750px;
+    margin-bottom: 35px;
+}
+
+.privacy-policy-page .service-card {
+    background: #FFFFFF;
+    padding: 27px 30px;
+    margin-bottom: 20px;
+    border: 1px solid #DDE5DF;
+    border-left: 5px solid #1F5D42;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(31, 93, 66, 0.05);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.privacy-policy-page .service-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(31, 93, 66, 0.10);
+}
+
+.privacy-policy-page .service-card h2 {
+    color: #1F5D42;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.privacy-policy-page .service-card p {
+    color: #718078;
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.privacy-policy-page .service-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #1F5D42;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 7px;
+    transition: background 0.25s ease,
+                transform 0.25s ease;
+}
+
+.privacy-policy-page .service-button:hover {
+    background: #174832;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .privacy-policy-page {
+        padding: 40px 18px 55px;
+    }
+
+    .privacy-policy-page h1 {
+        font-size: 32px;
+    }
+
+    .privacy-policy-page .service-intro {
+        font-size: 14px;
+    }
+
+    .privacy-policy-page .service-card {
+        padding: 22px 20px;
+    }
+
+    .privacy-policy-page .service-card h2 {
+        font-size: 19px;
+    }
+}
+
+@media (max-width: 480px) {
+    .privacy-policy-page h1 {
+        font-size: 28px;
+    }
+
+    .privacy-policy-page .service-card {
+        padding: 20px 16px;
+    }
+
+    .privacy-policy-page .service-button {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+}

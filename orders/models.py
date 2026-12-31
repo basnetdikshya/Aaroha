@@ -1,6 +1,85 @@
 
 from django.db import models
 from django.contrib.auth.models import User
+from django.core.validators import (
+    MinValueValidator,
+    MaxValueValidator
+)
+from django.utils import timezone
+from decimal import Decimal
+
+
+class Coupon(models.Model):
+
+    code = models.CharField(
+        max_length=30,
+        unique=True
+    )
+
+    description = models.TextField(
+        blank=True
+    )
+
+    discount_percentage = models.DecimalField(
+        max_digits=5,
+        decimal_places=2,
+        validators=[
+            MinValueValidator(Decimal('0.01')),
+            MaxValueValidator(Decimal('100.00'))
+        ]
+    )
+
+    minimum_order_amount = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        default=Decimal('0.00'),
+        validators=[
+            MinValueValidator(Decimal('0.00'))
+        ]
+    )
+
+    start_date = models.DateField()
+
+    end_date = models.DateField()
+
+    usage_limit = models.PositiveIntegerField(
+        null=True,
+        blank=True,
+        help_text='Leave empty for unlimited usage.'
+    )
+
+    usage_count = models.PositiveIntegerField(
+        default=0
+    )
+
+    is_active = models.BooleanField(
+        default=True
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    def save(self, *args, **kwargs):
+        self.code = self.code.strip().upper()
+        super().save(*args, **kwargs)
+
+    @property
+    def is_currently_valid(self):
+
+        today = timezone.localdate()
+
+        return (
+            self.is_active
+            and self.start_date <= today <= self.end_date
+            and (
+                self.usage_limit is None
+                or self.usage_count < self.usage_limit
+            )
+        )
+
+    def __str__(self):
+        return self.code
 
 
 class Order(models.Model):
@@ -48,6 +127,30 @@ class Order(models.Model):
 
     city = models.CharField(max_length=100)
 
+    # Original amount before coupon discount
+    subtotal_amount = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        default=Decimal('0.00')
+    )
+
+    # Coupon used for this order
+    coupon = models.ForeignKey(
+        Coupon,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='orders'
+    )
+
+    # Actual coupon discount applied
+    discount_amount = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        default=Decimal('0.00')
+    )
+
+    # Final amount payable after discount
     total_amount = models.DecimalField(
         max_digits=10,
         decimal_places=2
@@ -106,7 +209,6 @@ class OrderItem(models.Model):
 
     def __str__(self):
         return f"{self.product.name} × {self.quantity}"
-
 
 
 class EsewaTransaction(models.Model):

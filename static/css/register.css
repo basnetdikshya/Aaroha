@@ -1,0 +1,398 @@
+
+/* =================================================
+   AAROHA - CREATE ACCOUNT / REGISTRATION PAGE
+================================================= */
+
+.registration-page {
+    min-height: 78vh;
+    padding: 45px 22px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FAF8F2;
+    box-sizing: border-box;
+}
+
+/* Main registration container */
+
+.registration-page .login-container {
+    width: 100%;
+    max-width: 950px;
+    min-height: 560px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.08fr;
+    background: #FFFFFF;
+    border: 1px solid #DDE5DF;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(31, 93, 66, 0.09);
+}
+
+/* =================================================
+   LEFT SIDE - WELCOME PANEL
+================================================= */
+
+.registration-page .login-welcome {
+    background: #E8F3EC;
+    padding: 55px 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.registration-page .welcome-content {
+    width: 100%;
+    max-width: 350px;
+}
+
+.registration-page .welcome-brand {
+    color: #174832;
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 0 0 20px;
+}
+
+.registration-page .login-welcome h2 {
+    color: #174832;
+    font-size: 25px;
+    font-weight: 750;
+    line-height: 1.3;
+    margin: 0 0 12px;
+}
+
+.registration-page .login-welcome > .welcome-content > p {
+    color: #718078;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0 0 25px;
+}
+
+/* Welcome benefits */
+
+.registration-page .welcome-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.registration-page .benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.registration-page .benefit-item > span {
+    flex-shrink: 0;
+    width: 23px;
+    height: 23px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1F5D42;
+    color: #FFFFFF;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.registration-page .benefit-item p {
+    color: #52675B;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 1px 0 0;
+}
+
+/* =================================================
+   RIGHT SIDE - REGISTRATION FORM
+================================================= */
+
+.registration-page .login-form-container {
+    background: #FFFFFF;
+    padding: 42px 42px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.registration-page .login-form-header {
+    margin-bottom: 23px;
+}
+
+.registration-page .login-form-header h2 {
+    color: #26332D;
+    font-size: 27px;
+    font-weight: 750;
+    margin: 0 0 8px;
+}
+
+.registration-page .login-form-header p {
+    color: #718078;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* =================================================
+   FORM FIELDS
+================================================= */
+
+.registration-page .registration-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.registration-page .registration-form .form-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 0;
+}
+
+.registration-page .registration-form .form-group > label {
+    display: block;
+    color: #26332D;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.registration-page .registration-form .form-group > input,
+.registration-page .password-wrapper > input {
+    width: 100%;
+    height: 43px;
+    padding: 0 13px;
+    border: 1px solid #DDE5DF;
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: #26332D;
+    font-family: inherit;
+    font-size: 13px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.registration-page .registration-form input::placeholder {
+    color: #A0AAA3;
+    font-size: 12px;
+}
+
+.registration-page .registration-form .form-group > input:focus,
+.registration-page .password-wrapper > input:focus {
+    border-color: #1F5D42;
+    box-shadow: 0 0 0 3px rgba(31, 93, 66, 0.10);
+}
+
+/* Password wrapper */
+
+.registration-page .password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.registration-page .password-wrapper > input {
+    padding-right: 48px;
+}
+
+/* Password visibility button */
+
+.registration-page .password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 27px;
+    height: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #718078;
+    cursor: pointer;
+}
+
+.registration-page .password-toggle:hover {
+    color: #1F5D42;
+}
+
+.registration-page .password-toggle svg {
+    width: 19px;
+    height: 19px;
+}
+
+/* Password hint */
+
+.registration-page .form-hint {
+    color: #718078;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 1px;
+}
+
+/* =================================================
+   TERMS AND CONDITIONS
+================================================= */
+
+.registration-page .register-terms {
+    margin-top: 2px;
+}
+
+.registration-page .register-terms label {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: #52675B;
+    font-size: 12px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.registration-page .register-terms input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 2px 0 0;
+    flex-shrink: 0;
+    accent-color: #1F5D42;
+    cursor: pointer;
+}
+
+/* =================================================
+   CREATE ACCOUNT BUTTON
+================================================= */
+
+.registration-page .login-button {
+    width: 100%;
+    min-height: 45px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #1F5D42;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.25s ease,
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.registration-page .login-button:hover {
+    background: #174832;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(31, 93, 66, 0.18);
+}
+
+/* =================================================
+   LOGIN LINK
+================================================= */
+
+.registration-page .register-login-link {
+    margin-top: 17px;
+    color: #718078;
+    font-size: 12px;
+    text-align: center;
+}
+
+.registration-page .register-login-link a {
+    color: #1F5D42;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.registration-page .register-login-link a:hover {
+    color: #174832;
+    text-decoration: underline;
+}
+
+/* =================================================
+   SUCCESS AND ERROR MESSAGES
+================================================= */
+
+.registration-page .login-error,
+.registration-page .login-success {
+    padding: 11px 14px;
+    margin-bottom: 15px;
+    border-radius: 7px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.registration-page .login-error {
+    background: #FCEAEA;
+    color: #B43C3C;
+    border: 1px solid #F1CCCC;
+}
+
+.registration-page .login-success {
+    background: #E8F3EC;
+    color: #1F5D42;
+    border: 1px solid #C9E2D1;
+}
+
+/* =================================================
+   RESPONSIVE DESIGN
+================================================= */
+
+@media (max-width: 850px) {
+
+    .registration-page .login-container {
+        max-width: 650px;
+        grid-template-columns: 1fr;
+    }
+
+    .registration-page .login-welcome {
+        padding: 35px 35px;
+    }
+
+    .registration-page .welcome-brand {
+        font-size: 32px;
+    }
+
+    .registration-page .login-form-container {
+        padding: 35px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .registration-page {
+        padding: 25px 13px 40px;
+    }
+
+    .registration-page .login-container {
+        border-radius: 12px;
+    }
+
+    .registration-page .login-welcome {
+        padding: 30px 23px;
+    }
+
+    .registration-page .welcome-brand {
+        font-size: 29px;
+    }
+
+    .registration-page .login-welcome h2 {
+        font-size: 22px;
+    }
+
+    .registration-page .login-form-container {
+        padding: 28px 20px;
+    }
+
+    .registration-page .login-form-header h2 {
+        font-size: 24px;
+    }
+
+}

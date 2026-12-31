@@ -1,0 +1,153 @@
+
+/* ==========================================
+   AAROHA - TERMS & CONDITIONS PAGE
+========================================== */
+
+.terms-conditions-page {
+    background: #FAF8F2;
+    min-height: 75vh;
+    padding: 65px 25px 80px;
+    box-sizing: border-box;
+}
+
+.terms-conditions-page .customer-service-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Eyebrow */
+
+.terms-conditions-page .service-eyebrow {
+    display: inline-block;
+    color: #2E8B57;
+    background: #E8F3EC;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+/* Main heading */
+
+.terms-conditions-page h1 {
+    color: #174832;
+    font-size: 42px;
+    font-weight: 750;
+    margin: 0 0 15px;
+    line-height: 1.2;
+}
+
+/* Introduction */
+
+.terms-conditions-page .service-intro {
+    color: #718078;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 750px;
+    margin-bottom: 35px;
+}
+
+/* Content cards */
+
+.terms-conditions-page .service-card {
+    background: #FFFFFF;
+    padding: 27px 30px;
+    margin-bottom: 20px;
+    border: 1px solid #DDE5DF;
+    border-left: 5px solid #1F5D42;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(31, 93, 66, 0.05);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.terms-conditions-page .service-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(31, 93, 66, 0.10);
+}
+
+/* Card headings */
+
+.terms-conditions-page .service-card h2 {
+    color: #1F5D42;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+/* Card paragraphs */
+
+.terms-conditions-page .service-card p {
+    color: #718078;
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+/* Contact button */
+
+.terms-conditions-page .service-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #1F5D42;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 7px;
+    transition: background 0.25s ease,
+                transform 0.25s ease;
+}
+
+.terms-conditions-page .service-button:hover {
+    background: #174832;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+/* Tablet responsive */
+
+@media (max-width: 768px) {
+
+    .terms-conditions-page {
+        padding: 40px 18px 55px;
+    }
+
+    .terms-conditions-page h1 {
+        font-size: 32px;
+    }
+
+    .terms-conditions-page .service-intro {
+        font-size: 14px;
+    }
+
+    .terms-conditions-page .service-card {
+        padding: 22px 20px;
+    }
+
+    .terms-conditions-page .service-card h2 {
+        font-size: 19px;
+    }
+}
+
+/* Mobile responsive */
+
+@media (max-width: 480px) {
+
+    .terms-conditions-page h1 {
+        font-size: 28px;
+    }
+
+    .terms-conditions-page .service-card {
+        padding: 20px 16px;
+    }
+
+    .terms-conditions-page .service-button {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+}

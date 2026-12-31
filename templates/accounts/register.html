@@ -1,0 +1,259 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Create Account | AAROHA{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/register.css' %}">
+{% endblock %}
+
+{% block content %}
+
+
+<section class="login-section registration-page">
+    <div class="login-container">
+
+        <!-- LEFT SIDE: WELCOME SECTION -->
+        <div class="login-welcome">
+            <div class="welcome-content">
+
+                <h1 class="welcome-brand">AAROHA</h1>
+
+                <h2>Create Your Account</h2>
+
+                <p>
+                    Join AAROHA and enjoy a smarter, easier,
+                    and more convenient grocery shopping experience.
+                </p>
+
+                <div class="welcome-benefits">
+                    <div class="benefit-item">
+                        <span>✓</span>
+                        <p>Shop your everyday essentials easily</p>
+                    </div>
+
+                    <div class="benefit-item">
+                        <span>✓</span>
+                        <p>Discover exciting offers and discounts</p>
+                    </div>
+
+                    <div class="benefit-item">
+                        <span>✓</span>
+                        <p>Manage your orders in one place</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- RIGHT SIDE: REGISTRATION FORM -->
+        <div class="login-form-container">
+
+            <div class="login-form-header">
+                <h2>Create Account</h2>
+                <p>Enter your details to get started with AAROHA.</p>
+            </div>
+
+
+            <!-- ERROR MESSAGE -->
+            {% if error %}
+                <div class="login-error">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+
+            <!-- DJANGO MESSAGES -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="login-success">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+
+          <form method="POST"
+      action="{% url 'register' %}"
+      class="registration-form">
+                {% csrf_token %}
+
+                <!-- FIRST NAME -->
+                <div class="form-group">
+                    <label for="first_name">First Name</label>
+
+                    <input
+                        type="text"
+                        id="first_name"
+                        name="first_name"
+                        placeholder="Enter your first name"
+                        value="{{ request.POST.first_name|default:'' }}"
+                        autocomplete="given-name"
+                        required
+                    >
+                </div>
+
+
+                <!-- LAST NAME -->
+                <div class="form-group">
+                    <label for="last_name">Last Name</label>
+
+                    <input
+                        type="text"
+                        id="last_name"
+                        name="last_name"
+                        placeholder="Enter your last name"
+                        value="{{ request.POST.last_name|default:'' }}"
+                        autocomplete="family-name"
+                    >
+                </div>
+
+
+                <!-- USERNAME -->
+                <div class="form-group">
+                    <label for="username">Username</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Choose a username"
+                        value="{{ request.POST.username|default:'' }}"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+
+                <!-- EMAIL -->
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        value="{{ request.POST.email|default:'' }}"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+
+                <!-- PASSWORD -->
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="toggleFieldPassword('password', this)"
+                            aria-label="Show password"
+                        >
+                            <svg viewBox="0 0 24 24" width="20" height="20"
+                                 fill="none" stroke="currentColor"
+                                 stroke-width="1.8">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <small class="form-hint">
+                        Password must contain at least 8 characters.
+                    </small>
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            name="confirm_password"
+                            placeholder="Re-enter your password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="toggleFieldPassword('confirm_password', this)"
+                            aria-label="Show password"
+                        >
+                            <svg viewBox="0 0 24 24" width="20" height="20"
+                                 fill="none" stroke="currentColor"
+                                 stroke-width="1.8">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+
+                <!-- TERMS -->
+                <div class="register-terms">
+                    <label>
+                        <input type="checkbox" name="terms" required>
+                        <span>
+                            I agree to the terms and conditions of AAROHA.
+                        </span>
+                    </label>
+                </div>
+
+
+                <!-- SUBMIT BUTTON -->
+                <button type="submit" class="login-button">
+                    Create Account
+                </button>
+
+            </form>
+
+
+            <!-- LOGIN LINK -->
+            <div class="register-login-link">
+                Already have an account?
+                <a href="{% url 'login' %}">Sign In</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- PASSWORD VISIBILITY -->
+<script>
+function toggleFieldPassword(fieldId, button) {
+
+    const passwordField = document.getElementById(fieldId);
+
+    if (passwordField.type === "password") {
+        passwordField.type = "text";
+        button.setAttribute("aria-label", "Hide password");
+    } else {
+        passwordField.type = "password";
+        button.setAttribute("aria-label", "Show password");
+    }
+}
+</script>
+
+{% endblock %}

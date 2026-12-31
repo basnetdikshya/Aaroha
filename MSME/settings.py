@@ -132,11 +132,10 @@ STATICFILES_DIRS = [
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
-
 MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
+    }
 }
 
 MEDIA_URL = '/media/'
@@ -153,3 +152,8 @@ ESEWA_STATUS_URL = config('ESEWA_STATUS_URL')
 
 # Allow AAROHA pages to display inside same-origin iframes
 X_FRAME_OPTIONS = 'SAMEORIGIN'
+
+
+
+
+DEFAULT_FROM_EMAIL = 'AAROHA <noreply@aaroha.local>'

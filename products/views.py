@@ -1,11 +1,14 @@
 from itertools import product
 
 from django.shortcuts import render,get_object_or_404,redirect
-from .models import Product,StockMovement,Category
+from .models import Product,StockMovement,Category,Promotion
 from django.contrib.auth.decorators import login_required
 from accounts.models import UserProfile
-
-
+from django.contrib import messages
+from django.core.exceptions import ValidationError
+from django.utils.dateparse import parse_date
+from functools import wraps
+from django.utils import timezone
 
 
 
@@ -178,11 +181,18 @@ def update_stock(request, pk):
     )
 
 def offers(request):
+
+    today = timezone.localdate()
+
+    # Existing discounted products — keep this functionality
     products = Product.objects.filter(
         is_available=True,
         stock__gt=0,
         discount_percentage__gt=0
-    ).select_related('category').order_by('-discount_percentage', 'name')
+    ).select_related('category').order_by(
+        '-discount_percentage',
+        'name'
+    )
 
     category_id = request.GET.get('category')
 
@@ -191,6 +201,22 @@ def offers(request):
 
     categories = Category.objects.all().order_by('name')
 
+    # Currently active New Year campaigns
+    new_year_promotions = Promotion.objects.filter(
+        is_active=True,
+        campaign_type='new_year',
+        start_date__lte=today,
+        end_date__gte=today
+    ).prefetch_related('products')
+
+    # Currently active Festive campaigns
+    festive_promotions = Promotion.objects.filter(
+        is_active=True,
+        campaign_type='festive',
+        start_date__lte=today,
+        end_date__gte=today
+    ).prefetch_related('products')
+
     return render(
         request,
         'pages/offers.html',
@@ -198,5 +224,281 @@ def offers(request):
             'products': products,
             'categories': categories,
             'selected_category': category_id,
+            'new_year_promotions': new_year_promotions,
+            'festive_promotions': festive_promotions,
         }
     )
+
+# =========================================================
+# PROMOTION MANAGEMENT
+# =========================================================
+
+def staff_owner_required(view_func):
+
+    @wraps(view_func)
+    @login_required
+    def wrapper(request, *args, **kwargs):
+
+        if request.user.is_superuser:
+            return view_func(request, *args, **kwargs)
+
+        try:
+            profile = UserProfile.objects.get(user=request.user)
+        except UserProfile.DoesNotExist:
+            return redirect('login')
+
+        if profile.role not in ['owner', 'staff']:
+            return redirect('login')
+
+        return view_func(request, *args, **kwargs)
+
+    return wrapper
+
+
+# PROMOTION LIST
+@staff_owner_required
+def promotion_list(request):
+
+    promotions = Promotion.objects.prefetch_related(
+        'products'
+    ).all()
+
+    return render(
+        request,
+        'products/promotion_list.html',
+        {
+            'promotions': promotions,
+        }
+    )
+
+
+# CREATE PROMOTION
+
+# CREATE PROMOTION
+@staff_owner_required
+def create_promotion(request):
+
+    products = Product.objects.filter(
+        is_available=True
+    ).order_by('name')
+
+    if request.method == 'POST':
+
+        title = request.POST.get('title', '').strip()
+        description = request.POST.get('description', '').strip()
+
+        campaign_type = request.POST.get(
+            'campaign_type',
+            'general'
+        )
+
+        start_date = parse_date(
+            request.POST.get('start_date', '')
+        )
+
+        end_date = parse_date(
+            request.POST.get('end_date', '')
+        )
+
+        product_ids = request.POST.getlist('products')
+
+        selected_products = Product.objects.filter(
+            pk__in=product_ids,
+            is_available=True
+        )
+
+        error = None
+
+        if not title:
+            error = 'Please enter a promotion title.'
+
+        elif campaign_type not in dict(Promotion.CAMPAIGN_TYPES):
+            error = 'Please select a valid campaign type.'
+
+        elif not start_date or not end_date:
+            error = 'Please enter valid start and end dates.'
+
+        elif end_date < start_date:
+            error = 'End date cannot be earlier than start date.'
+
+        elif not selected_products.exists():
+            error = 'Please select at least one product.'
+
+        if error:
+            return render(
+                request,
+                'products/promotion_form.html',
+                {
+                    'products': products,
+                    'error': error,
+                    'selected_campaign_type': campaign_type,
+                }
+            )
+
+        promotion = Promotion(
+            title=title,
+            description=description,
+            campaign_type=campaign_type,
+            start_date=start_date,
+            end_date=end_date,
+            is_active=True,
+        )
+
+        try:
+            promotion.full_clean()
+            promotion.save()
+            promotion.products.set(selected_products)
+
+        except ValidationError as e:
+            return render(
+                request,
+                'products/promotion_form.html',
+                {
+                    'products': products,
+                    'error': e.messages,
+                    'selected_campaign_type': campaign_type,
+                }
+            )
+
+        messages.success(
+            request,
+            'Promotion created successfully.'
+        )
+
+        return redirect('promotion_list')
+
+    return render(
+        request,
+        'products/promotion_form.html',
+        {
+            'products': products,
+        }
+    )
+
+# EDIT PROMOTION
+
+# EDIT PROMOTION
+@staff_owner_required
+def edit_promotion(request, pk):
+
+    promotion = get_object_or_404(
+        Promotion,
+        pk=pk
+    )
+
+    products = Product.objects.filter(
+        is_available=True
+    ).order_by('name')
+
+    if request.method == 'POST':
+
+        title = request.POST.get('title', '').strip()
+        description = request.POST.get('description', '').strip()
+
+        campaign_type = request.POST.get(
+            'campaign_type',
+            'general'
+        )
+
+        start_date = parse_date(
+            request.POST.get('start_date', '')
+        )
+
+        end_date = parse_date(
+            request.POST.get('end_date', '')
+        )
+
+        product_ids = request.POST.getlist('products')
+
+        selected_products = Product.objects.filter(
+            pk__in=product_ids,
+            is_available=True
+        )
+
+        error = None
+
+        if not title:
+            error = 'Please enter a promotion title.'
+
+        elif campaign_type not in dict(Promotion.CAMPAIGN_TYPES):
+            error = 'Please select a valid campaign type.'
+
+        elif not start_date or not end_date:
+            error = 'Please enter valid start and end dates.'
+
+        elif end_date < start_date:
+            error = 'End date cannot be earlier than start date.'
+
+        elif not selected_products.exists():
+            error = 'Please select at least one product.'
+
+        if error:
+            return render(
+                request,
+                'products/promotion_form.html',
+                {
+                    'promotion': promotion,
+                    'products': products,
+                    'error': error,
+                    'selected_campaign_type': campaign_type,
+                }
+            )
+
+        promotion.title = title
+        promotion.description = description
+        promotion.campaign_type = campaign_type
+        promotion.start_date = start_date
+        promotion.end_date = end_date
+
+        try:
+            promotion.full_clean()
+            promotion.save()
+            promotion.products.set(selected_products)
+
+        except ValidationError as e:
+            return render(
+                request,
+                'products/promotion_form.html',
+                {
+                    'promotion': promotion,
+                    'products': products,
+                    'error': e.messages,
+                    'selected_campaign_type': campaign_type,
+                }
+            )
+
+        messages.success(
+            request,
+            'Promotion updated successfully.'
+        )
+
+        return redirect('promotion_list')
+
+    return render(
+        request,
+        'products/promotion_form.html',
+        {
+            'promotion': promotion,
+            'products': products,
+        }
+    )
+
+
+
+# ACTIVATE / DEACTIVATE PROMOTION
+@staff_owner_required
+def toggle_promotion(request, pk):
+
+    promotion = get_object_or_404(Promotion, pk=pk)
+
+    if request.method == 'POST':
+
+        promotion.is_active = not promotion.is_active
+        promotion.save(update_fields=['is_active', 'updated_at'])
+
+        messages.success(
+            request,
+            'Promotion status updated successfully.'
+        )
+
+    return redirect('promotion_list')

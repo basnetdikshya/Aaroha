@@ -1,6 +1,6 @@
 
 {% extends 'base.html' %}
-
+{% load static %}
 {% block title %}Owner Dashboard | AAROHA{% endblock %}
 
 {% block content %}
@@ -808,12 +808,15 @@
                 </a>
 
                 <a class="owner-action" href="{% url 'order_management' %}">
-                    <span class="owner-action-icon">🛍</span>
-                    <span class="owner-action-text">
-                        <strong>Orders</strong>
-                        <small>Review and manage customer orders</small>
-                    </span>
-                </a>
+    <span class="owner-action-icon">🚚</span>
+    <span class="owner-action-text">
+        <strong>Manage Orders & Assign Riders</strong>
+        <small>
+            Review customer orders, assign delivery riders
+            and manage order status.
+        </small>
+    </span>
+</a>
 
                 <a class="owner-action" href="{% url 'purchase_list' %}">
                     <span class="owner-action-icon">📦</span>

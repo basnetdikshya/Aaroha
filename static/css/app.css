@@ -7344,3 +7344,957 @@ color: #FFFFFF;
         height: 220px;
     }
 }
+
+
+
+
+/* Login success message */
+
+.login-success {
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    background: #E8F3EC;
+    color: #1F5D42;
+    border: 1px solid #BBD7C2;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   AAROHA REGISTRATION PAGE
+========================================= */
+
+.login-form-container {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.login-form-container .form-group {
+    margin-bottom: 16px;
+}
+
+.login-form-container .form-group input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    padding-right: 48px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #718078;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.password-toggle:hover {
+    color: #1F5D42;
+}
+
+.form-hint {
+    display: block;
+    margin-top: 6px;
+    color: #718078;
+    font-size: 12px;
+}
+
+.register-terms {
+    margin: 18px 0;
+}
+
+.register-terms label {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: #718078;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.register-terms input {
+    margin-top: 3px;
+    accent-color: #1F5D42;
+}
+
+.register-login-link {
+    margin-top: 22px;
+    text-align: center;
+    color: #718078;
+    font-size: 14px;
+}
+
+.register-login-link a {
+    color: #1F5D42;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-login-link a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .login-form-container {
+        max-height: none;
+        overflow-y: visible;
+    }
+}
+
+
+
+/* =====================================================
+   AAROHA - PROFESSIONAL REGISTRATION FORM
+===================================================== */
+
+/* Registration form layout */
+.login-form-container {
+    padding: 42px 44px;
+    box-sizing: border-box;
+}
+
+.login-form-header {
+    margin-bottom: 28px;
+}
+
+.login-form-header h2 {
+    color: #26332D;
+    font-size: 29px;
+    font-weight: 700;
+    margin-bottom: 9px;
+    letter-spacing: -0.5px;
+}
+
+.login-form-header p {
+    color: #718078;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Form spacing */
+.login-form-container form {
+    width: 100%;
+}
+
+.login-form-container .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 19px;
+}
+
+/* Labels */
+.login-form-container .form-group label {
+    display: block;
+    color: #26332D;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Input fields */
+.login-form-container .form-group input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    box-sizing: border-box;
+
+    background: #FFFFFF;
+    border: 1px solid #DDE5DF;
+    border-radius: 8px;
+
+    color: #26332D;
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+/* Placeholder */
+.login-form-container .form-group input::placeholder {
+    color: #A0AAA3;
+    font-size: 12px;
+}
+
+/* Input hover */
+.login-form-container .form-group input:hover {
+    border-color: #A9C7B2;
+}
+
+/* Input focus */
+.login-form-container .form-group input:focus {
+    border-color: #1F5D42;
+    background: #FCFEFC;
+    box-shadow: 0 0 0 3px rgba(31, 93, 66, 0.10);
+}
+
+/* Password input wrapper */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 46px !important;
+}
+
+/* Password visibility button */
+.password-toggle {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 25px;
+    height: 25px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    background: transparent;
+    color: #718078;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    color: #1F5D42;
+}
+
+/* Password hint */
+.form-hint {
+    display: block;
+    margin-top: 2px;
+    color: #87938B;
+    font-size: 11px;
+}
+
+/* Terms and conditions */
+.register-terms {
+    margin: 20px 0;
+}
+
+.register-terms label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    color: #718078;
+    font-size: 12px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.register-terms input {
+    width: 16px;
+    height: 16px;
+    margin: 2px 0 0;
+    flex-shrink: 0;
+    accent-color: #1F5D42;
+    cursor: pointer;
+}
+
+/* Create account button */
+.login-form-container .login-button {
+    width: 100%;
+    min-height: 48px;
+    border: none;
+    border-radius: 8px;
+
+    background: #1F5D42;
+    color: #FFFFFF;
+
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.login-form-container .login-button:hover {
+    background: #174832;
+    box-shadow: 0 5px 14px rgba(31, 93, 66, 0.18);
+    transform: translateY(-1px);
+}
+
+/* Sign in section */
+.register-login-link {
+    margin-top: 23px;
+    text-align: center;
+    color: #718078;
+    font-size: 13px;
+}
+
+.register-login-link a {
+    color: #1F5D42;
+    font-weight: 700;
+    text-decoration: none;
+    margin-left: 3px;
+}
+
+.register-login-link a:hover {
+    color: #174832;
+    text-decoration: underline;
+}
+
+/* Error and success messages */
+.login-form-container .login-error,
+.login-form-container .login-success {
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Responsive registration form */
+@media (max-width: 768px) {
+
+    .login-form-container {
+        padding: 30px 24px;
+    }
+
+    .login-form-header h2 {
+        font-size: 25px;
+    }
+
+    .login-form-container .form-group {
+        margin-bottom: 17px;
+    }
+
+    .login-form-container .form-group input {
+        height: 45px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .login-form-container {
+        padding: 25px 19px;
+    }
+
+    .login-form-header h2 {
+        font-size: 23px;
+    }
+
+    .register-login-link {
+        font-size: 12px;
+    }
+}
+
+
+
+/* =====================================================
+   AAROHA REGISTRATION FORM - ALIGNMENT CORRECTION
+===================================================== */
+
+/* Right form panel */
+.login-section .login-form-container {
+    padding: 42px 44px;
+    box-sizing: border-box;
+}
+
+/* Form should use full available width */
+.login-section .login-form-container form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 0;
+}
+
+/* Each form field */
+.login-section .login-form-container form .form-group {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100%;
+    gap: 8px;
+    margin: 0 0 19px !important;
+}
+
+/* Field labels */
+.login-section .login-form-container form .form-group > label {
+    display: block;
+    width: 100%;
+    margin: 0;
+    color: #26332D;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Input fields */
+.login-section .login-form-container form .form-group > input,
+.login-section .login-form-container form .password-wrapper > input {
+    display: block;
+    width: 100% !important;
+    height: 46px;
+    padding: 0 14px;
+    box-sizing: border-box;
+
+    border: 1px solid #DDE5DF;
+    border-radius: 8px;
+    background: #FFFFFF;
+
+    color: #26332D;
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* Placeholder */
+.login-section .login-form-container input::placeholder {
+    color: #A0AAA3;
+}
+
+/* Hover */
+.login-section .login-form-container input:hover {
+    border-color: #A9C7B2;
+}
+
+/* Focus */
+.login-section .login-form-container input:focus {
+    border-color: #1F5D42;
+    box-shadow: 0 0 0 3px rgba(31, 93, 66, 0.10);
+}
+
+/* Password wrapper */
+.login-section .login-form-container .password-wrapper {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+/* Password visibility button */
+.login-section .login-form-container .password-toggle {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Password hint */
+.login-section .login-form-container .form-hint {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: #718078;
+}
+
+/* Terms */
+.login-section .login-form-container .register-terms {
+    margin: 2px 0 20px;
+}
+
+.login-section .login-form-container .register-terms label {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.login-section .login-form-container .register-terms input {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    accent-color: #1F5D42;
+}
+
+/* Submit button */
+.login-section .login-form-container .login-button {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 2px;
+    border-radius: 8px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .login-section .login-form-container {
+        padding: 30px 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-section .login-form-container {
+        padding: 25px 19px;
+    }
+}
+
+
+
+
+/* =====================================================
+   AAROHA REGISTRATION FORM
+   Clean | Modern | Responsive
+===================================================== */
+
+/* Main registration form */
+.login-section .login-form-container form.registration-form {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 0 !important;
+}
+
+/* Individual form groups */
+.login-section .login-form-container form.registration-form > .form-group {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 0 17px !important;
+    gap: 7px !important;
+}
+
+/* Field labels */
+.login-section .login-form-container form.registration-form .form-group > label {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    color: #26332D !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+/* Text, email and password inputs */
+.login-section .login-form-container form.registration-form .form-group > input,
+.login-section .login-form-container form.registration-form .password-wrapper input {
+    display: block !important;
+    width: 100% !important;
+    height: 46px !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 0 14px !important;
+    border: 1px solid #DDE5DF !important;
+    border-radius: 8px !important;
+    background: #FFFFFF !important;
+    color: #26332D !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+/* Placeholder */
+.login-section .login-form-container form.registration-form input::placeholder {
+    color: #A0AAA3 !important;
+    opacity: 1;
+}
+
+/* Password wrapper */
+.login-section .login-form-container form.registration-form .password-wrapper {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* Password input spacing */
+.login-section .login-form-container form.registration-form .password-wrapper input {
+    padding-right: 46px !important;
+}
+
+/* Input focus */
+.login-section .login-form-container form.registration-form input:focus {
+    outline: none !important;
+    border-color: #1F5D42 !important;
+    box-shadow: 0 0 0 3px rgba(31, 93, 66, 0.10) !important;
+}
+
+/* Password visibility button */
+.login-section .login-form-container form.registration-form .password-toggle {
+    position: absolute !important;
+    top: 50% !important;
+    right: 10px !important;
+    transform: translateY(-50%) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 30px !important;
+    height: 30px !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    color: #718078 !important;
+    cursor: pointer !important;
+    border-radius: 5px !important;
+    transition: color 0.2s ease, background 0.2s ease !important;
+}
+
+.login-section .login-form-container form.registration-form .password-toggle:hover {
+    color: #1F5D42 !important;
+    background: #E8F3EC !important;
+}
+
+.login-section .login-form-container form.registration-form .password-toggle svg {
+    display: block;
+}
+
+/* Password hint */
+.login-section .login-form-container form.registration-form .form-hint {
+    display: block !important;
+    margin-top: 1px !important;
+    color: #718078 !important;
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+}
+
+/* Terms and conditions */
+.login-section .login-form-container form.registration-form .register-terms {
+    display: block !important;
+    width: 100% !important;
+    margin: 1px 0 20px !important;
+}
+
+.login-section .login-form-container form.registration-form .register-terms label {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 9px !important;
+    color: #526158 !important;
+    font-size: 12px !important;
+    line-height: 1.6 !important;
+    cursor: pointer;
+}
+
+.login-section .login-form-container form.registration-form .register-terms input {
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    margin: 2px 0 0 !important;
+    accent-color: #1F5D42 !important;
+    cursor: pointer;
+}
+
+/* Submit button */
+.login-section .login-form-container form.registration-form > .login-button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 48px !important;
+    margin: 0 !important;
+    padding: 12px 18px !important;
+    border: none !important;
+    border-radius: 8px !important;
+    background: #1F5D42 !important;
+    color: #FFFFFF !important;
+    font-family: inherit !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: background 0.2s ease, transform 0.2s ease !important;
+}
+
+.login-section .login-form-container form.registration-form > .login-button:hover {
+    background: #174832 !important;
+    transform: translateY(-1px);
+}
+
+/* Login link */
+.login-section .login-form-container .register-login-link {
+    margin-top: 20px !important;
+    text-align: center !important;
+    color: #718078 !important;
+    font-size: 13px !important;
+}
+
+.login-section .login-form-container .register-login-link a {
+    color: #1F5D42 !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+
+.login-section .login-form-container .register-login-link a:hover {
+    color: #174832 !important;
+    text-decoration: underline !important;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .login-section .login-form-container {
+        padding: 30px 24px !important;
+    }
+
+    .login-section .login-form-container form.registration-form > .form-group {
+        margin-bottom: 16px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-section .login-form-container {
+        padding: 25px 19px !important;
+    }
+
+    .login-section .login-form-container form.registration-form input {
+        font-size: 13px !important;
+    }
+
+    .login-section .login-form-container .login-form-header h2 {
+        font-size: 23px;
+    }
+}
+
+
+
+
+
+/* =====================================================
+   AAROHA CUSTOMER SERVICE PAGES
+===================================================== */
+
+.customer-service-page {
+    background: #FAF8F2;
+    padding: 65px 20px 85px;
+    min-height: 65vh;
+}
+
+.customer-service-container {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.service-eyebrow {
+    display: inline-block;
+    color: #1F5D42;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.customer-service-container h1 {
+    color: #174832;
+    font-size: 36px;
+    font-weight: 700;
+    margin: 0 0 15px;
+}
+
+.service-intro {
+    color: #718078;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.service-card {
+    background: #FFFFFF;
+    border: 1px solid #DDE5DF;
+    border-radius: 12px;
+    padding: 25px 28px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 12px rgba(31, 93, 66, 0.04);
+}
+
+.service-card h2 {
+    color: #1F5D42;
+    font-size: 19px;
+    margin: 0 0 12px;
+}
+
+.service-card p {
+    color: #718078;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.service-button {
+    display: inline-block;
+    background: #1F5D42;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 20px;
+    transition: background 0.2s ease;
+}
+
+.service-button:hover {
+    background: #174832;
+}
+
+@media (max-width: 600px) {
+    .customer-service-page {
+        padding: 42px 16px 55px;
+    }
+
+    .customer-service-container h1 {
+        font-size: 28px;
+    }
+
+    .service-card {
+        padding: 21px 18px;
+    }
+}
+
+
+
+/* =========================================
+   AAROHA LOGO - NAVBAR AND FOOTER
+========================================= */
+
+/* NAVBAR FULL WIDTH */
+
+.site-header,
+.site-header .navbar {
+    width: 100%;
+    max-width: 100%;
+}
+
+.site-header .navbar .navbar-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    max-width: 100%;
+    height: 72px;
+
+    margin: 0;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+/* LOGO AT FAR LEFT */
+
+.site-header .navbar .brand-logo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    flex: 0 0 140px;
+    width: 140px;
+    margin: 0 25px 0 0;
+
+    text-decoration: none;
+}
+
+.site-header .navbar .brand-logo .logo {
+    display: block;
+    width: 120px;
+    height: 60px;
+    object-fit: contain;
+}
+
+/* NAVIGATION TO THE RIGHT */
+
+.site-header .navbar .navbar-menu {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 24px;
+}
+
+.site-header .navbar .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* FOOTER LOGO */
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.footer-logo-image {
+    display: block;
+    width: 145px;
+    height: 65px;
+    object-fit: contain;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    .site-header .navbar .navbar-container {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 72px !important;
+
+    margin: 0 !important;
+    padding: 0 30px !important;
+    box-sizing: border-box !important;
+}
+
+    .site-header .navbar .brand-logo {
+        flex-basis: 110px;
+        width: 110px;
+        margin-right: 8px;
+    }
+
+    .site-header .navbar .brand-logo .logo {
+        width: 105px;
+        height: 50px;
+    }
+
+    .footer-logo-image {
+        width: 125px;
+        height: 55px;
+    }
+}
+
+
+
+/* ==========================================
+   AAROHA NAVBAR SEARCH BAR
+========================================== */
+
+.navbar input[placeholder="Search products..."] {
+    width: 300px !important;
+    height: 70px !important;
+    padding: 0 12px !important;
+    font-size: 13px !important;
+    border: 1px solid #BFCFC4 !important;
+    border-radius: 6px !important;
+    box-sizing: border-box !important;
+}
+
+.navbar input[placeholder="Search products..."]:focus {
+    outline: none;
+    border-color: #1F5D42 !important;
+    box-shadow: 0 0 0 3px rgba(31, 93, 66, 0.10);
+}

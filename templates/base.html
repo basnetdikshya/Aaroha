@@ -59,25 +59,13 @@
             <!-- LOGO -->
 
             <a href="{% url 'home' %}"
-               class="brand-logo"
-               aria-label="AAROHA Home">
+   class="brand-logo"
+   aria-label="AAROHA Home">
 
-                {% if logo %}
-
-                    <img src="{{ logo.url }}"
-                         alt="AAROHA Logo"
-                         class="logo">
-
-                {% else %}
-
-                    <span class="logo-text">
-                        AAROHA
-                    </span>
-
-                {% endif %}
-
-            </a>
-
+    <img src="{% static 'images/aaroha-logo.jpeg' %}"
+         alt="AAROHA Logo"
+         class="logo">
+</a>
             <!-- MOBILE MENU BUTTON -->
 
             <button type="button"
@@ -299,12 +287,11 @@
 
         <div class="footer-column footer-brand">
 
-            <a href="{% url 'home' %}"
-               class="footer-logo">
-
-                AAROHA
-
-            </a>
+            <a href="{% url 'home' %}" class="footer-logo">
+    <img src="{% static 'images/aaroha-logo.jpeg' %}"
+         alt="AAROHA Logo"
+         class="footer-logo-image">
+</a>
 
             <p class="footer-description">
 
@@ -395,49 +382,40 @@
 
         </div>
 
-        <!-- CUSTOMER SERVICE -->
+        
+<!-- CUSTOMER SERVICE -->
 
-        <div class="footer-column">
+<div class="footer-column">
 
-            <h3 class="footer-heading">
-                Customer Service
-            </h3>
+    <h3 class="footer-heading">
+        Customer Service
+    </h3>
 
-            <ul class="footer-links">
+    <ul class="footer-links">
 
-                <li>
-                    <a href="#">
-                        My Account
-                    </a>
-                </li>
+        <li>
+            <a href="{% url 'customer_profile' %}">My Account</a>
+        </li>
 
-                <li>
-                    <a href="#">
-                        My Orders
-                    </a>
-                </li>
+        <li>
+            <a href="{% url 'my_orders' %}">My Orders</a>
+        </li>
 
-                <li>
-                    <a href="#">
-                        Delivery Information
-                    </a>
-                </li>
+        <li>
+            <a href="{% url 'delivery_information' %}">Delivery Information</a>
+        </li>
 
-                <li>
-                    <a href="#">
-                        Privacy Policy
-                    </a>
-                </li>
+        <li>
+            <a href="{% url 'privacy_policy' %}">Privacy Policy</a>
+        </li>
 
-                <li>
-                    <a href="#">
-                        Terms & Conditions
-                    </a>
-                </li>
+        <li>
+            <a href="{% url 'terms_conditions' %}">Terms & Conditions</a>
+        </li>
 
-            </ul>
+    </ul>
 
-        </div>
+</div>
 
         <!-- CONTACT -->
 

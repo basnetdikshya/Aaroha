@@ -6,8 +6,8 @@ from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.core.paginator import Paginator
 from django.db.models import Q
-
-from .models import Order, OrderItem
+from django.utils import timezone
+from .models import Order, OrderItem, Coupon
 from products.models import Product
 import re
 
@@ -52,6 +52,23 @@ def checkout(request):
     except (ValueError, TypeError, InvalidOperation):
         return redirect('cart')
 
+    total = total.quantize(Decimal('0.01'))
+
+    context = {
+        'cart_items': cart_items,
+        'total': total,
+        'subtotal': total,
+        'discount': Decimal('0.00'),
+        'final_total': total,
+        'coupon_code': '',
+        'coupon_applied': False,
+        'customer_name': '',
+        'phone': '',
+        'address': '',
+        'city': '',
+        'payment_method': 'COD',
+    }
+
     if request.method == 'POST':
 
         customer_name = request.POST.get(
@@ -74,170 +91,423 @@ def checkout(request):
             'payment_method', 'COD'
         ).strip()
 
-        # Validate required customer details
-        if not all([
-            customer_name,
-            phone,
-            address,
-            city
-        ]):
-            return render(
-                request,
-                'orders/checkout.html',
-                {
-                    'cart_items': cart_items,
-                    'total': total,
-                    'error': 'Please fill in all customer details.',
-                }
-            )
+        coupon_code = request.POST.get(
+            'coupon_code', ''
+        ).strip().upper()
 
-        # Validate exactly 10 digits
-        if not re.fullmatch(r'[0-9]{10}', phone):
-            return render(
-                request,
-                'orders/checkout.html',
-                {
-                    'cart_items': cart_items,
-                    'total': total,
-                    'error': 'Please enter a valid phone number containing exactly 10 digits.',
-                }
-            )
+        action = request.POST.get(
+            'action', 'place_order'
+        )
 
-        # Validate payment method
-        valid_payment_methods = [
-            choice[0]
-            for choice in Order.PAYMENT_METHOD_CHOICES
-        ]
+        # Preserve entered information
+        context.update({
+            'customer_name': customer_name,
+            'phone': phone,
+            'address': address,
+            'city': city,
+            'payment_method': payment_method,
+            'coupon_code': coupon_code,
+        })
 
-        if payment_method not in valid_payment_methods:
-            return render(
-                request,
-                'orders/checkout.html',
-                {
-                    'cart_items': cart_items,
-                    'total': total,
-                    'error': 'Please select a valid payment method.',
-                }
-            )
+        # -----------------------------------------
+        # APPLY COUPON ONLY
+        # This does NOT create an order.
+        # -----------------------------------------
 
-        # Lock products and validate availability
-        with transaction.atomic():
+        if action == 'apply_coupon':
 
-            locked_products = {}
-            validated_items = []
-            current_total = Decimal('0.00')
-
-            for product_id, quantity in cart.items():
-
-                quantity = int(quantity)
-
-                product = get_object_or_404(
-                    Product.objects.select_for_update(),
-                    id=product_id
+            if not coupon_code:
+                context['error'] = (
+                    'Please enter a coupon code.'
                 )
 
-                if not product.is_available:
-                    return render(
-                        request,
-                        'orders/checkout.html',
-                        {
-                            'cart_items': cart_items,
-                            'total': total,
-                            'error': (
-                                f'{product.name} is currently not available.'
-                            ),
-                        }
-                    )
-
-                if quantity > product.stock:
-                    return render(
-                        request,
-                        'orders/checkout.html',
-                        {
-                            'cart_items': cart_items,
-                            'total': total,
-                            'error': (
-                                f'Not enough stock for {product.name}. '
-                                f'Only {product.stock} {product.unit} available.'
-                            ),
-                        }
-                    )
-
-                locked_products[str(product_id)] = product
-
-                subtotal = product.price * quantity
-                current_total += subtotal
-
-                validated_items.append({
-                    'product': product,
-                    'quantity': quantity,
-                    'subtotal': subtotal,
-                })
-
-            current_total = current_total.quantize(
-                Decimal('0.01')
-            )
-
-            # Create the order
-            order = Order.objects.create(
-                user=request.user,
-                customer_name=customer_name,
-                phone=phone,
-                address=address,
-                city=city,
-                total_amount=current_total,
-                payment_method=payment_method,
-                payment_status='Pending',
-            )
-
-            # Create order items
-            for item in validated_items:
-
-                product = item['product']
-                quantity = item['quantity']
-
-                OrderItem.objects.create(
-                    order=order,
-                    product=product,
-                    quantity=quantity,
-                    price=product.price,
-                    subtotal=item['subtotal'],
+                return render(
+                    request,
+                    'orders/checkout.html',
+                    context
                 )
 
-                # COD: deduct stock immediately.
-                # ESEWA: deduct stock only after verified payment.
-                if payment_method == 'COD':
+            selected_coupon = Coupon.objects.filter(
+                code__iexact=coupon_code
+            ).first()
 
-                    product.stock -= quantity
+            if selected_coupon is None:
+                context['error'] = (
+                    'This coupon code does not exist.'
+                )
 
-                    product.save(
-                        update_fields=['stock']
+                return render(
+                    request,
+                    'orders/checkout.html',
+                    context
+                )
+
+            today = timezone.localdate()
+
+            if not selected_coupon.is_active:
+                context['error'] = (
+                    'This coupon is currently inactive.'
+                )
+
+                return render(
+                    request,
+                    'orders/checkout.html',
+                    context
+                )
+
+            if not (
+                selected_coupon.start_date
+                <= today
+                <= selected_coupon.end_date
+            ):
+                context['error'] = (
+                    'This coupon has expired or is not '
+                    'available yet.'
+                )
+
+                return render(
+                    request,
+                    'orders/checkout.html',
+                    context
+                )
+
+            if (
+                selected_coupon.usage_limit is not None
+                and selected_coupon.usage_count
+                >= selected_coupon.usage_limit
+            ):
+                context['error'] = (
+                    'This coupon has reached its usage limit.'
+                )
+
+                return render(
+                    request,
+                    'orders/checkout.html',
+                    context
+                )
+
+            if total < selected_coupon.minimum_order_amount:
+                context['error'] = (
+                    'Your order does not meet the minimum '
+                    f'purchase amount of Rs. '
+                    f'{selected_coupon.minimum_order_amount}.'
+                )
+
+                return render(
+                    request,
+                    'orders/checkout.html',
+                    context
+                )
+
+            # Calculate discount
+            discount_amount = (
+                total
+                * selected_coupon.discount_percentage
+                / Decimal('100')
+            ).quantize(Decimal('0.01'))
+
+            discount_amount = min(
+                discount_amount,
+                total
+            )
+
+            final_total = (
+                total - discount_amount
+            ).quantize(Decimal('0.01'))
+
+            context.update({
+                'subtotal': total,
+                'discount': discount_amount,
+                'final_total': final_total,
+                'coupon_applied': True,
+                'success': (
+                    f'Coupon {selected_coupon.code} applied '
+                    'successfully!'
+                ),
+            })
+
+            # Important: return without creating an order
+            return render(
+                request,
+                'orders/checkout.html',
+                context
+            )
+
+        # -----------------------------------------
+        # PLACE ORDER
+        # -----------------------------------------
+
+        if action == 'place_order':
+
+            # Validate required customer details
+            if not all([
+                customer_name,
+                phone,
+                address,
+                city
+            ]):
+                context['error'] = (
+                    'Please fill in all customer details.'
+                )
+
+                return render(
+                    request,
+                    'orders/checkout.html',
+                    context
+                )
+
+            # Validate exactly 10 phone digits
+            if not re.fullmatch(r'[0-9]{10}', phone):
+                context['error'] = (
+                    'Please enter a valid phone number '
+                    'containing exactly 10 digits.'
+                )
+
+                return render(
+                    request,
+                    'orders/checkout.html',
+                    context
+                )
+
+            # Validate payment method
+            valid_payment_methods = [
+                choice[0]
+                for choice in Order.PAYMENT_METHOD_CHOICES
+            ]
+
+            if payment_method not in valid_payment_methods:
+                context['error'] = (
+                    'Please select a valid payment method.'
+                )
+
+                return render(
+                    request,
+                    'orders/checkout.html',
+                    context
+                )
+
+            # Lock products and coupon during order creation
+            with transaction.atomic():
+
+                validated_items = []
+                current_total = Decimal('0.00')
+
+                for product_id, quantity in cart.items():
+
+                    quantity = int(quantity)
+
+                    product = get_object_or_404(
+                        Product.objects.select_for_update(),
+                        id=product_id
                     )
 
-        # Clear cart after successful order creation
-        request.session['cart'] = {}
-        request.session.modified = True
+                    if not product.is_available:
+                        context['error'] = (
+                            f'{product.name} is currently '
+                            'not available.'
+                        )
 
-        # Redirect according to payment method
-        if payment_method == 'ESEWA':
+                        return render(
+                            request,
+                            'orders/checkout.html',
+                            context
+                        )
+
+                    if quantity > product.stock:
+                        context['error'] = (
+                            f'Not enough stock for {product.name}. '
+                            f'Only {product.stock} '
+                            f'{product.unit} available.'
+                        )
+
+                        return render(
+                            request,
+                            'orders/checkout.html',
+                            context
+                        )
+
+                    subtotal = product.price * quantity
+                    current_total += subtotal
+
+                    validated_items.append({
+                        'product': product,
+                        'quantity': quantity,
+                        'subtotal': subtotal,
+                    })
+
+                current_total = current_total.quantize(
+                    Decimal('0.01')
+                )
+
+                selected_coupon = None
+                discount_amount = Decimal('0.00')
+
+                # Validate coupon again before creating order
+                if coupon_code:
+
+                    selected_coupon = (
+                        Coupon.objects.select_for_update()
+                        .filter(code__iexact=coupon_code)
+                        .first()
+                    )
+
+                    if selected_coupon is None:
+                        context['error'] = (
+                            'This coupon code does not exist.'
+                        )
+
+                        return render(
+                            request,
+                            'orders/checkout.html',
+                            context
+                        )
+
+                    today = timezone.localdate()
+
+                    if not selected_coupon.is_active:
+                        context['error'] = (
+                            'This coupon is currently inactive.'
+                        )
+
+                        return render(
+                            request,
+                            'orders/checkout.html',
+                            context
+                        )
+
+                    if not (
+                        selected_coupon.start_date
+                        <= today
+                        <= selected_coupon.end_date
+                    ):
+                        context['error'] = (
+                            'This coupon has expired or is '
+                            'not available yet.'
+                        )
+
+                        return render(
+                            request,
+                            'orders/checkout.html',
+                            context
+                        )
+
+                    if (
+                        selected_coupon.usage_limit is not None
+                        and selected_coupon.usage_count
+                        >= selected_coupon.usage_limit
+                    ):
+                        context['error'] = (
+                            'This coupon has reached its usage limit.'
+                        )
+
+                        return render(
+                            request,
+                            'orders/checkout.html',
+                            context
+                        )
+
+                    if (
+                        current_total
+                        < selected_coupon.minimum_order_amount
+                    ):
+                        context['error'] = (
+                            'Your order does not meet the minimum '
+                            f'purchase amount of Rs. '
+                            f'{selected_coupon.minimum_order_amount}.'
+                        )
+
+                        return render(
+                            request,
+                            'orders/checkout.html',
+                            context
+                        )
+
+                    discount_amount = (
+                        current_total
+                        * selected_coupon.discount_percentage
+                        / Decimal('100')
+                    ).quantize(Decimal('0.01'))
+
+                    discount_amount = min(
+                        discount_amount,
+                        current_total
+                    )
+
+                # Calculate final payable amount
+                final_total = (
+                    current_total - discount_amount
+                ).quantize(Decimal('0.01'))
+
+                # Create order
+                order = Order.objects.create(
+                    user=request.user,
+                    customer_name=customer_name,
+                    phone=phone,
+                    address=address,
+                    city=city,
+                    subtotal_amount=current_total,
+                    coupon=selected_coupon,
+                    discount_amount=discount_amount,
+                    total_amount=final_total,
+                    payment_method=payment_method,
+                    payment_status='Pending',
+                )
+
+                # Create order items
+                for item in validated_items:
+
+                    product = item['product']
+                    quantity = item['quantity']
+
+                    OrderItem.objects.create(
+                        order=order,
+                        product=product,
+                        quantity=quantity,
+                        price=product.price,
+                        subtotal=item['subtotal'],
+                    )
+
+                    # COD: deduct stock immediately.
+                    # eSewa: deduct stock after verified payment.
+                    if payment_method == 'COD':
+
+                        product.stock -= quantity
+
+                        product.save(
+                            update_fields=['stock']
+                        )
+
+                # Count coupon usage when order is created
+                if selected_coupon:
+
+                    selected_coupon.usage_count += 1
+
+                    selected_coupon.save(
+                        update_fields=['usage_count']
+                    )
+
+            # Clear cart after successful order creation
+            request.session['cart'] = {}
+            request.session.modified = True
+
+            # Redirect according to payment method
+            if payment_method == 'ESEWA':
+                return redirect(
+                    'esewa_initiate',
+                    order_id=order.id
+                )
+
             return redirect(
-                'esewa_initiate',
+                'order_success',
                 order_id=order.id
             )
-
-        return redirect(
-            'order_success',
-            order_id=order.id
-        )
 
     return render(
         request,
         'orders/checkout.html',
-        {
-            'cart_items': cart_items,
-            'total': total,
-        }
+        context
     )
+
 
 
 

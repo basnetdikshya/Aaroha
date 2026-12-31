@@ -346,6 +346,79 @@ AAROHA | Checkout
     font-size: 14px;
 }
 
+
+
+/* ==============================
+   COUPON SECTION
+============================== */
+
+.coupon-section {
+    margin-top: 25px;
+    padding: 20px;
+    background: #F4F8F4;
+    border: 1px solid #DDE5DF;
+    border-radius: 10px;
+}
+
+.coupon-section h3 {
+    color: #174832;
+    font-size: 17px;
+    margin: 0 0 8px;
+}
+
+.coupon-section p {
+    color: #718078;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.coupon-input-group {
+    display: flex;
+    gap: 10px;
+}
+
+.coupon-input-group input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #DDE5DF;
+    border-radius: 7px;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.coupon-input-group button {
+    padding: 12px 18px;
+    background: #1F5D42;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.coupon-input-group button:hover {
+    background: #174832;
+}
+
+.coupon-discount {
+    color: #2E8B57;
+    font-weight: 700;
+}
+
+.coupon-remove-note {
+    color: #718078;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+@media (max-width: 450px) {
+    .coupon-input-group {
+        flex-direction: column;
+    }
+}
+
+
 /* ==============================
    RESPONSIVE DESIGN
 ============================== */
@@ -428,7 +501,7 @@ AAROHA | Checkout
 
                 <h2>Delivery Information</h2>
 
-                <form method="POST">
+                <form method="POST" id="checkout-form">
 
                     {% csrf_token %}
 
@@ -446,6 +519,9 @@ AAROHA | Checkout
                             placeholder="Enter your full name"
                             autocomplete="name"
                             required
+                            pattern="[A-Za-z]+( [A-Za-z]+)*"
+title="Please enter your full name using English letters only."
+oninput="this.value = this.value.replace(/[^A-Za-z ]/g, '')"
                         >
 
                     </div>
@@ -581,12 +657,13 @@ AAROHA | Checkout
 
                     <!-- PLACE ORDER BUTTON -->
 
-                    <button
-                        type="submit"
-                        class="place-order-button"
-                    >
-                        Place Order →
-                    </button>
+                   <button
+    type="submit"
+    name="action"
+    value="place_order"
+>
+    Place Order
+</button>
 
                 </form>
 
@@ -598,6 +675,40 @@ AAROHA | Checkout
             <div class="checkout-summary">
 
                 <h2>Order Summary</h2>
+
+<div class="coupon-section">
+
+    <h3>Have a Coupon Code?</h3>
+
+    <p>Apply your coupon to enjoy special savings.</p>
+
+    <div class="coupon-input-group">
+
+        <input
+            type="text"
+            name="coupon_code"
+            form="checkout-form"
+            value="{{ coupon_code }}"
+            placeholder="Enter coupon code"
+        >
+
+       <button
+    type="submit"
+    name="action"
+    value="apply_coupon"
+    form="checkout-form"
+>
+    Apply Coupon
+</button>
+
+    </div>
+
+    <p class="coupon-remove-note">
+        Your coupon will be validated securely during checkout.
+    </p>
+
+</div>
+
 
 
                 {% for item in cart_items %}
@@ -633,15 +744,43 @@ AAROHA | Checkout
                 <hr>
 
 
-                <div class="checkout-total">
+                
+<div class="checkout-total">
 
-                    <span>Total</span>
+    <span>Subtotal</span>
 
-                    <strong>
-                        Rs. {{ total|floatformat:2 }}
-                    </strong>
+    <strong>
+        Rs. {{ subtotal|floatformat:2 }}
+    </strong>
 
-                </div>
+</div>
+
+{% if discount > 0 %}
+
+<div class="checkout-total">
+
+    <span>Coupon Discount</span>
+
+    <strong class="coupon-discount">
+        - Rs. {{ discount|floatformat:2 }}
+    </strong>
+
+</div>
+
+{% endif %}
+
+<hr>
+
+<div class="checkout-total">
+
+    <span>Final Total</span>
+
+    <strong>
+        Rs. {{ final_total|floatformat:2 }}
+    </strong>
+
+</div>
+
 
 
                <div class="checkout-payment-note">

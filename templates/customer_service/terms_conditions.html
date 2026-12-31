@@ -1,0 +1,83 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Terms & Conditions | AAROHA
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'css/terms_conditions.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="customer-service-page terms-conditions-page">
+
+    <div class="customer-service-container">
+
+        <span class="service-eyebrow">
+            CUSTOMER SUPPORT
+        </span>
+
+        <h1>Terms & Conditions</h1>
+
+        <p class="service-intro">
+            By accessing and using AAROHA, you agree to follow
+            the terms described on this page.
+        </p>
+
+        <div class="service-card">
+            <h2>1. Account Responsibility</h2>
+            <p>
+                Customers are responsible for providing accurate
+                registration details and maintaining the security
+                of their account credentials.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h2>2. Product Information</h2>
+            <p>
+                Product descriptions, prices and availability are
+                displayed on the platform and may change.
+                Please review your cart before placing an order.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h2>3. Orders and Payments</h2>
+            <p>
+                Customers should review their order details before
+                checkout. Orders and payment status are subject
+                to the confirmation shown by AAROHA.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h2>4. Delivery</h2>
+            <p>
+                Delivery availability, charges and applicable
+                conditions are communicated during checkout.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h2>5. Customer Support</h2>
+            <p>
+                For questions or assistance regarding your account
+                or orders, please contact AAROHA through our
+                Contact page.
+            </p>
+
+            <a href="{% url 'contact' %}" class="service-button">
+                Contact Us
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

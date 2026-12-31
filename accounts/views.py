@@ -17,7 +17,10 @@ from purchases.models import Purchase
 from django.contrib import messages
 from django.db import transaction
 from products.models import Product, StockMovement
-
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
+import re
 # =========================================================
 # ROLE REDIRECTION
 # =========================================================
@@ -52,15 +55,18 @@ def login_view(request):
             'username': username,
         })
 
+    # Alphabet-only username validation
+    if not re.fullmatch(r'[A-Za-z]+', username):
+        return render(request, 'accounts/login.html', {
+            'error': 'Username must contain English letters only.',
+            'username': username,
+        })
+
     user = authenticate(
         request,
         username=username,
         password=password,
     )
-
-    print("LOGIN DEBUG")
-    print("Username:", username)
-    print("User:", user)
 
     if user is None:
         return render(request, 'accounts/login.html', {
@@ -74,11 +80,7 @@ def login_view(request):
             'username': username,
         })
 
-    # Log in only after authentication succeeds.
     login(request, user)
-
-    print("LOGIN SUCCESS")
-    print("Logged in user:", user)
 
     if user.is_superuser:
         return redirect('owner_dashboard')
@@ -1264,3 +1266,136 @@ def customer_profile(request):
         context
     )
 
+# =========================================================
+# CUSTOMER REGISTRATION
+# =========================================================
+def register_view(request):
+
+    # Redirect already authenticated users
+    if request.user.is_authenticated:
+        profile = getattr(request.user, 'profile', None)
+
+        if profile:
+            return redirect_user_by_role(profile.role)
+
+        return redirect('home')
+
+    if request.method == 'POST':
+
+        first_name = request.POST.get('first_name', '').strip()
+        last_name = request.POST.get('last_name', '').strip()
+        username = request.POST.get('username', '').strip()
+        email = request.POST.get('email', '').strip()
+        password = request.POST.get('password', '')
+        confirm_password = request.POST.get('confirm_password', '')
+        terms = request.POST.get('terms')
+
+        # Required field validation
+        if not all([
+            first_name,
+            username,
+            email,
+            password,
+            confirm_password
+        ]):
+            return render(request, 'accounts/register.html', {
+                'error': 'Please fill in all required fields.'
+            })
+
+        # Alphabet-only username validation
+        if not re.fullmatch(r'[A-Za-z]+', username):
+            return render(request, 'accounts/register.html', {
+                'error': 'Username must contain English letters only.'
+            })
+
+        # Email validation
+        try:
+            validate_email(email)
+        except ValidationError:
+            return render(request, 'accounts/register.html', {
+                'error': 'Please enter a valid email address.'
+            })
+
+        # Terms validation
+        if not terms:
+            return render(request, 'accounts/register.html', {
+                'error': 'Please accept the terms and conditions.'
+            })
+
+        # Username uniqueness validation
+        if User.objects.filter(username__iexact=username).exists():
+            return render(request, 'accounts/register.html', {
+                'error': 'This username is already taken.'
+            })
+
+        # Email uniqueness validation
+        if User.objects.filter(email__iexact=email).exists():
+            return render(request, 'accounts/register.html', {
+                'error': 'This email address is already registered.'
+            })
+
+        # Password matching
+        if password != confirm_password:
+            return render(request, 'accounts/register.html', {
+                'error': 'Passwords do not match.'
+            })
+
+        # Password strength validation
+        try:
+            validate_password(password)
+        except ValidationError as errors:
+            return render(request, 'accounts/register.html', {
+                'error': ' '.join(errors.messages)
+            })
+
+        # Create customer account and profile together
+        with transaction.atomic():
+
+            user = User.objects.create_user(
+                username=username,
+                first_name=first_name,
+                last_name=last_name,
+                email=email,
+                password=password,
+                is_active=True
+            )
+
+            UserProfile.objects.create(
+                user=user,
+                role='customer'
+            )
+
+        messages.success(
+            request,
+            'Your AAROHA account has been created successfully. Please log in.'
+        )
+
+        return redirect('login')
+
+    # Display registration page on GET request
+    return render(request, 'accounts/register.html')
+
+
+# =====================================================
+# AAROHA CUSTOMER SERVICE INFORMATION PAGES
+# =====================================================
+
+def delivery_information(request):
+    return render(
+        request,
+        'customer_service/delivery_information.html'
+    )
+
+
+def privacy_policy(request):
+    return render(
+        request,
+        'customer_service/privacy_policy.html'
+    )
+
+
+def terms_conditions(request):
+    return render(
+        request,
+        'customer_service/terms_conditions.html'
+    )

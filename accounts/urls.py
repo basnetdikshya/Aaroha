@@ -1,7 +1,7 @@
 from django.urls import path
 from . import views 
-
-
+from django.contrib.auth import views as auth_views
+from django.urls import reverse_lazy
 urlpatterns = [
 
     # Login
@@ -86,4 +86,68 @@ path(
    path('riders/<int:rider_id>/edit/',views.edit_rider,name='edit_rider'),
    path('rider/order/<int:order_id>/',views.rider_order_detail, name='rider_order_detail'),
    path('rider/history/',views.rider_delivery_history,name='rider_delivery_history'),
+
+   # Customer Registration
+path(
+    'register/',
+    views.register_view,
+    name='register'
+),
+
+# Forgot Password
+path(
+    'password-reset/',
+    auth_views.PasswordResetView.as_view(
+        template_name='accounts/password_reset.html',
+        email_template_name='accounts/password_reset_email.html',
+        subject_template_name='accounts/password_reset_subject.txt',
+        success_url='/accounts/password-reset/done/'
+    ),
+    name='password_reset'
+),
+
+path(
+    'password-reset/done/',
+    auth_views.PasswordResetDoneView.as_view(
+        template_name='accounts/password_reset_done.html'
+    ),
+    name='password_reset_done'
+),
+
+path(
+    'reset/<uidb64>/<token>/',
+    auth_views.PasswordResetConfirmView.as_view(
+        template_name='accounts/password_reset_confirm.html',
+        success_url='/accounts/reset/done/'
+    ),
+    name='password_reset_confirm'
+),
+
+path(
+    'reset/done/',
+    auth_views.PasswordResetCompleteView.as_view(
+        template_name='accounts/password_reset_complete.html'
+    ),
+    name='password_reset_complete'
+),
+
+    # CUSTOMER SERVICE PAGES
+
+    path(
+        'delivery-information/',
+        views.delivery_information,
+        name='delivery_information'
+    ),
+
+    path(
+        'privacy-policy/',
+        views.privacy_policy,
+        name='privacy_policy'
+    ),
+
+    path(
+        'terms-conditions/',
+        views.terms_conditions,
+        name='terms_conditions'
+    ),
 ]

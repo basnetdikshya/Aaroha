@@ -367,6 +367,72 @@
     scroll-margin-top: 100px;
 }
 
+/* CAMPAIGN PRODUCTS */
+
+.campaign-product-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.campaign-product {
+    background: white;
+    border: 1px solid #DDE5DF;
+    border-radius: 9px;
+    padding: 13px;
+}
+
+.campaign-product strong {
+    display: block;
+    color: #26332D;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.campaign-product small {
+    color: #718078;
+    font-size: 12px;
+}
+
+.campaign-product-price {
+    margin-top: 8px;
+    color: #1F5D42;
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.campaign-product form {
+    margin-top: 10px;
+}
+
+.campaign-add-cart {
+    background: #1F5D42;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.campaign-add-cart:hover {
+    background: #174832;
+}
+
+.campaign-empty {
+    margin-top: 15px;
+    color: #718078;
+    font-size: 13px;
+}
+
+@media(max-width: 650px) {
+    .campaign-product-list {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* POPUP */
 
 .offer-popup-overlay {
@@ -785,43 +851,206 @@
         </section>
 
 
-        <!-- PROMOTION INFORMATION -->
+        <!-- DYNAMIC PROMOTION INFORMATION -->
 
-        <section class="promotion-info">
+<section class="promotion-info">
 
-            <article id="new-year-deals" class="promo-anchor">
-                <h3>New Year Deals</h3>
-                <p>
-                    Welcome the New Year with exciting savings on selected
-                    grocery products. Check the discounted products above.
-                </p>
-            </article>
+    <!-- NEW YEAR CAMPAIGNS -->
 
-            <article id="festive-deals" class="promo-anchor">
-                <h3>Festive Deals</h3>
-                <p>
-                    Celebrate special occasions with seasonal offers
-                    and selected products at attractive prices.
-                </p>
-            </article>
+    <article id="new-year-deals" class="promo-anchor">
 
-            <article id="coupon-section" class="promo-anchor">
-                <h3>Coupon Zone</h3>
-                <p>
-                    Stay tuned for AAROHA coupon promotions.
-                    Coupon redemption can be connected when the coupon system is implemented.
-                </p>
-            </article>
+        <h3>🎉 New Year Deals</h3>
 
-            <article id="rewards-section" class="promo-anchor">
-                <h3>Reward Gems</h3>
-                <p>
-                    Explore the AAROHA rewards concept.
-                    Reward-point earning and redemption can be connected to a rewards system.
-                </p>
-            </article>
+        <p>
+            Celebrate the New Year with AAROHA's selected grocery
+            promotions. Explore the products included in our active campaigns.
+        </p>
 
-        </section>
+        {% for promotion in new_year_promotions %}
+
+            <div class="campaign-product-list">
+
+                {% for campaign_product in promotion.products.all %}
+
+                    {% if campaign_product.is_available and campaign_product.stock > 0 %}
+
+                        <div class="campaign-product">
+
+                            <strong>{{ campaign_product.name }}</strong>
+
+                            <small>
+                                {{ campaign_product.category.name }}
+                            </small>
+
+                            <div class="campaign-product-price">
+
+                                {% if campaign_product.discount_percentage > 0 %}
+
+                                    Rs. {{ campaign_product.discounted_price|floatformat:2 }}
+
+                                    <small>
+                                        ({{ campaign_product.discount_percentage }}% OFF)
+                                    </small>
+
+                                {% else %}
+
+                                    Rs. {{ campaign_product.price|floatformat:2 }}
+
+                                {% endif %}
+
+                            </div>
+
+                            <form method="POST"
+                                  action="{% url 'add_to_cart' campaign_product.id %}">
+
+                                {% csrf_token %}
+
+                                <input type="hidden" name="quantity" value="1">
+
+                                <button type="submit" class="campaign-add-cart">
+                                    Add to Cart
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    {% endif %}
+
+                {% empty %}
+
+                    <p class="campaign-empty">
+                        No products have been added to this campaign yet.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        {% empty %}
+
+            <p class="campaign-empty">
+                No active New Year campaigns are available right now.
+            </p>
+
+        {% endfor %}
+
+    </article>
+
+
+    <!-- FESTIVE CAMPAIGNS -->
+
+    <article id="festive-deals" class="promo-anchor">
+
+        <h3>🎁 Festive Deals</h3>
+
+        <p>
+            Make every celebration special with AAROHA's festive
+            grocery collections and seasonal promotions.
+        </p>
+
+        {% for promotion in festive_promotions %}
+
+            <div class="campaign-product-list">
+
+                {% for campaign_product in promotion.products.all %}
+
+                    {% if campaign_product.is_available and campaign_product.stock > 0 %}
+
+                        <div class="campaign-product">
+
+                            <strong>{{ campaign_product.name }}</strong>
+
+                            <small>
+                                {{ campaign_product.category.name }}
+                            </small>
+
+                            <div class="campaign-product-price">
+
+                                {% if campaign_product.discount_percentage > 0 %}
+
+                                    Rs. {{ campaign_product.discounted_price|floatformat:2 }}
+
+                                    <small>
+                                        ({{ campaign_product.discount_percentage }}% OFF)
+                                    </small>
+
+                                {% else %}
+
+                                    Rs. {{ campaign_product.price|floatformat:2 }}
+
+                                {% endif %}
+
+                            </div>
+
+                            <form method="POST"
+                                  action="{% url 'add_to_cart' campaign_product.id %}">
+
+                                {% csrf_token %}
+
+                                <input type="hidden" name="quantity" value="1">
+
+                                <button type="submit" class="campaign-add-cart">
+                                    Add to Cart
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    {% endif %}
+
+                {% empty %}
+
+                    <p class="campaign-empty">
+                        No products have been added to this campaign yet.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        {% empty %}
+
+            <p class="campaign-empty">
+                No active Festive Deals campaigns are available right now.
+            </p>
+
+        {% endfor %}
+
+    </article>
+
+
+    <!-- COUPONS -->
+
+    <article id="coupon-section" class="promo-anchor">
+
+        <h3>🎟️ Coupon Zone</h3>
+
+        <p>
+            AAROHA coupons will allow customers to receive discounts
+            using valid promotional codes. Coupon validation and
+            redemption will be connected to checkout.
+        </p>
+
+    </article>
+
+
+    <!-- REWARD GEMS -->
+
+    <article id="rewards-section" class="promo-anchor">
+
+        <h3>💎 Reward Gems</h3>
+
+        <p>
+            Customers will be able to earn reward gems through eligible
+            purchases and redeem them for future savings. Reward balances
+            and redemption will be connected to customer accounts.
+        </p>
+
+    </article>
+
+</section>
 
     </div>
 
